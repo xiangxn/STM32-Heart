@@ -1,0 +1,141 @@
+
+{
+  "version": 1,
+  "author": "Heart LED Project",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-stm32-bluepill",
+      "id": "stm32",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-led",
+      "id": "outer1",
+      "top": -100,
+      "left": 250,
+      "attrs": { "color": "red" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "outer2",
+      "top": -50,
+      "left": 250,
+      "attrs": { "color": "red" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "outer3",
+      "top": 0,
+      "left": 250,
+      "attrs": { "color": "red" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "inner1",
+      "top": 90,
+      "left": 250,
+      "attrs": { "color": "red" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "inner2",
+      "top": 140,
+      "left": 250,
+      "attrs": { "color": "red" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "inner3",
+      "top": 190,
+      "left": 250,
+      "attrs": { "color": "red" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": -100,
+      "left": 180,
+      "rotate": 270,
+      "attrs": { "value": "1000" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r2",
+      "top": -50,
+      "left": 180,
+      "rotate": 270,
+      "attrs": { "value": "1000" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r3",
+      "top": 0,
+      "left": 180,
+      "rotate": 270,
+      "attrs": { "value": "1000" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r4",
+      "top": 90,
+      "left": 180,
+      "rotate": 270,
+      "attrs": { "value": "1000" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r5",
+      "top": 140,
+      "left": 180,
+      "rotate": 270,
+      "attrs": { "value": "1000" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r6",
+      "top": 190,
+      "left": 180,
+      "rotate": 270,
+      "attrs": { "value": "1000" }
+    },
+    {
+      "type": "wokwi-pushbutton-6mm",
+      "id": "mode",
+      "top": 260,
+      "left": 100,
+      "attrs": { "color": "green" }
+    }
+  ],
+  "connections": [
+    ["stm32:A8", "r1:1", "green", []],
+    ["r1:2", "outer1:A", "green", []],
+    ["outer1:C", "stm32:GND.1", "black", []],
+
+    ["stm32:A8", "r2:1", "green", []],
+    ["r2:2", "outer2:A", "green", []],
+    ["outer2:C", "stm32:GND.1", "black", []],
+
+    ["stm32:A8", "r3:1", "green", []],
+    ["r3:2", "outer3:A", "green", []],
+    ["outer3:C", "stm32:GND.1", "black", []],
+
+    ["stm32:A7", "r4:1", "blue", []],
+    ["r4:2", "inner1:A", "blue", []],
+    ["inner1:C", "stm32:GND.1", "black", []],
+
+    ["stm32:A7", "r5:1", "blue", []],
+    ["r5:2", "inner2:A", "blue", []],
+    ["inner2:C", "stm32:GND.1", "black", []],
+
+    ["stm32:A7", "r6:1", "blue", []],
+    ["r6:2", "inner3:A", "blue", []],
+    ["inner3:C", "stm32:GND.1", "black", []],
+
+    ["mode:1.l", "stm32:A0", "orange", []],
+    ["mode:2.l", "stm32:GND.1", "black", []]
+  ],
+  "dependencies": {}
+}
