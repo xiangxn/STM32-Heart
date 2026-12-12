@@ -1,0 +1,1 @@
+# No external libraries required. Arduino core + built-in SPI only.
