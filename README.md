@@ -170,6 +170,7 @@ wokwi-cli chip compile chips/is31fl3731.chip.c -o chips/is31fl3731.chip.wasm
 ### 硬件 / 仿真
 
 - `design_is31fl3731.md` — V3 硬件设计：电流/电阻/电容核算、BOM、52 颗 LED 接线表
+- `bom_is31fl3731.md` — V3 器件表：位号、型号、封装、数量与功能说明
 - `schematic_is31fl3731.svg` / `.png` — V3 完整原理图（中文标注）
 - `chips/` — Wokwi 自定义芯片模型（源码、json、预编译 wasm、说明）
 - `diagram.json` — V3 Wokwi 电路；52 颗 LED 位置保持不变
