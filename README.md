@@ -1,100 +1,201 @@
-# STM32 心形灯 — 3×AAA + IS31FL3731 方案（V3）
-
-> **V3（当前）**：硬件与固件已改为 IS31FL3731 恒流矩阵驱动。
-> - 硬件：[design_is31fl3731.md](design_is31fl3731.md) + [schematic_is31fl3731.svg](schematic_is31fl3731.svg)
-> - 固件：根目录 [sketch.ino](sketch.ino)（I2C，地址 0x74）
-> - Wokwi：[diagram.json](diagram.json) 使用自定义芯片模型 [chips/is31fl3731.chip.c](chips/is31fl3731.chip.c) / `.wasm`，已在 [wokwi.toml](wokwi.toml) 注册。
-> - 下文 V2 的 74HC595 说明保留作历史参考。
+# STM32 心形灯 — 3×AAA + IS31FL3731（V3 硬件 / V4 灯效）
 
 52 颗红色 LED 组成 8×7 双心形矩阵，Blue Pill 主控，IS31FL3731 通过 I2C
-恒流驱动，无串联限流电阻。
+恒流驱动，无串联限流电阻。V4 固件重做了整套灯效，并把动画逻辑拆到了
+`src/` 下的独立模块。
 
-## V3 文件说明
+- 硬件：[design_is31fl3731.md](design_is31fl3731.md) + [schematic_is31fl3731.svg](schematic_is31fl3731.svg)
+- 固件：根目录 [sketch.ino](sketch.ino)（应用入口 / 按键）+ [src/](src/)（驱动、灯效、参数）
+- Wokwi：[diagram.json](diagram.json) 使用自定义芯片模型
+  [chips/is31fl3731.chip.c](chips/is31fl3731.chip.c) / `.wasm`，已在 [wokwi.toml](wokwi.toml) 注册。
+
+## 依赖一览
+
+### 编译固件
+
+| 依赖 | 本仓库已验证版本 | 获取方式 |
+|------|------------------|----------|
+| Python 3 | 3.13.2 | 系统安装（pip 安装 PlatformIO 时使用） |
+| PlatformIO Core（`pio`） | 6.2.0 | `pip install platformio`，或 VS Code 的 PlatformIO IDE 扩展 |
+| PlatformIO platform `ststm32` | 20.1.0 | 首次编译自动安装 |
+| `framework-arduinoststm32` | 4.30100.0（Arduino Core 3.1.0） | 首次编译自动安装 |
+| `toolchain-gccarmnoneeabi` | 12.3.1 | 首次编译自动安装 |
+
+- **无第三方 Arduino 库**。`<Wire.h>` 使用 STM32 Arduino Core 自带的 Wire，
+  [libraries.txt](libraries.txt) 也记录了“无外部库”。
+- [platformio.ini](platformio.ini) 的 `lib_extra_dirs` 只是把 Library Dependency
+  Finder 指向框架自带的库目录，不是额外依赖。Windows 下如 `HOME` 未定义，
+  把 `${sysenv.HOME}` 改成 `${sysenv.USERPROFILE}`。
+- `platform = ststm32` 未锁定版本；如需复现当前环境，可改成
+  `platform = ststm32@20.1.0`。
+
+### 仿真 / 芯片模型（可选）
+
+| 依赖 | 已验证版本 | 用途 / 获取方式 |
+|------|------------|------------------|
+| Wokwi VS Code 扩展 `wokwi.wokwi-vscode` | 5.0.0 | 运行 `diagram.json`；VS Code 扩展市场安装并激活许可证 |
+| Wokwi CLI | — | 仅重新编译 `chips/is31fl3731.chip.c` 时需要；`curl -L https://wokwi.com/ci/install.sh \| sh` |
+
+`chips/is31fl3731.chip.wasm` 已预编译并提交，正常使用仿真不需要 Wokwi CLI。
+芯片模型的详细说明见 [chips/README.md](chips/README.md)。
+
+### 硬件
+
+编译和仿真不需要实物。实物 BOM、电流核算和 52 颗 LED 接线表见
+[design_is31fl3731.md](design_is31fl3731.md)；关键连接见文末“硬件连接摘要”。
+
+## 安装与编译
+
+### 1. 安装 PlatformIO
+
+任选一种：
+
+- **VS Code**：安装 `PlatformIO IDE` 扩展（自带 PlatformIO Core）。
+- **命令行**：
+
+  ```sh
+  python3 -m pip install --user platformio
+  ```
+
+  如果提示找不到 `pio`，确认 `~/.local/bin` 在 `PATH` 中，或直接用
+  `~/.local/bin/pio` 代替下面的 `pio`。
+
+### 2. 编译固件
+
+在项目根目录执行：
+
+```sh
+pio run -e bluepill_f103c8
+```
+
+首次编译会自动下载 `ststm32` platform、Arduino Core 和 ARM 工具链。
+编译成功后会生成：
+
+- `.pio/build/bluepill_f103c8/firmware.bin`
+- `.pio/build/bluepill_f103c8/firmware.elf`
+
+VS Code 也可以点底部状态栏的 ✓（Build），或 `F1` → `PlatformIO: Build`。
+需要完整重编时先 `pio run -e bluepill_f103c8 -t clean`。
+
+### 3. 在 Wokwi 中仿真
+
+1. 安装 `wokwi.wokwi-vscode` 扩展，按 `F1` → `Wokwi: Request a New License`
+   激活许可证。
+2. 按 `F1` → `Wokwi: Start Simulator`。
+
+扩展会监视 `.pio/build/bluepill_f103c8/firmware.bin` / `firmware.elf`，
+重新编译后自动加载新固件；如果没有刷新，重新执行 `Wokwi: Start Simulator`。
+
+> Wokwi 在线编辑器对自定义芯片支持有限，推荐使用上面的 VS Code 扩展。
+> 如必须在线打开，需要把 `sketch.ino` 和 `src/` 下的模块一起加入项目，
+> 并且不要包含 `src/main.cpp`（那是 PlatformIO 专用入口，避免和
+> `sketch.ino` 重复定义）。
+
+### 4. 烧录到实物（可选）
+
+通过 ST-Link 连接 Blue Pill 的 SWD（3V3、GND、SWDIO、SWCLK），然后：
+
+```sh
+pio run -e bluepill_f103c8 -t upload
+```
+
+Blue Pill 只从 3V3 供电，不要把 4.5V 接进 VIN/5V。
+
+### 5. 重新编译自定义芯片模型（可选）
+
+只有修改 `chips/is31fl3731.chip.c` 时才需要：
+
+```sh
+wokwi-cli chip compile chips/is31fl3731.chip.c -o chips/is31fl3731.chip.wasm
+```
+
+## V4 灯效
+
+灯效严格按原方案的 ①–⑥ 分成六个动画组：
+
+| # | 模式 | 说明 |
+|---|------|------|
+| ① | BOOT | 内心慢亮 → 短暂全亮 → 内外交替闪 4 组 → 外层慢收尾变暗 |
+| ② | COLLISION | 正向：内层顶部→底部、外层底部→顶部；反向：内层底部→顶部、外层顶部→底部；之后快闪 3 下，再进入 ③ |
+| ③ | FLOW | 默认全关，只留间隔光点：每隔 4 颗亮 1 颗并逐颗移位；外圈顺时针、内圈逆时针；LOW/MED 慢档，HIGH 快档 |
+| ④ | BREATH NESTED | 外层先渐亮到全亮，内层保持全灭（外亮内灭）；内层随后亮起；外层先暗、内层后暗；演示连续 4 个呼吸周期 |
+| ⑤ | HEARTBEAT | 声音柱：内层两路从底部向上、外层两路从顶部向下，按心跳双脉冲分段填充；顶部略暗、底部略亮；LOW/MED 慢、HIGH 快 |
+| ⑥ | BUILD | 内圈逐颗点亮 → 外圈从顶部逐颗点亮 → 全亮后进入下一轮（第 3 轮后停在 ④） |
+
+上电后不按键：按 ①→②→③→④→⑤→⑥ 自动循环播放 **3 次**，每组播完自动进入
+下一组；3 次完成后停在 ④ 呼吸嵌套常驻。循环中途短按会立即跳到下一组，自动
+播放继续；3 次完成并停在 ④ 后再短按，会从 ① 重新开始 3 次循环并把计数清零。
+
+每组在自动演示中的停留时长由 `src/effects_config.h` 的 `DEMO_*_MS` 控制，
+循环次数由 `DEMO_PASSES` 控制；④ 的演示周期数由 `BREATH_DEMO_CYCLES` 控制。
+按当前参数，一轮约 57.5 秒，3 轮约 172 秒。
+
+### 按键
+
+- **短按**（< 600 ms）：演示中跳到下一组；停在 ④ 后短按则从 ① 重新开始演示。
+- **长按**（≥ 600 ms）：切换亮度档位 **LOW → MED → HIGH → …**。
+- 上电默认亮度为 **MED**。
+- ③ 和 ⑤ 的速度档跟随亮度：LOW/MED 为慢档，HIGH（展示/拍照档）为快档。
+
+### 开机动画参数（`src/effects_config.h`）
+
+所有时间都是毫秒常量，打样后直接改数值重新编译即可：
+
+| 参数 | 默认值 | 含义 |
+|------|--------|------|
+| `BOOT_INNER_FADE_IN_MS` | 700 | 内心从暗到最亮 |
+| `BOOT_INNER_HOLD_MS` | 250 | 内心最亮保持，随后直接熄灭 |
+| `BOOT_FLASH_GROUPS` | 4 | 内外交替闪的组数（建议 3–5） |
+| `BOOT_INNER_FLASH_MS` | 200 | 内层单次点亮 |
+| `BOOT_OUTER_FLASH_MS` | 350 | 外层单次点亮 |
+| `BOOT_FLASH_GAP_MS` | 60 | 两次闪烁之间的黑屏间隔 |
+| `BOOT_OUTER_FADE_IN_MS` | 850 | 收尾：外层从暗到最亮 |
+| `BOOT_OUTER_HOLD_MS` | 500 | 收尾：最亮保持 |
+| `BOOT_OUTER_FADE_OUT_MS` | 1500 | 收尾：缓慢变暗，形成“心跳落下” |
+
+其余效果的时间参数、亮度值、流光速度也都集中在
+[src/effects_config.h](src/effects_config.h)。
+
+## 项目结构
+
+### 固件（V4）
+
+- `sketch.ino` — 应用入口：自动演示状态机、短按/长按按键、10 ms 帧调度
+- `src/heart_layout.h` / `.cpp` — 8×7 点阵掩码、内外两条链条顺序、顶部亮度权重
+- `src/heart_display.h` / `.cpp` — IS31FL3731 初始化与帧写入（含亮度档位缩放）
+- `src/heart_effects.h` / `.cpp` — 全部灯效；新增效果只需加一个渲染函数和一行模式表
+- `src/effects_config.h` — 所有可调时间/亮度参数
+- `src/main.cpp` — PlatformIO 入口，编译根目录的 `sketch.ino`
+
+### 硬件 / 仿真
 
 - `design_is31fl3731.md` — V3 硬件设计：电流/电阻/电容核算、BOM、52 颗 LED 接线表
 - `schematic_is31fl3731.svg` / `.png` — V3 完整原理图（中文标注）
-- `chips/is31fl3731.chip.c` / `.chip.json` / `.chip.wasm` — Wokwi 自定义芯片模型
+- `chips/` — Wokwi 自定义芯片模型（源码、json、预编译 wasm、说明）
 - `diagram.json` — V3 Wokwi 电路；52 颗 LED 位置保持不变
-
-## V2 文件说明
-- `diagram.json` — Wokwi 电路：52 颗 LED + 2×74HC595 + 7×1kΩ + MODE 按键 + 电源开关
-- `sketch.ino` — Arduino 固件（唯一代码源）
-- `src/main.cpp` — PlatformIO 入口，编译根目录的 `sketch.ino`
 - `platformio.ini` — PlatformIO STM32 Blue Pill 构建配置
-- `wokwi.toml` — Wokwi VS Code 扩展的固件路径
-- `design_lowpower.md` — 完整设计：电源、电流预算、BOM、装配
-- `pro.md` — 硬件设计摘要（V2.0，与 `design_lowpower.md` 一致）
-- `schematic_v2.svg` — 原理图源文件（V2.0，74HC595 低电流方案）
-- `STM32心形灯8×7矩阵硬件原理图_v2.png` — 原理图图片（3600×2800）
-- `libraries.txt` — 无外部库依赖
-
-## 编译与仿真
-
-### Wokwi 在线
-上传 `diagram.json` 和 `sketch.ino`。固件用 GPIO 位敲 74HC595（PA5/PA7/PB0），
-不依赖 SPI 库；MODE 按键循环切换 12 种效果。
-
-注意：
-
-- Wokwi 官方**没有电池、电容、稳压器元件**。不要在 `diagram.json` 里放
-  `wokwi-battery-aa` / `wokwi-capacitor`：未知元件会导致整张图加载失败，所有灯都不亮。
-  仿真用 Blue Pill 的 3V3（经 SW2）代表稳压后的 3.3V；实物按 `design_lowpower.md`
-  用 3×AAA + MCP1700。
-- Wokwi Blue Pill 的引脚键是板级命名 `A0`、`A5`、`A7`、`B0`、`GND.1`、`3V3.1`，
-  不是芯片名 `PA5`/`PB0`；写成芯片名不会真正连上 MCU。
-- 104 根 LED 行列线用空颜色隐藏，心形布局保持干净；电气连接仍然有效。
-- 仿真假象：SW2 只断 595 的 VCC，Blue Pill 仍由 USB 供电并驱动 595 输入，
-  所以关掉 SW2 后灯可能仍然微亮/不灭。实物 SW2 在电池总线上，会同时断掉 MCU，
-  不受影响。
-
-### Wokwi VS Code 扩展
-1. 编译固件：`~/.local/bin/pio run -e bluepill_f103c8`
-2. 安装扩展 `wokwi.wokwi-vscode` 并激活许可证
-   （F1 → `Wokwi: Request a New License`）。
-3. F1 → `Wokwi: Start Simulator`。
-
-扩展会监视 `.pio/build/bluepill_f103c8/firmware.bin` 和 `firmware.elf`，
-重新编译后自动加载。
+- `wokwi.toml` — Wokwi VS Code 扩展的固件 / 自定义芯片路径
 
 ## 仿真电路
+
 - STM32F103C8T6 Blue Pill
-- U2 = 列寄存器（近端），U3 = 行寄存器（远端），74HC595 级联
-- 7 × 1kΩ 列限流电阻
-- 52 颗红色 LED，8×7 矩阵，4 个空位
-- MODE 按键接 PA0 → GND（内部上拉，下降沿中断 + 200ms 锁定）
-- SW2 滑动开关串在 3V3 → 595 VCC/MR 路径上（代表电源开关）
-- 12 种效果：常亮、同步呼吸、内外交替呼吸、心跳双闪、外圈顺时针流水、
-  内圈顺时针流水、双圈同向流水、双圈反向流水、双圈追逐光带、流水渐亮渐灭、
-  外圈亮内圈追逐、随机闪烁+呼吸
+- U2 = IS31FL3731 自定义芯片模型（I2C 0x74，CA1–CA8 驱动 52 颗 LED）
+- 52 颗红色 LED，8×7 矩阵，4 个空位（R1C4、R8C1、R8C2、R8C7）
+- MODE 按键：PA0 → GND（内部上拉，软件消抖）
+- I2C1：PB6 = SCL，PB7 = SDA
+- PB5 = SHDN，高电平使能
 
-## 引脚映射
-- PA5 → 两颗 74HC595 的 SHCP（11）
-- PA7 → U2 的 DS（14）
-- PB0 → 两颗 74HC595 的 STCP（12）
-- U2 Q7S（9）→ U3 DS（14）
-- U2 Q0..Q6 → 1kΩ → COL1..COL7（列低有效）
-- U3 Q0..Q7 → ROW1..ROW8（行高有效）
-- PA0 → MODE 按键 → GND
-- 两颗 OE（13）→ GND；MR（10）→ +BAT（仿真中经 SW2）；
-  VCC（16）→ +BAT；GND（8）→ GND
+## 硬件连接摘要
 
-## 固件
-- 8×7 扫描，52 颗 LED，16 级逐颗 PWM，约 250Hz 刷新
-- `COL_ACTIVE_LOW = 1`：列输出灌电流（直接驱动）
-- `heartMask` 决定哪些位置有 LED
-  （1 基空位：R1C4、R8C1、R8C2、R8C7）
-- PA0 下降沿中断（200ms 锁定），循环切换 12 种效果
-- 74HC595 用 GPIO 位敲，没有 SPI 依赖
-
-## 实物设计（详见 `design_lowpower.md`）
-- 3×AAA（4.5V）→ SW2 → +BAT → 74HC595 的 VCC/MR 和 LED 阳极
-- +BAT → MCP1700-3302E/TO（TO-92，3.3V）→ Blue Pill 的 3V3
-- Blue Pill 板载 AMS1117 不参与供电；VIN/5V/USB 不接
-- 7 × 1kΩ 列限流；LED 阳极接行、阴极接列
-- 单颗峰值电流约 2.2mA，一行约 15mA，远低于 74HC595 的电流上限
-- MCP1700 和两颗 595 就近放 10µF + 100nF 去耦
+- 3×AAA（4.5V）→ SW2 → IS31FL3731 的 VCC / LED 供电
+- 3×AAA → MCP1700-3302E（3.3V）→ Blue Pill 的 3V3
+- Blue Pill 的 VIN/5V/USB 不接；板载 AMS1117 不参与供电
+- IS31FL3731：I2C 0x74（AD 接地），R_EXT 设定 52 颗 LED 的恒流
+- 52 颗 LED 按 `design_is31fl3731.md` 的接线表接到 CA1–CA8，无串联电阻
 
 ## 注意事项
-- 装配前确认 LED 极性与 Vf（红色约 1.8–2.2V）。
-- 不要用 220Ω 列电阻：整行电流会接近 74HC595 的整颗上限。
-- Blue Pill 只从 3V3 供电，不要把 4.5V 接进 VIN。
+
+- 装配前确认 LED 极性（红色 Vf 约 1.8–2.2V）。
+- 未使用的矩阵位置 PWM 必须保持 0；固件只写 8×7 区域。
+- 不要把 4.5V 接进 Blue Pill 的 VIN。
+- V2 的 74HC595 方案说明保留在 `design_lowpower.md` / `pro.md` 和 git 历史中。
