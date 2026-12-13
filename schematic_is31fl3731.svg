@@ -1195,15 +1195,15 @@
 <text x="60.0" y="1286.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" fill="#222" font-weight="normal">6. 电池供电时不要同时插 Blue Pill 的 USB/5V。用 SWD 调试，或先断开电池。</text>
 <text x="60.0" y="1308.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" fill="#222" font-weight="normal">7. 可选：在 SW1 与 +BAT 之间加 P-MOS 防反接（AO3401），栅极用 10kΩ 下拉到 GND。</text>
 <text x="60.0" y="1330.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" fill="#222" font-weight="normal">8. 蓝色网络标签同名即相连；LED 阵列的 CA 网络与 U2 的 CA 引脚一一对应。</text>
-<rect x="1700.0" y="1160.0" width="640.0" height="240.0" rx="0" fill="#fffdf8" stroke="#222" stroke-width="1.5"/>
-<line x1="1700.0" y1="1205.0" x2="2340.0" y2="1205.0" stroke="#222" stroke-width="1" stroke-linecap="round"/>
-<line x1="1700.0" y1="1270.0" x2="2340.0" y2="1270.0" stroke="#222" stroke-width="1" stroke-linecap="round"/>
-<line x1="1700.0" y1="1335.0" x2="2340.0" y2="1335.0" stroke="#222" stroke-width="1" stroke-linecap="round"/>
-<text x="1716.0" y="1188.0" font-family="Helvetica, Arial, sans-serif" font-size="17" text-anchor="start" fill="#111111" font-weight="bold">STM32 心形灯 V3 — IS31FL3731</text>
-<text x="1716.0" y="1234.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" fill="#111111" font-weight="normal">文件：schematic_is31fl3731.svg</text>
-<text x="1716.0" y="1256.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" fill="#111111" font-weight="normal">第 1/1 页  •  版本 A  •  2026-12-13  •  xiangxn</text>
-<text x="1716.0" y="1298.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" fill="#111111" font-weight="normal">U2: IS31FL3731-SALS2 / -QFLS2-TR</text>
-<text x="1716.0" y="1320.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" fill="#111111" font-weight="normal">U3: MCP1700-3302E/TO</text>
-<text x="1716.0" y="1362.0" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="start" fill="#111111" font-weight="normal">R_EXT = 20kΩ → 单颗平均 3.2mA；52 颗约 168mA</text>
-<text x="1716.0" y="1382.0" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="start" fill="#111111" font-weight="normal">+BAT 总电流约 195mA（全部满亮）</text>
+<rect x="1700.0" y="1182.0" width="640.0" height="240.0" rx="0" fill="#fffdf8" stroke="#222" stroke-width="1.5"/>
+<line x1="1700.0" y1="1227.0" x2="2340.0" y2="1227.0" stroke="#222" stroke-width="1" stroke-linecap="round"/>
+<line x1="1700.0" y1="1292.0" x2="2340.0" y2="1292.0" stroke="#222" stroke-width="1" stroke-linecap="round"/>
+<line x1="1700.0" y1="1357.0" x2="2340.0" y2="1357.0" stroke="#222" stroke-width="1" stroke-linecap="round"/>
+<text x="1716.0" y="1210.0" font-family="Helvetica, Arial, sans-serif" font-size="17" text-anchor="start" fill="#111111" font-weight="bold">STM32 心形灯 V3 — IS31FL3731</text>
+<text x="1716.0" y="1256.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" fill="#111111" font-weight="normal">文件：schematic_is31fl3731.svg</text>
+<text x="1716.0" y="1278.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" fill="#111111" font-weight="normal">第 1/1 页  •  版本 A  •  2026-12-13  •  xiangxn</text>
+<text x="1716.0" y="1320.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" fill="#111111" font-weight="normal">U2: IS31FL3731-SALS2 / -QFLS2-TR</text>
+<text x="1716.0" y="1342.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" fill="#111111" font-weight="normal">U3: MCP1700-3302E/TO</text>
+<text x="1716.0" y="1384.0" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="start" fill="#111111" font-weight="normal">R_EXT = 20kΩ → 单颗平均 3.2mA；52 颗约 168mA</text>
+<text x="1716.0" y="1404.0" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="start" fill="#111111" font-weight="normal">+BAT 总电流约 195mA（全部满亮）</text>
 </svg>
