@@ -2,3 +2,7 @@
 version = 1
 firmware = '.pio/build/bluepill_f103c8/firmware.bin'
 elf = '.pio/build/bluepill_f103c8/firmware.elf'
+
+[[chip]]
+name = 'is31fl3731'
+binary = 'chips/is31fl3731.chip.wasm'

@@ -3,379 +3,371 @@
   "author": "OpenAI",
   "editor": "wokwi",
   "parts": [
+    { "type": "chip-is31fl3731", "id": "u2", "top": 192, "left": -86.4, "attrs": {} },
     { "type": "board-stm32-bluepill", "id": "stm32", "top": 75.44, "left": 130.77, "attrs": {} },
-    { "type": "wokwi-74hc595", "id": "sr_col", "top": -20, "left": -120, "attrs": {} },
-    { "type": "wokwi-74hc595", "id": "sr_row", "top": -20, "left": 100, "attrs": {} },
-    { "type": "wokwi-resistor", "id": "rc0", "top": 80, "left": 390, "attrs": { "value": "1k" } },
-    { "type": "wokwi-resistor", "id": "rc1", "top": 142, "left": 390, "attrs": { "value": "1k" } },
-    { "type": "wokwi-resistor", "id": "rc2", "top": 204, "left": 390, "attrs": { "value": "1k" } },
-    { "type": "wokwi-resistor", "id": "rc3", "top": 266, "left": 390, "attrs": { "value": "1k" } },
-    { "type": "wokwi-resistor", "id": "rc4", "top": 328, "left": 390, "attrs": { "value": "1k" } },
-    { "type": "wokwi-resistor", "id": "rc5", "top": 390, "left": 390, "attrs": { "value": "1k" } },
-    { "type": "wokwi-resistor", "id": "rc6", "top": 452, "left": 390, "attrs": { "value": "1k" } },
     {
       "type": "wokwi-led",
       "id": "led_r0_c0",
       "top": -175,
       "left": 780,
-      "attrs": { "color": "red" }
+      "attrs": { "color": "red", "fps": "1000" }
     },
     {
       "type": "wokwi-led",
       "id": "led_r0_c1",
       "top": -186.6,
       "left": 841.7,
-      "attrs": { "color": "red" }
+      "attrs": { "color": "red", "fps": "1000" }
     },
     {
       "type": "wokwi-led",
       "id": "led_r0_c2",
       "top": -224.2,
       "left": 891.9,
-      "attrs": { "color": "red" }
+      "attrs": { "color": "red", "fps": "1000" }
     },
     {
       "type": "wokwi-led",
       "id": "led_r0_c4",
       "top": -270.5,
       "left": 934.9,
-      "attrs": { "color": "red" }
+      "attrs": { "color": "red", "fps": "1000" }
     },
     {
       "type": "wokwi-led",
       "id": "led_r0_c5",
       "top": -294.4,
       "left": 991.4,
-      "attrs": { "color": "red" }
+      "attrs": { "color": "red", "fps": "1000" }
     },
     {
       "type": "wokwi-led",
       "id": "led_r0_c6",
       "top": -269.2,
       "left": 1048.1,
-      "attrs": { "color": "red" }
+      "attrs": { "color": "red", "fps": "1000" }
     },
     {
       "type": "wokwi-led",
       "id": "led_r1_c0",
       "top": -217,
       "left": 1082.7,
-      "attrs": { "color": "red" }
+      "attrs": { "color": "red", "fps": "1000" }
     },
     {
       "type": "wokwi-led",
       "id": "led_r1_c1",
       "top": -155.7,
       "left": 1097.6,
-      "attrs": { "color": "red" }
+      "attrs": { "color": "red", "fps": "1000" }
     },
     {
       "type": "wokwi-led",
       "id": "led_r1_c2",
       "top": -92.6,
       "left": 1098.7,
-      "attrs": { "color": "red" }
+      "attrs": { "color": "red", "fps": "1000" }
     },
     {
       "type": "wokwi-led",
       "id": "led_r1_c3",
       "top": -31.8,
       "left": 1082.3,
-      "attrs": { "color": "red" }
+      "attrs": { "color": "red", "fps": "1000" }
     },
     {
       "type": "wokwi-led",
       "id": "led_r1_c4",
       "top": 24,
       "left": 1052.7,
-      "attrs": { "color": "red" }
+      "attrs": { "color": "red", "fps": "1000" }
     },
     {
       "type": "wokwi-led",
       "id": "led_r1_c5",
       "top": 74.8,
       "left": 1015.2,
-      "attrs": { "color": "red" }
+      "attrs": { "color": "red", "fps": "1000" }
     },
     {
       "type": "wokwi-led",
       "id": "led_r1_c6",
       "top": 121.7,
       "left": 972.7,
-      "attrs": { "color": "red" }
+      "attrs": { "color": "red", "fps": "1000" }
     },
     {
       "type": "wokwi-led",
       "id": "led_r2_c0",
       "top": 165.4,
       "left": 927.1,
-      "attrs": { "color": "red" }
+      "attrs": { "color": "red", "fps": "1000" }
     },
     {
       "type": "wokwi-led",
       "id": "led_r2_c1",
       "top": 206.9,
       "left": 879.4,
-      "attrs": { "color": "red" }
+      "attrs": { "color": "red", "fps": "1000" }
     },
     {
       "type": "wokwi-led",
       "id": "led_r2_c2",
       "top": -101,
       "left": 780,
-      "attrs": { "color": "red" }
+      "attrs": { "color": "red", "fps": "1000" }
     },
     {
       "type": "wokwi-led",
       "id": "led_r2_c3",
       "top": -118.4,
       "left": 831.5,
-      "attrs": { "color": "red" }
+      "attrs": { "color": "red", "fps": "1000" }
     },
     {
       "type": "wokwi-led",
       "id": "led_r2_c4",
       "top": -157.9,
       "left": 870.6,
-      "attrs": { "color": "red" }
+      "attrs": { "color": "red", "fps": "1000" }
     },
     {
       "type": "wokwi-led",
       "id": "led_r2_c5",
       "top": 246.6,
       "left": 830.2,
-      "attrs": { "color": "red" }
+      "attrs": { "color": "red", "fps": "1000" }
     },
     {
       "type": "wokwi-led",
       "id": "led_r2_c6",
       "top": 285,
       "left": 780,
-      "attrs": { "color": "red" }
+      "attrs": { "color": "red", "fps": "1000" }
     },
     {
       "type": "wokwi-led",
       "id": "led_r3_c0",
       "top": 246.6,
       "left": 729.8,
-      "attrs": { "color": "red" }
+      "attrs": { "color": "red", "fps": "1000" }
     },
     {
       "type": "wokwi-led",
       "id": "led_r3_c1",
       "top": 206.9,
       "left": 680.6,
-      "attrs": { "color": "red" }
+      "attrs": { "color": "red", "fps": "1000" }
     },
     {
       "type": "wokwi-led",
       "id": "led_r3_c2",
       "top": -157.2,
       "left": 922.1,
-      "attrs": { "color": "red" }
+      "attrs": { "color": "red", "fps": "1000" }
     },
     {
       "type": "wokwi-led",
       "id": "led_r3_c3",
       "top": -110.9,
       "left": 950.8,
-      "attrs": { "color": "red" }
+      "attrs": { "color": "red", "fps": "1000" }
     },
     {
       "type": "wokwi-led",
       "id": "led_r3_c4",
       "top": -55.7,
       "left": 955.3,
-      "attrs": { "color": "red" }
+      "attrs": { "color": "red", "fps": "1000" }
     },
     {
       "type": "wokwi-led",
       "id": "led_r3_c5",
       "top": 165.4,
       "left": 632.9,
-      "attrs": { "color": "red" }
+      "attrs": { "color": "red", "fps": "1000" }
     },
     {
       "type": "wokwi-led",
       "id": "led_r3_c6",
       "top": 121.7,
       "left": 587.3,
-      "attrs": { "color": "red" }
+      "attrs": { "color": "red", "fps": "1000" }
     },
     {
       "type": "wokwi-led",
       "id": "led_r4_c0",
       "top": 74.8,
       "left": 544.8,
-      "attrs": { "color": "red" }
+      "attrs": { "color": "red", "fps": "1000" }
     },
     {
       "type": "wokwi-led",
       "id": "led_r4_c1",
       "top": 24,
       "left": 507.3,
-      "attrs": { "color": "red" }
+      "attrs": { "color": "red", "fps": "1000" }
     },
     {
       "type": "wokwi-led",
       "id": "led_r4_c2",
       "top": -3.5,
       "left": 937.2,
-      "attrs": { "color": "red" }
+      "attrs": { "color": "red", "fps": "1000" }
     },
     {
       "type": "wokwi-led",
       "id": "led_r4_c3",
       "top": 41.7,
       "left": 904.9,
-      "attrs": { "color": "red" }
+      "attrs": { "color": "red", "fps": "1000" }
     },
     {
       "type": "wokwi-led",
       "id": "led_r4_c4",
       "top": 81.5,
       "left": 866,
-      "attrs": { "color": "red" }
+      "attrs": { "color": "red", "fps": "1000" }
     },
     {
       "type": "wokwi-led",
       "id": "led_r4_c5",
       "top": 117.9,
       "left": 823.9,
-      "attrs": { "color": "red" }
+      "attrs": { "color": "red", "fps": "1000" }
     },
     {
       "type": "wokwi-led",
       "id": "led_r4_c6",
       "top": -31.8,
       "left": 477.7,
-      "attrs": { "color": "red" }
+      "attrs": { "color": "red", "fps": "1000" }
     },
     {
       "type": "wokwi-led",
       "id": "led_r5_c0",
       "top": -92.6,
       "left": 461.3,
-      "attrs": { "color": "red" }
+      "attrs": { "color": "red", "fps": "1000" }
     },
     {
       "type": "wokwi-led",
       "id": "led_r5_c1",
       "top": 152,
       "left": 780,
-      "attrs": { "color": "red" }
+      "attrs": { "color": "red", "fps": "1000" }
     },
     {
       "type": "wokwi-led",
       "id": "led_r5_c2",
       "top": 117.9,
       "left": 736.1,
-      "attrs": { "color": "red" }
+      "attrs": { "color": "red", "fps": "1000" }
     },
     {
       "type": "wokwi-led",
       "id": "led_r5_c3",
       "top": 81.5,
       "left": 694,
-      "attrs": { "color": "red" }
+      "attrs": { "color": "red", "fps": "1000" }
     },
     {
       "type": "wokwi-led",
       "id": "led_r5_c4",
       "top": 41.7,
       "left": 655.1,
-      "attrs": { "color": "red" }
+      "attrs": { "color": "red", "fps": "1000" }
     },
     {
       "type": "wokwi-led",
       "id": "led_r5_c5",
       "top": -3.5,
       "left": 622.8,
-      "attrs": { "color": "red" }
+      "attrs": { "color": "red", "fps": "1000" }
     },
     {
       "type": "wokwi-led",
       "id": "led_r5_c6",
       "top": -155.7,
       "left": 462.4,
-      "attrs": { "color": "red" }
+      "attrs": { "color": "red", "fps": "1000" }
     },
     {
       "type": "wokwi-led",
       "id": "led_r6_c0",
       "top": -217,
       "left": 477.3,
-      "attrs": { "color": "red" }
+      "attrs": { "color": "red", "fps": "1000" }
     },
     {
       "type": "wokwi-led",
       "id": "led_r6_c1",
       "top": -55.7,
       "left": 604.7,
-      "attrs": { "color": "red" }
+      "attrs": { "color": "red", "fps": "1000" }
     },
     {
       "type": "wokwi-led",
       "id": "led_r6_c2",
       "top": -110.9,
       "left": 609.2,
-      "attrs": { "color": "red" }
+      "attrs": { "color": "red", "fps": "1000" }
     },
     {
       "type": "wokwi-led",
       "id": "led_r6_c3",
       "top": -157.2,
       "left": 637.9,
-      "attrs": { "color": "red" }
+      "attrs": { "color": "red", "fps": "1000" }
     },
     {
       "type": "wokwi-led",
       "id": "led_r6_c4",
       "top": -157.9,
       "left": 689.4,
-      "attrs": { "color": "red" }
+      "attrs": { "color": "red", "fps": "1000" }
     },
     {
       "type": "wokwi-led",
       "id": "led_r6_c5",
       "top": -118.4,
       "left": 728.5,
-      "attrs": { "color": "red" }
+      "attrs": { "color": "red", "fps": "1000" }
     },
     {
       "type": "wokwi-led",
       "id": "led_r6_c6",
       "top": -269.2,
       "left": 511.9,
-      "attrs": { "color": "red" }
+      "attrs": { "color": "red", "fps": "1000" }
     },
     {
       "type": "wokwi-led",
       "id": "led_r7_c2",
       "top": -294.4,
       "left": 568.6,
-      "attrs": { "color": "red" }
+      "attrs": { "color": "red", "fps": "1000" }
     },
     {
       "type": "wokwi-led",
       "id": "led_r7_c3",
       "top": -270.5,
       "left": 625.1,
-      "attrs": { "color": "red" }
+      "attrs": { "color": "red", "fps": "1000" }
     },
     {
       "type": "wokwi-led",
       "id": "led_r7_c4",
       "top": -224.2,
       "left": 668.1,
-      "attrs": { "color": "red" }
+      "attrs": { "color": "red", "fps": "1000" }
     },
     {
       "type": "wokwi-led",
       "id": "led_r7_c5",
       "top": -186.6,
       "left": 718.3,
-      "attrs": { "color": "red" }
+      "attrs": { "color": "red", "fps": "1000" }
     },
     {
       "type": "wokwi-pushbutton",
@@ -383,144 +375,120 @@
       "top": 323,
       "left": 134.4,
       "attrs": { "color": "green", "label": "MODE", "bounce": "0" }
-    },
-    {
-      "type": "wokwi-slide-switch",
-      "id": "sw2",
-      "top": -101.2,
-      "left": 3.1,
-      "attrs": { "value": "1" }
     }
   ],
   "connections": [
-    [ "stm32:A5", "sr_col:SHCP", "green", [] ],
-    [ "stm32:A5", "sr_row:SHCP", "green", [] ],
-    [ "stm32:A7", "sr_col:DS", "green", [] ],
-    [ "stm32:B0", "sr_col:STCP", "green", [] ],
-    [ "stm32:B0", "sr_row:STCP", "green", [] ],
-    [ "sr_col:Q7S", "sr_row:DS", "green", [] ],
-    [ "stm32:GND.1", "sr_col:GND", "black", [] ],
-    [ "stm32:GND.1", "sr_col:OE", "black", [] ],
-    [ "stm32:GND.1", "sr_row:GND", "black", [] ],
-    [ "stm32:GND.1", "sr_row:OE", "black", [] ],
-    [ "sr_col:Q0", "rc0:1", "blue", [] ],
-    [ "rc0:2", "led_r0_c0:C", "", [] ],
-    [ "rc0:2", "led_r1_c0:C", "", [] ],
-    [ "rc0:2", "led_r2_c0:C", "", [] ],
-    [ "rc0:2", "led_r3_c0:C", "", [] ],
-    [ "rc0:2", "led_r4_c0:C", "", [] ],
-    [ "rc0:2", "led_r5_c0:C", "", [] ],
-    [ "rc0:2", "led_r6_c0:C", "", [] ],
-    [ "sr_col:Q1", "rc1:1", "blue", [] ],
-    [ "rc1:2", "led_r0_c1:C", "", [] ],
-    [ "rc1:2", "led_r1_c1:C", "", [] ],
-    [ "rc1:2", "led_r2_c1:C", "", [] ],
-    [ "rc1:2", "led_r3_c1:C", "", [] ],
-    [ "rc1:2", "led_r4_c1:C", "", [] ],
-    [ "rc1:2", "led_r5_c1:C", "", [] ],
-    [ "rc1:2", "led_r6_c1:C", "", [] ],
-    [ "sr_col:Q2", "rc2:1", "blue", [] ],
-    [ "rc2:2", "led_r0_c2:C", "", [] ],
-    [ "rc2:2", "led_r1_c2:C", "", [] ],
-    [ "rc2:2", "led_r2_c2:C", "", [] ],
-    [ "rc2:2", "led_r3_c2:C", "", [] ],
-    [ "rc2:2", "led_r4_c2:C", "", [] ],
-    [ "rc2:2", "led_r5_c2:C", "", [] ],
-    [ "rc2:2", "led_r6_c2:C", "", [] ],
-    [ "rc2:2", "led_r7_c2:C", "", [] ],
-    [ "sr_col:Q3", "rc3:1", "blue", [] ],
-    [ "rc3:2", "led_r1_c3:C", "", [] ],
-    [ "rc3:2", "led_r2_c3:C", "", [] ],
-    [ "rc3:2", "led_r3_c3:C", "", [] ],
-    [ "rc3:2", "led_r4_c3:C", "", [] ],
-    [ "rc3:2", "led_r5_c3:C", "", [] ],
-    [ "rc3:2", "led_r6_c3:C", "", [] ],
-    [ "rc3:2", "led_r7_c3:C", "", [] ],
-    [ "sr_col:Q4", "rc4:1", "blue", [] ],
-    [ "rc4:2", "led_r0_c4:C", "", [] ],
-    [ "rc4:2", "led_r1_c4:C", "", [] ],
-    [ "rc4:2", "led_r2_c4:C", "", [] ],
-    [ "rc4:2", "led_r3_c4:C", "", [] ],
-    [ "rc4:2", "led_r4_c4:C", "", [] ],
-    [ "rc4:2", "led_r5_c4:C", "", [] ],
-    [ "rc4:2", "led_r6_c4:C", "", [] ],
-    [ "rc4:2", "led_r7_c4:C", "", [] ],
-    [ "sr_col:Q5", "rc5:1", "blue", [] ],
-    [ "rc5:2", "led_r0_c5:C", "", [] ],
-    [ "rc5:2", "led_r1_c5:C", "", [] ],
-    [ "rc5:2", "led_r2_c5:C", "", [] ],
-    [ "rc5:2", "led_r3_c5:C", "", [] ],
-    [ "rc5:2", "led_r4_c5:C", "", [] ],
-    [ "rc5:2", "led_r5_c5:C", "", [] ],
-    [ "rc5:2", "led_r6_c5:C", "", [] ],
-    [ "rc5:2", "led_r7_c5:C", "", [] ],
-    [ "sr_col:Q6", "rc6:1", "blue", [] ],
-    [ "rc6:2", "led_r0_c6:C", "", [] ],
-    [ "rc6:2", "led_r1_c6:C", "", [] ],
-    [ "rc6:2", "led_r2_c6:C", "", [] ],
-    [ "rc6:2", "led_r3_c6:C", "", [] ],
-    [ "rc6:2", "led_r4_c6:C", "", [] ],
-    [ "rc6:2", "led_r5_c6:C", "", [] ],
-    [ "rc6:2", "led_r6_c6:C", "", [] ],
-    [ "sr_row:Q0", "led_r0_c0:A", "", [] ],
-    [ "sr_row:Q0", "led_r0_c1:A", "", [] ],
-    [ "sr_row:Q0", "led_r0_c2:A", "", [] ],
-    [ "sr_row:Q0", "led_r0_c4:A", "", [] ],
-    [ "sr_row:Q0", "led_r0_c5:A", "", [] ],
-    [ "sr_row:Q0", "led_r0_c6:A", "", [] ],
-    [ "sr_row:Q1", "led_r1_c0:A", "", [] ],
-    [ "sr_row:Q1", "led_r1_c1:A", "", [] ],
-    [ "sr_row:Q1", "led_r1_c2:A", "", [] ],
-    [ "sr_row:Q1", "led_r1_c3:A", "", [] ],
-    [ "sr_row:Q1", "led_r1_c4:A", "", [] ],
-    [ "sr_row:Q1", "led_r1_c5:A", "", [] ],
-    [ "sr_row:Q1", "led_r1_c6:A", "", [] ],
-    [ "sr_row:Q2", "led_r2_c0:A", "", [] ],
-    [ "sr_row:Q2", "led_r2_c1:A", "", [] ],
-    [ "sr_row:Q2", "led_r2_c2:A", "", [] ],
-    [ "sr_row:Q2", "led_r2_c3:A", "", [] ],
-    [ "sr_row:Q2", "led_r2_c4:A", "", [] ],
-    [ "sr_row:Q2", "led_r2_c5:A", "", [] ],
-    [ "sr_row:Q2", "led_r2_c6:A", "", [] ],
-    [ "sr_row:Q3", "led_r3_c0:A", "", [] ],
-    [ "sr_row:Q3", "led_r3_c1:A", "", [] ],
-    [ "sr_row:Q3", "led_r3_c2:A", "", [] ],
-    [ "sr_row:Q3", "led_r3_c3:A", "", [] ],
-    [ "sr_row:Q3", "led_r3_c4:A", "", [] ],
-    [ "sr_row:Q3", "led_r3_c5:A", "", [] ],
-    [ "sr_row:Q3", "led_r3_c6:A", "", [] ],
-    [ "sr_row:Q4", "led_r4_c0:A", "", [] ],
-    [ "sr_row:Q4", "led_r4_c1:A", "", [] ],
-    [ "sr_row:Q4", "led_r4_c2:A", "", [] ],
-    [ "sr_row:Q4", "led_r4_c3:A", "", [] ],
-    [ "sr_row:Q4", "led_r4_c4:A", "", [] ],
-    [ "sr_row:Q4", "led_r4_c5:A", "", [] ],
-    [ "sr_row:Q4", "led_r4_c6:A", "", [] ],
-    [ "sr_row:Q5", "led_r5_c0:A", "", [] ],
-    [ "sr_row:Q5", "led_r5_c1:A", "", [] ],
-    [ "sr_row:Q5", "led_r5_c2:A", "", [] ],
-    [ "sr_row:Q5", "led_r5_c3:A", "", [] ],
-    [ "sr_row:Q5", "led_r5_c4:A", "", [] ],
-    [ "sr_row:Q5", "led_r5_c5:A", "", [] ],
-    [ "sr_row:Q5", "led_r5_c6:A", "", [] ],
-    [ "sr_row:Q6", "led_r6_c0:A", "", [] ],
-    [ "sr_row:Q6", "led_r6_c1:A", "", [] ],
-    [ "sr_row:Q6", "led_r6_c2:A", "", [] ],
-    [ "sr_row:Q6", "led_r6_c3:A", "", [] ],
-    [ "sr_row:Q6", "led_r6_c4:A", "", [] ],
-    [ "sr_row:Q6", "led_r6_c5:A", "", [] ],
-    [ "sr_row:Q6", "led_r6_c6:A", "", [] ],
-    [ "sr_row:Q7", "led_r7_c2:A", "", [] ],
-    [ "sr_row:Q7", "led_r7_c3:A", "", [] ],
-    [ "sr_row:Q7", "led_r7_c4:A", "", [] ],
-    [ "sr_row:Q7", "led_r7_c5:A", "", [] ],
+    [ "u2:VCC", "stm32:3V3.1", "red", [] ],
+    [ "u2:GND", "stm32:GND.1", "black", [] ],
+    [ "u2:SDA", "stm32:B7", "green", [] ],
+    [ "u2:SCL", "stm32:B6", "green", [] ],
+    [ "u2:SDB", "stm32:B5", "green", [] ],
     [ "btn_mode:1.l", "stm32:A0", "green", [] ],
     [ "btn_mode:2.l", "stm32:GND.1", "black", [] ],
-    [ "sw2:2", "sr_col:VCC", "red", [] ],
-    [ "sw2:2", "sr_col:MR", "red", [] ],
-    [ "sw2:2", "sr_row:VCC", "red", [] ],
-    [ "sw2:2", "sr_row:MR", "red", [] ],
-    [ "stm32:3V3.1", "sw2:3", "red", [] ]
+    [ "u2:CA1", "led_r0_c0:C", "", [] ],
+    [ "u2:CA2", "led_r0_c0:A", "", [] ],
+    [ "u2:CA1", "led_r0_c1:C", "", [] ],
+    [ "u2:CA3", "led_r0_c1:A", "", [] ],
+    [ "u2:CA1", "led_r0_c2:C", "", [] ],
+    [ "u2:CA4", "led_r0_c2:A", "", [] ],
+    [ "u2:CA1", "led_r0_c4:C", "", [] ],
+    [ "u2:CA6", "led_r0_c4:A", "", [] ],
+    [ "u2:CA1", "led_r0_c5:C", "", [] ],
+    [ "u2:CA7", "led_r0_c5:A", "", [] ],
+    [ "u2:CA1", "led_r0_c6:C", "", [] ],
+    [ "u2:CA8", "led_r0_c6:A", "", [] ],
+    [ "u2:CA2", "led_r1_c0:C", "", [] ],
+    [ "u2:CA1", "led_r1_c0:A", "", [] ],
+    [ "u2:CA2", "led_r1_c1:C", "", [] ],
+    [ "u2:CA3", "led_r1_c1:A", "", [] ],
+    [ "u2:CA2", "led_r1_c2:C", "", [] ],
+    [ "u2:CA4", "led_r1_c2:A", "", [] ],
+    [ "u2:CA2", "led_r1_c3:C", "", [] ],
+    [ "u2:CA5", "led_r1_c3:A", "", [] ],
+    [ "u2:CA2", "led_r1_c4:C", "", [] ],
+    [ "u2:CA6", "led_r1_c4:A", "", [] ],
+    [ "u2:CA2", "led_r1_c5:C", "", [] ],
+    [ "u2:CA7", "led_r1_c5:A", "", [] ],
+    [ "u2:CA2", "led_r1_c6:C", "", [] ],
+    [ "u2:CA8", "led_r1_c6:A", "", [] ],
+    [ "u2:CA3", "led_r2_c0:C", "", [] ],
+    [ "u2:CA1", "led_r2_c0:A", "", [] ],
+    [ "u2:CA3", "led_r2_c1:C", "", [] ],
+    [ "u2:CA2", "led_r2_c1:A", "", [] ],
+    [ "u2:CA3", "led_r2_c2:C", "", [] ],
+    [ "u2:CA4", "led_r2_c2:A", "", [] ],
+    [ "u2:CA3", "led_r2_c3:C", "", [] ],
+    [ "u2:CA5", "led_r2_c3:A", "", [] ],
+    [ "u2:CA3", "led_r2_c4:C", "", [] ],
+    [ "u2:CA6", "led_r2_c4:A", "", [] ],
+    [ "u2:CA3", "led_r2_c5:C", "", [] ],
+    [ "u2:CA7", "led_r2_c5:A", "", [] ],
+    [ "u2:CA3", "led_r2_c6:C", "", [] ],
+    [ "u2:CA8", "led_r2_c6:A", "", [] ],
+    [ "u2:CA4", "led_r3_c0:C", "", [] ],
+    [ "u2:CA1", "led_r3_c0:A", "", [] ],
+    [ "u2:CA4", "led_r3_c1:C", "", [] ],
+    [ "u2:CA2", "led_r3_c1:A", "", [] ],
+    [ "u2:CA4", "led_r3_c2:C", "", [] ],
+    [ "u2:CA3", "led_r3_c2:A", "", [] ],
+    [ "u2:CA4", "led_r3_c3:C", "", [] ],
+    [ "u2:CA5", "led_r3_c3:A", "", [] ],
+    [ "u2:CA4", "led_r3_c4:C", "", [] ],
+    [ "u2:CA6", "led_r3_c4:A", "", [] ],
+    [ "u2:CA4", "led_r3_c5:C", "", [] ],
+    [ "u2:CA7", "led_r3_c5:A", "", [] ],
+    [ "u2:CA4", "led_r3_c6:C", "", [] ],
+    [ "u2:CA8", "led_r3_c6:A", "", [] ],
+    [ "u2:CA5", "led_r4_c0:C", "", [] ],
+    [ "u2:CA1", "led_r4_c0:A", "", [] ],
+    [ "u2:CA5", "led_r4_c1:C", "", [] ],
+    [ "u2:CA2", "led_r4_c1:A", "", [] ],
+    [ "u2:CA5", "led_r4_c2:C", "", [] ],
+    [ "u2:CA3", "led_r4_c2:A", "", [] ],
+    [ "u2:CA5", "led_r4_c3:C", "", [] ],
+    [ "u2:CA4", "led_r4_c3:A", "", [] ],
+    [ "u2:CA5", "led_r4_c4:C", "", [] ],
+    [ "u2:CA6", "led_r4_c4:A", "", [] ],
+    [ "u2:CA5", "led_r4_c5:C", "", [] ],
+    [ "u2:CA7", "led_r4_c5:A", "", [] ],
+    [ "u2:CA5", "led_r4_c6:C", "", [] ],
+    [ "u2:CA8", "led_r4_c6:A", "", [] ],
+    [ "u2:CA6", "led_r5_c0:C", "", [] ],
+    [ "u2:CA1", "led_r5_c0:A", "", [] ],
+    [ "u2:CA6", "led_r5_c1:C", "", [] ],
+    [ "u2:CA2", "led_r5_c1:A", "", [] ],
+    [ "u2:CA6", "led_r5_c2:C", "", [] ],
+    [ "u2:CA3", "led_r5_c2:A", "", [] ],
+    [ "u2:CA6", "led_r5_c3:C", "", [] ],
+    [ "u2:CA4", "led_r5_c3:A", "", [] ],
+    [ "u2:CA6", "led_r5_c4:C", "", [] ],
+    [ "u2:CA5", "led_r5_c4:A", "", [] ],
+    [ "u2:CA6", "led_r5_c5:C", "", [] ],
+    [ "u2:CA7", "led_r5_c5:A", "", [] ],
+    [ "u2:CA6", "led_r5_c6:C", "", [] ],
+    [ "u2:CA8", "led_r5_c6:A", "", [] ],
+    [ "u2:CA7", "led_r6_c0:C", "", [] ],
+    [ "u2:CA1", "led_r6_c0:A", "", [] ],
+    [ "u2:CA7", "led_r6_c1:C", "", [] ],
+    [ "u2:CA2", "led_r6_c1:A", "", [] ],
+    [ "u2:CA7", "led_r6_c2:C", "", [] ],
+    [ "u2:CA3", "led_r6_c2:A", "", [] ],
+    [ "u2:CA7", "led_r6_c3:C", "", [] ],
+    [ "u2:CA4", "led_r6_c3:A", "", [] ],
+    [ "u2:CA7", "led_r6_c4:C", "", [] ],
+    [ "u2:CA5", "led_r6_c4:A", "", [] ],
+    [ "u2:CA7", "led_r6_c5:C", "", [] ],
+    [ "u2:CA6", "led_r6_c5:A", "", [] ],
+    [ "u2:CA7", "led_r6_c6:C", "", [] ],
+    [ "u2:CA8", "led_r6_c6:A", "", [] ],
+    [ "u2:CA8", "led_r7_c2:C", "", [] ],
+    [ "u2:CA3", "led_r7_c2:A", "", [] ],
+    [ "u2:CA8", "led_r7_c3:C", "", [] ],
+    [ "u2:CA4", "led_r7_c3:A", "", [] ],
+    [ "u2:CA8", "led_r7_c4:C", "", [] ],
+    [ "u2:CA5", "led_r7_c4:A", "", [] ],
+    [ "u2:CA8", "led_r7_c5:C", "", [] ],
+    [ "u2:CA6", "led_r7_c5:A", "", [] ]
   ],
   "dependencies": {}
 }

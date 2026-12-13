@@ -1,1 +1,1 @@
-# No external libraries required. Arduino core + built-in SPI only.
+# No external libraries required. Arduino core + bundled Wire (I2C).

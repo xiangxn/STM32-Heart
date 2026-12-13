@@ -1,9 +1,22 @@
-# STM32 心形灯 — 3×AAA + 74HC595 低电流方案（V2.0）
+# STM32 心形灯 — 3×AAA + IS31FL3731 方案（V3）
 
-52 颗红色 LED 组成 8×7 双心形矩阵，Blue Pill 主控，两颗 74HC595（DIP-16）
-级联扫描。没有三极管、没有 ULN2803A、没有 5V 升压、没有 52 颗限流电阻。
+> **V3（当前）**：硬件与固件已改为 IS31FL3731 恒流矩阵驱动。
+> - 硬件：[design_is31fl3731.md](design_is31fl3731.md) + [schematic_is31fl3731.svg](schematic_is31fl3731.svg)
+> - 固件：根目录 [sketch.ino](sketch.ino)（I2C，地址 0x74）
+> - Wokwi：[diagram.json](diagram.json) 使用自定义芯片模型 [chips/is31fl3731.chip.c](chips/is31fl3731.chip.c) / `.wasm`，已在 [wokwi.toml](wokwi.toml) 注册。
+> - 下文 V2 的 74HC595 说明保留作历史参考。
 
-## 文件说明
+52 颗红色 LED 组成 8×7 双心形矩阵，Blue Pill 主控，IS31FL3731 通过 I2C
+恒流驱动，无串联限流电阻。
+
+## V3 文件说明
+
+- `design_is31fl3731.md` — V3 硬件设计：电流/电阻/电容核算、BOM、52 颗 LED 接线表
+- `schematic_is31fl3731.svg` / `.png` — V3 完整原理图（中文标注）
+- `chips/is31fl3731.chip.c` / `.chip.json` / `.chip.wasm` — Wokwi 自定义芯片模型
+- `diagram.json` — V3 Wokwi 电路；52 颗 LED 位置保持不变
+
+## V2 文件说明
 - `diagram.json` — Wokwi 电路：52 颗 LED + 2×74HC595 + 7×1kΩ + MODE 按键 + 电源开关
 - `sketch.ino` — Arduino 固件（唯一代码源）
 - `src/main.cpp` — PlatformIO 入口，编译根目录的 `sketch.ino`

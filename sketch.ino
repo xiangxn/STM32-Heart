@@ -1,58 +1,49 @@
 /*
- * STM32F103C8T6 Heart Light - Wokwi simulation V1.3
+ * STM32F103C8T6 Heart Light - IS31FL3731 V3
  *
- * 8 x 7 multiplexed matrix, 52 red LEDs arranged as a double heart
- * (32 LEDs on the outer ring, 20 on the inner ring; 4 unused positions).
- * 12 selectable effects (see 效果.md).
+ * 52 red LEDs in an 8x7 double-heart, driven by an IS31FL3731
+ * 9-pin charlieplex matrix (Matrix A only). No series resistors.
  *
- * Wokwi / real hardware:
- *   - Blue Pill STM32F103C8T6
- *   - Two cascaded 74HC595 shift registers
- *   - 7 x 1k column resistors
- *   - 52 red LEDs
- *   - Push button on PA0 for effect selection
+ * Hardware (see design_is31fl3731.md / schematic_is31fl3731.svg):
+ *   - 3xAAA 4.5V -> U2 IS31FL3731 VCC (LED supply) and MCP1700.
+ *   - MCP1700 -> 3.3V -> Blue Pill 3V3.
+ *   - I2C1: PB6 = SCL, PB7 = SDA, address 0x74 (AD = GND).
+ *   - PB5 = SHDN (high = enabled), PA0 = mode button to GND.
+ *   - CA1..CA8 -> LED array; CA9 and CB1..CB9 unused.
  *
- * Low-current direct drive (no ULN2803A / BC327 / BC337):
- *   column register Q0..Q6 -> 1k -> LED column cathodes (sink, ACTIVE LOW)
- *   row register Q0..Q7    -> LED row anodes           (source, ACTIVE HIGH)
+ * LED mapping (datasheet Figure 8):
+ *   Cx-y: cathode on CAx, anode on the y-th other CA pin (ascending).
+ *   Heart position (r=1..8, c=1..7) -> LED index (c-1) + 16*(r-1).
+ *   PWM register address = 0x24 + LED index (frame 0).
  *
- * Real board: 3xAAA 4.5V supplies the 595s and LEDs via +BAT; the Blue Pill
- * is powered from a 3.3V LDO (MCP1700). 74HC595 VIH at 4.5V is about 3.15V,
- * so the 3.3V MCU logic is just enough.
- *
- * Wokwi note: the Wokwi 74HC595 model may not accept 3.3V inputs with VCC at
- * 4.5V. In the Wokwi diagram the 595 VCC/MR are therefore tied to the board
- * 3.3V rail; the real board keeps them on +BAT 4.5V.
- *
- * Wokwi wiring:
- *   PA5 -> both SRCLK (SHCP)
- *   PA7 -> column register SER
- *   PB0 -> both RCLK (STCP, latch)
- *   column register Q7S -> row register SER
- *   column register Q0..Q6 -> 1k -> LED column cathodes
- *   row register Q0..Q7 -> LED row anodes
- *   PA0 -> push button -> GND (internal pull-up, falling-edge interrupt,
- *          200 ms lockout)
- *
- * Scan timing:
- *   8 rows x 16 PWM phases x 31/32 us = 4000 us/frame = 250 Hz.
+ * Wokwi: a custom-chip model in chips/is31fl3731.chip.c emulates the
+ * IS31FL3731 register map and charlieplex scan; the real board uses the
+ * actual chip. The firmware below is identical for both.
  */
 
 #include <Arduino.h>
+#include <Wire.h>
 #include <string.h>
 
-static constexpr uint8_t PIN_DATA   = PA7;
-static constexpr uint8_t PIN_CLOCK  = PA5;
-static constexpr uint8_t PIN_LATCH  = PB0;
+static constexpr uint8_t PIN_SHDN   = PB5;
+static constexpr uint8_t PIN_SDA    = PB7;
+static constexpr uint8_t PIN_SCL    = PB6;
 static constexpr uint8_t PIN_BUTTON = PA0;
+
+static constexpr uint8_t IS31_ADDR = 0x74;
+
+static constexpr uint8_t REG_COMMAND     = 0xFD;
+static constexpr uint8_t PAGE_FUNCTION   = 0x0B;
+static constexpr uint8_t REG_CONFIG      = 0x00;
+static constexpr uint8_t REG_PICTURE     = 0x01;
+static constexpr uint8_t REG_SHUTDOWN    = 0x0A;
+static constexpr uint8_t REG_PWM_START   = 0x24;
+static constexpr uint8_t REG_LEDCTRL_END = 0x12;  // 0x00..0x11
 
 static constexpr uint8_t ROWS = 8;
 static constexpr uint8_t COLS = 7;
-static constexpr uint8_t PWM_LEVELS = 16;
 
-// 1 = direct 595 drive: column cathodes sink into the column 595 (active LOW).
-// 0 = only for an inverting column driver; not used in this low-current design.
-static constexpr uint8_t COL_ACTIVE_LOW = 1;
+static constexpr uint16_t FRAME_MS = 10;  // 100 Hz effect update
 
 // 1 = LED exists, 0 = empty matrix position. Total = 52.
 static const uint8_t heartMask[ROWS][COLS] = {
@@ -66,46 +57,39 @@ static const uint8_t heartMask[ROWS][COLS] = {
   {0, 0, 1, 1, 1, 1, 0},
 };
 
-/*
- * Physical ring order, matching the heart-shaped LED layout in diagram.json.
- * Each entry is a linear cell index: row * COLS + column.
- *
- * The layout script assigns the 32 outer-heart LEDs (sorted by row/column)
- * to the outer curve in equal-arc order, starting at the top dimple and
- * running clockwise. The 20 inner-heart LEDs form the inner ring the same way.
- */
+// Physical ring order, matching the heart-shaped LED layout in diagram.json.
 static const uint8_t RING_OUTER[32] = {
-   0,  1,  2,  4,  5,  6,   // row 0
-   7,  8,  9, 10, 11, 12, 13, // row 1
-  14, 15, 19, 20,           // row 2
-  21, 22, 26, 27,           // row 3
-  28, 29, 34,               // row 4
-  35, 41,                   // row 5
-  42, 48,                   // row 6
-  51, 52, 53, 54,           // row 7
+   0,  1,  2,  4,  5,  6,
+   7,  8,  9, 10, 11, 12, 13,
+  14, 15, 19, 20,
+  21, 22, 26, 27,
+  28, 29, 34,
+  35, 41,
+  42, 48,
+  51, 52, 53, 54,
 };
 
 static const uint8_t RING_INNER[20] = {
-  16, 17, 18,               // row 2
-  23, 24, 25,               // row 3
-  30, 31, 32, 33,           // row 4
-  36, 37, 38, 39, 40,       // row 5
-  43, 44, 45, 46, 47,       // row 6
+  16, 17, 18,
+  23, 24, 25,
+  30, 31, 32, 33,
+  36, 37, 38, 39, 40,
+  43, 44, 45, 46, 47,
 };
 
 enum EffectMode : uint8_t {
-  EFFECT_SOLID = 0,       // 1. all LEDs on
-  EFFECT_BREATH_SYNC,     // 2. both rings breathe together
-  EFFECT_BREATH_ALT,      // 3. outer / inner breathe in opposite phase
-  EFFECT_HEARTBEAT,       // 4. double-flash heartbeat
-  EFFECT_OUTER_CHASE,     // 5. outer ring chase
-  EFFECT_INNER_CHASE,     // 6. inner ring chase
-  EFFECT_BOTH_SAME,       // 7. both rings chase in the same direction
-  EFFECT_BOTH_OPPOSITE,   // 8. both rings chase in opposite directions
-  EFFECT_CHASE_BAND,      // 9. wide chasing light bands on both rings
-  EFFECT_CHASE_FADE,      // 10. chase with smooth fade-in / fade-out
-  EFFECT_OUTER_LIT_INNER_CHASE,  // 11. outer ring lit, inner ring chases
-  EFFECT_RANDOM_BREATH,   // 12. random flicker + breathing
+  EFFECT_SOLID = 0,
+  EFFECT_BREATH_SYNC,
+  EFFECT_BREATH_ALT,
+  EFFECT_HEARTBEAT,
+  EFFECT_OUTER_CHASE,
+  EFFECT_INNER_CHASE,
+  EFFECT_BOTH_SAME,
+  EFFECT_BOTH_OPPOSITE,
+  EFFECT_CHASE_BAND,
+  EFFECT_CHASE_FADE,
+  EFFECT_OUTER_LIT_INNER_CHASE,
+  EFFECT_RANDOM_BREATH,
   EFFECT_MODE_COUNT
 };
 
@@ -130,68 +114,132 @@ static uint32_t rngState = 0x1D872B41u;
 static uint8_t currentMode = EFFECT_SOLID;
 static uint32_t frameCounter = 0;
 static uint32_t modeStartFrame = 0;
-static volatile uint8_t buttonFlag = 0;
-static uint32_t lastButtonFrame = 0;
+static volatile bool buttonFlag = false;
+static uint32_t lastButtonMs = 0;
 
 static constexpr uint8_t CHASE_TAIL = 5;
-static constexpr uint16_t CHASE_STEP_FRAMES = 5;  // 20 ms per LED
-static constexpr uint32_t BREATH_PERIOD_FRAMES = 500;  // 2 s
+static constexpr uint16_t CHASE_STEP_FRAMES = 1;   // 10 ms per LED
+static constexpr uint32_t BREATH_PERIOD_FRAMES = 200;  // 2 s
 static constexpr uint8_t BAND_LEN_OUTER = 10;
 static constexpr uint8_t BAND_PLATEAU_OUTER = 4;
 static constexpr uint8_t BAND_LEN_INNER = 7;
 static constexpr uint8_t BAND_PLATEAU_INNER = 3;
 static constexpr uint8_t FADE_WINDOW_OUTER = 8;
 static constexpr uint8_t FADE_WINDOW_INNER = 6;
-static constexpr uint16_t RANDOM_REFRESH_FRAMES = 20;  // 80 ms
+static constexpr uint16_t RANDOM_REFRESH_FRAMES = 8;  // 80 ms
 
-// Bit-banged 74HC595 write: MSB first, row byte then column byte.
-// (No SPI library dependency, so the same sketch compiles on Wokwi and
-// PlatformIO's STM32 core.)
-static inline void write595(uint8_t rowBits, uint8_t colBits) {
-  digitalWrite(PIN_LATCH, LOW);
-  for (int8_t i = 7; i >= 0; --i) {
-    digitalWrite(PIN_DATA, (rowBits >> i) & 1u);
-    digitalWrite(PIN_CLOCK, HIGH);
-    digitalWrite(PIN_CLOCK, LOW);
-  }
-  for (int8_t i = 7; i >= 0; --i) {
-    digitalWrite(PIN_DATA, (colBits >> i) & 1u);
-    digitalWrite(PIN_CLOCK, HIGH);
-    digitalWrite(PIN_CLOCK, LOW);
-  }
-  digitalWrite(PIN_LATCH, HIGH);
+// ---------------------------------------------------------------------------
+// IS31FL3731 I2C
+// ---------------------------------------------------------------------------
+
+static void is31SelectPage(uint8_t page) {
+  Wire.beginTransmission(IS31_ADDR);
+  Wire.write(REG_COMMAND);
+  Wire.write(page);
+  Wire.endTransmission();
 }
+
+static void is31WriteReg(uint8_t reg, uint8_t value) {
+  Wire.beginTransmission(IS31_ADDR);
+  Wire.write(reg);
+  Wire.write(value);
+  Wire.endTransmission();
+}
+
+static void is31Init() {
+  // SDB has a 100k pulldown on the board; drive it high and let the chip boot.
+  pinMode(PIN_SHDN, OUTPUT);
+  digitalWrite(PIN_SHDN, HIGH);
+  delay(10);
+
+  Wire.setSDA(PIN_SDA);
+  Wire.setSCL(PIN_SCL);
+  Wire.begin();
+  Wire.setClock(400000);
+  delay(5);
+
+  // On Wokwi's STM32 model the first I2C transaction after Wire.begin()
+  // can be lost; burn it with an address-only probe.
+  Wire.beginTransmission(IS31_ADDR);
+  Wire.endTransmission();
+  delay(1);
+
+  // Software shutdown while configuring.
+  is31SelectPage(PAGE_FUNCTION);
+  is31WriteReg(REG_SHUTDOWN, 0x00);
+  is31WriteReg(REG_CONFIG, 0x00);   // picture mode
+  is31WriteReg(REG_PICTURE, 0x00);  // display frame 0
+
+  // Clear all 144 PWM registers in frame 0: 0x24..0xB3.
+  is31SelectPage(0x00);
+  for (uint8_t row = 0; row < 9; ++row) {
+    Wire.beginTransmission(IS31_ADDR);
+    Wire.write((uint8_t)(REG_PWM_START + 16 * row));
+    for (uint8_t i = 0; i < 16; ++i) {
+      Wire.write((uint8_t)0);
+    }
+    Wire.endTransmission();
+  }
+
+  // All LED control bits on. Unused positions stay dark because PWM = 0.
+  Wire.beginTransmission(IS31_ADDR);
+  Wire.write((uint8_t)0x00);
+  for (uint8_t i = 0; i < REG_LEDCTRL_END; ++i) {
+    Wire.write((uint8_t)0xFF);
+  }
+  Wire.endTransmission();
+
+  // Leave software shutdown, then make sure frame 0 is displayed.
+  is31SelectPage(PAGE_FUNCTION);
+  is31WriteReg(REG_SHUTDOWN, 0x01);
+  is31SelectPage(0x00);
+}
+
+// Write the 8x7 PWM values into frame 0. Each row is 7 consecutive bytes
+// starting at 0x24 + 16*row; column 8 and Matrix B stay 0.
+static void is31WriteFrame() {
+  for (uint8_t r = 0; r < ROWS; ++r) {
+    Wire.beginTransmission(IS31_ADDR);
+    Wire.write((uint8_t)(REG_PWM_START + 16 * r));
+    for (uint8_t c = 0; c < COLS; ++c) {
+      Wire.write(levels[r][c]);
+    }
+    Wire.endTransmission();
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Effects
+// ---------------------------------------------------------------------------
 
 static uint8_t triangleLevel(uint32_t t, uint32_t period) {
   uint32_t p = t % period;
   uint32_t half = period / 2;
   if (p < half) {
-    return (uint8_t)((p * 15u) / half);
+    return (uint8_t)((p * 255u) / half);
   }
-  return (uint8_t)(((period - p) * 15u) / half);
+  return (uint8_t)(((period - p) * 255u) / half);
 }
 
-// Perceptual breathing curve. A linear PWM triangle looks almost constantly
-// bright to the eye; squaring the duty cycle keeps the dim phase longer and
-// makes the pulse clearly visible (also on Wokwi's gamma-corrected LEDs).
+// Perceptual breathing curve: squaring the duty keeps the dim phase visible.
 static uint8_t breatheLevel(uint32_t t, uint32_t period) {
   uint8_t b = triangleLevel(t, period);
-  return (uint8_t)((uint16_t)b * b / 15u);
+  return (uint8_t)((uint16_t)b * b / 255u);
 }
 
 static uint8_t heartbeatLevel(uint32_t t) {
-  uint32_t p = t % 450;  // 450 frames = 1.8 s
-  if (p < 25) {
-    return 15;
+  uint32_t p = t % 180;  // 180 frames = 1.8 s
+  if (p < 10) {
+    return 255;
   }
-  if (p < 55) {
-    return (uint8_t)(15u - (p - 25u) * 15u / 30u);
+  if (p < 22) {
+    return (uint8_t)(255u - (p - 10u) * 255u / 12u);
   }
-  if (p >= 65 && p < 85) {
-    return 13;
+  if (p >= 26 && p < 34) {
+    return 221;
   }
-  if (p >= 85 && p < 125) {
-    return (uint8_t)(13u - (p - 85u) * 13u / 40u);
+  if (p >= 34 && p < 50) {
+    return (uint8_t)(221u - (p - 34u) * 221u / 16u);
   }
   return 0;
 }
@@ -203,7 +251,7 @@ static void chase(const uint8_t *ring, uint8_t count, uint16_t head,
     if (d >= CHASE_TAIL) {
       continue;
     }
-    uint8_t level = (uint8_t)(peak * (CHASE_TAIL - d) / CHASE_TAIL);
+    uint8_t level = (uint8_t)((uint16_t)peak * (CHASE_TAIL - d) / CHASE_TAIL);
     uint8_t cell = ring[i];
     uint8_t row = cell / COLS;
     uint8_t col = cell % COLS;
@@ -213,8 +261,6 @@ static void chase(const uint8_t *ring, uint8_t count, uint16_t head,
   }
 }
 
-// 9. Wide chasing band with a flat top: bandLen LEDs total, plateau of
-// `plateau` LEDs at full brightness, the rest fading out.
 static void chaseBand(const uint8_t *ring, uint8_t count, uint16_t head,
                       uint8_t bandLen, uint8_t plateau, uint8_t peak) {
   for (uint8_t i = 0; i < count; ++i) {
@@ -235,7 +281,7 @@ static void chaseBand(const uint8_t *ring, uint8_t count, uint16_t head,
   }
 }
 
-// Sub-LED ring position in 1/256 LED units (avoids overflow on long runs).
+// Sub-LED ring position in 1/256 LED units.
 static uint16_t ringPos(uint32_t t, uint8_t count) {
   uint32_t step = t / CHASE_STEP_FRAMES;
   uint16_t frac =
@@ -244,7 +290,6 @@ static uint16_t ringPos(uint32_t t, uint8_t count) {
   return (uint16_t)(((step % count) * 256u + frac) % span);
 }
 
-// 10. Symmetric travelling bump: each LED fades in, peaks, then fades out.
 static void fadeBump(const uint8_t *ring, uint8_t count, uint16_t pos,
                      uint8_t window, uint8_t peak) {
   const uint16_t span = (uint16_t)count * 256u;
@@ -271,22 +316,22 @@ static void fadeBump(const uint8_t *ring, uint8_t count, uint16_t pos,
   }
 }
 
-static uint8_t nextRandom(void) {
+static uint8_t nextRandom() {
   rngState ^= rngState << 13;
   rngState ^= rngState >> 17;
   rngState ^= rngState << 5;
   return (uint8_t)(rngState >> 24);
 }
 
-static void refreshRandom(void) {
+static void refreshRandom() {
   for (uint8_t r = 0; r < ROWS; ++r) {
     for (uint8_t c = 0; c < COLS; ++c) {
       if (!heartMask[r][c]) {
         randLevels[r][c] = 0;
         continue;
       }
-      uint8_t v = nextRandom() & 0x0F;
-      randLevels[r][c] = (uint8_t)((uint16_t)v * v / 15u);
+      uint8_t v = nextRandom();
+      randLevels[r][c] = (uint8_t)((uint16_t)v * v / 255u);
     }
   }
 }
@@ -301,13 +346,13 @@ static void fillMask(uint8_t level) {
   }
 }
 
-static void updateLevels(void) {
+static void updateLevels() {
   uint32_t t = frameCounter - modeStartFrame;
   memset(levels, 0, sizeof(levels));
 
   switch (currentMode) {
     case EFFECT_SOLID:
-      fillMask(15);
+      fillMask(255);
       break;
 
     case EFFECT_BREATH_SYNC: {
@@ -318,8 +363,8 @@ static void updateLevels(void) {
 
     case EFFECT_BREATH_ALT: {
       uint8_t outer = breatheLevel(t, BREATH_PERIOD_FRAMES);
-      uint8_t inner = breatheLevel(t + BREATH_PERIOD_FRAMES / 2,
-                                   BREATH_PERIOD_FRAMES);
+      uint8_t inner =
+          breatheLevel(t + BREATH_PERIOD_FRAMES / 2, BREATH_PERIOD_FRAMES);
       for (uint8_t i = 0; i < 32; ++i) {
         uint8_t cell = RING_OUTER[i];
         levels[cell / COLS][cell % COLS] = outer;
@@ -339,36 +384,36 @@ static void updateLevels(void) {
 
     case EFFECT_OUTER_CHASE: {
       uint16_t head = (t / CHASE_STEP_FRAMES) % 32;
-      chase(RING_OUTER, 32, head, 15);
+      chase(RING_OUTER, 32, head, 255);
       break;
     }
 
     case EFFECT_INNER_CHASE: {
       uint16_t head = (t / CHASE_STEP_FRAMES) % 20;
-      chase(RING_INNER, 20, head, 15);
+      chase(RING_INNER, 20, head, 255);
       break;
     }
 
     case EFFECT_BOTH_SAME: {
       uint16_t phase = t / CHASE_STEP_FRAMES;
-      chase(RING_OUTER, 32, phase % 32, 15);
-      chase(RING_INNER, 20, phase % 20, 15);
+      chase(RING_OUTER, 32, phase % 32, 255);
+      chase(RING_INNER, 20, phase % 20, 255);
       break;
     }
 
     case EFFECT_BOTH_OPPOSITE: {
       uint16_t phase = t / CHASE_STEP_FRAMES;
-      chase(RING_OUTER, 32, phase % 32, 15);
-      chase(RING_INNER, 20, (20 - 1) - (phase % 20), 15);
+      chase(RING_OUTER, 32, phase % 32, 255);
+      chase(RING_INNER, 20, (20 - 1) - (phase % 20), 255);
       break;
     }
 
     case EFFECT_CHASE_BAND: {
       uint16_t phase = t / CHASE_STEP_FRAMES;
       chaseBand(RING_OUTER, 32, phase % 32, BAND_LEN_OUTER,
-                BAND_PLATEAU_OUTER, 15);
+                BAND_PLATEAU_OUTER, 255);
       chaseBand(RING_INNER, 20, phase % 20, BAND_LEN_INNER,
-                BAND_PLATEAU_INNER, 15);
+                BAND_PLATEAU_INNER, 255);
       break;
     }
 
@@ -376,18 +421,18 @@ static void updateLevels(void) {
       uint16_t pOuter = ringPos(t, 32);
       uint16_t spanInner = (uint16_t)20u * 256u;
       uint16_t pInner = (uint16_t)((spanInner - ringPos(t, 20)) % spanInner);
-      fadeBump(RING_OUTER, 32, pOuter, FADE_WINDOW_OUTER, 15);
-      fadeBump(RING_INNER, 20, pInner, FADE_WINDOW_INNER, 15);
+      fadeBump(RING_OUTER, 32, pOuter, FADE_WINDOW_OUTER, 255);
+      fadeBump(RING_INNER, 20, pInner, FADE_WINDOW_INNER, 255);
       break;
     }
 
     case EFFECT_OUTER_LIT_INNER_CHASE: {
       for (uint8_t i = 0; i < 32; ++i) {
         uint8_t cell = RING_OUTER[i];
-        levels[cell / COLS][cell % COLS] = 10;
+        levels[cell / COLS][cell % COLS] = 170;
       }
       uint16_t head = (t / CHASE_STEP_FRAMES) % 20;
-      chase(RING_INNER, 20, head, 15);
+      chase(RING_INNER, 20, head, 255);
       break;
     }
 
@@ -400,7 +445,7 @@ static void updateLevels(void) {
         for (uint8_t c = 0; c < COLS; ++c) {
           if (heartMask[r][c]) {
             levels[r][c] =
-                (uint8_t)((uint16_t)randLevels[r][c] * breath / 15u);
+                (uint8_t)((uint16_t)randLevels[r][c] * breath / 255u);
           }
         }
       }
@@ -412,104 +457,64 @@ static void updateLevels(void) {
   }
 }
 
-static void nextMode(void) {
+static void nextMode() {
   currentMode = (uint8_t)((currentMode + 1u) % EFFECT_MODE_COUNT);
   modeStartFrame = frameCounter;
   Serial.print("Mode: ");
   Serial.println(MODE_NAMES[currentMode]);
 }
 
-static void onButtonFalling(void) {
-  buttonFlag = 1;
+static void onButtonFalling() {
+  buttonFlag = true;
 }
 
-static void pollButton(void) {
+static void pollButton() {
   if (!buttonFlag) {
     return;
   }
-  buttonFlag = 0;
-  // 50 frames = 200 ms lockout, also debounces the mechanical button.
-  if ((uint32_t)(frameCounter - lastButtonFrame) < 50) {
+  buttonFlag = false;
+  uint32_t now = millis();
+  if ((uint32_t)(now - lastButtonMs) < 200) {
     return;
   }
-  lastButtonFrame = frameCounter;
+  lastButtonMs = now;
   nextMode();
 }
 
-static void renderOneSlot(uint8_t row, uint8_t phase) {
-  uint8_t rowBits = 0;
-  uint8_t colBits = COL_ACTIVE_LOW ? 0xFF : 0x00;
+// ---------------------------------------------------------------------------
+// Arduino entry points
+// ---------------------------------------------------------------------------
 
-  for (uint8_t c = 0; c < COLS; ++c) {
-    if (!heartMask[row][c]) {
-      continue;
-    }
-    if (levels[row][c] > phase) {
-      rowBits |= (uint8_t)(1u << row);
-      if (COL_ACTIVE_LOW) {
-        colBits &= (uint8_t)~(1u << c);
-      } else {
-        colBits |= (uint8_t)(1u << c);
-      }
-    }
-  }
-
-  if (COL_ACTIVE_LOW) {
-    colBits |= 0x80;  // Q7 of the column register is unused; keep it off.
-  }
-
-  write595(rowBits, colBits);
-}
-
-void setup(void) {
-  pinMode(PIN_DATA, OUTPUT);
-  pinMode(PIN_CLOCK, OUTPUT);
-  pinMode(PIN_LATCH, OUTPUT);
-  digitalWrite(PIN_DATA, LOW);
-  digitalWrite(PIN_CLOCK, LOW);
-  digitalWrite(PIN_LATCH, HIGH);
-
+void setup() {
   pinMode(PIN_BUTTON, INPUT_PULLUP);
-  attachInterrupt(digitalPinToInterrupt(PIN_BUTTON), onButtonFalling,
-                  FALLING);
+  attachInterrupt(digitalPinToInterrupt(PIN_BUTTON), onButtonFalling, FALLING);
+
+  Serial.begin(115200);
+  Serial.println("STM32 Heart Light V3 - IS31FL3731");
+  Serial.println("52 red LEDs: 32 outer + 20 inner, 8x7 charlieplex.");
+  Serial.println("12 effects. PA0 button cycles; first mode: SOLID.");
+
+  is31Init();
 
   currentMode = EFFECT_SOLID;
   modeStartFrame = frameCounter;
   updateLevels();
-
-  write595(0x00, COL_ACTIVE_LOW ? 0xFF : 0x00);
-
-  Serial.begin(115200);
-  Serial.println("STM32 Heart Light Wokwi V1.3");
-  Serial.println("52 red LEDs: 32 outer + 20 inner, 8x7 matrix.");
-  Serial.println("12 effects. PA0 button cycles; first mode: SOLID.");
+  is31WriteFrame();
 }
 
-void loop(void) {
+void loop() {
   pollButton();
-  updateLevels();
 
-  // 8 rows x 16 PWM phases. Average frame time is exactly 4000 us.
-  uint32_t deadline = micros();
-  uint8_t frac = 0;
-
-  for (uint8_t slot = 0; slot < ROWS * PWM_LEVELS; ++slot) {
-    uint8_t row = slot / PWM_LEVELS;
-    uint8_t phase = slot % PWM_LEVELS;
-
-    renderOneSlot(row, phase);
-
-    deadline += 31;
-    frac += 25;  // Add 0.25 us per slot
-    if (frac >= 100) {
-      ++deadline;
-      frac -= 100;
+  static uint32_t nextFrameMs = 0;
+  uint32_t now = millis();
+  if ((int32_t)(now - nextFrameMs) >= 0) {
+    nextFrameMs += FRAME_MS;
+    if ((int32_t)(now - nextFrameMs) > 0) {
+      nextFrameMs = now + FRAME_MS;
     }
 
-    while ((int32_t)(micros() - deadline) < 0) {
-      // Wait for the next 31/32 us sub-slot.
-    }
+    updateLevels();
+    is31WriteFrame();
+    ++frameCounter;
   }
-
-  ++frameCounter;
 }
