@@ -1,10 +1,14 @@
 /*
  * Heart LED layout: 52 LEDs in an 8x7 matrix, split into two chains.
  *
- * Cell index (row-major) = row * 7 + col.  Both rings use the physical
- * order of the LEDs in diagram.json:
- *   - position 0 is the top notch (the V at the top centre),
- *   - indices increase clockwise around the heart,
+ * Cell index (row-major) = row * 7 + col.  D1..D52 follow the row-major
+ * sequence of installed cells: rows 1..7 are full (D1..D49), row 8 has 3
+ * LEDs at R8C3..R8C5 (D50..D52), leaving R8C1, R8C2, R8C6, R8C7 empty.
+ * The numbering is also the physical order of the LEDs in diagram.json:
+ *   - OUTER = outer ring D1..D32 (cells 0..31),
+ *   - INNER = inner ring D33..D52 (cells 32..48 and 51..53),
+ *   - position 0 of each ring is its top notch (the V at the top centre),
+ *   - indices increase clockwise around each ring,
  *   - the bottom tip is at OUTER_COUNT/2 and INNER_COUNT/2.
  */
 #pragma once

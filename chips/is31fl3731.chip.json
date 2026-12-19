@@ -2,7 +2,11 @@
   "name": "is31fl3731",
   "author": "xiangxn",
   "pins": [
+    "", "", "", "",
     "VCC", "GND", "SDA", "SCL", "SDB",
-    "CA1", "CA2", "CA3", "CA4", "CA5", "CA6", "CA7", "CA8", "CA9"
+    "", "", "", "", "",
+    "", "", "",
+    "CA9", "CA8", "CA7", "CA6", "CA5", "CA4", "CA3", "CA2", "CA1",
+    "", ""
   ]
 }

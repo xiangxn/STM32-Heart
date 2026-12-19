@@ -181,7 +181,7 @@ wokwi-cli chip compile chips/is31fl3731.chip.c -o chips/is31fl3731.chip.wasm
 
 - STM32F103C8T6 Blue Pill
 - U2 = IS31FL3731 自定义芯片模型（I2C 0x74，CA1–CA8 驱动 52 颗 LED）
-- 52 颗红色 LED，8×7 矩阵，4 个空位（R1C4、R8C1、R8C2、R8C7）
+- 52 颗红色 LED，8×7 矩阵，4 个空位（R8C1、R8C2、R8C6、R8C7）
 - MODE 按键：PA0 → GND（内部上拉，软件消抖）
 - I2C1：PB6 = SCL，PB7 = SDA
 - PB5 = SHDN，高电平使能

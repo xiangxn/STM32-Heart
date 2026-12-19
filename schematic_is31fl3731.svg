@@ -180,7 +180,9 @@
 <line x1="166.0" y1="1052.0" x2="194.0" y2="1052.0" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
 <line x1="171.0" y1="1058.0" x2="189.0" y2="1058.0" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
 <line x1="176.0" y1="1064.0" x2="184.0" y2="1064.0" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
-<line x1="220.0" y1="1020.0" x2="220.0" y2="1040.0" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
+<text x="220.0" y="1020.0" font-family="Helvetica, Arial, sans-serif" font-size="14" text-anchor="start" fill="#0047b3" font-weight="bold">BTN</text>
+<line x1="220.0" y1="1023.0" x2="246.0" y2="1023.0" stroke="#0047b3" stroke-width="1.2" stroke-linecap="round"/>
+<line x1="220.0" y1="1024.0" x2="220.0" y2="1040.0" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
 <line x1="220.0" y1="1028.0" x2="220.0" y2="1040.0" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
 <line x1="207.0" y1="1040.0" x2="233.0" y2="1040.0" stroke="#8b1a1a" stroke-width="3" stroke-linecap="round"/>
 <line x1="207.0" y1="1050.0" x2="233.0" y2="1050.0" stroke="#8b1a1a" stroke-width="2.5" stroke-linecap="round"/>
@@ -490,8 +492,20 @@
 <text x="1775.0" y="333.0" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" fill="#0047b3" font-weight="bold">A CA4</text>
 <text x="1725.0" y="246.0" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="start" fill="#111111" font-weight="normal">D3</text>
 <text x="1725.0" y="331.0" font-family="Helvetica, Arial, sans-serif" font-size="8" text-anchor="start" fill="#555" font-weight="normal">C1-3</text>
-<rect x="1844.0" y="244.0" width="82.0" height="82.0" rx="0" fill="none" stroke="#c0c0c0" stroke-width="1" stroke-dasharray="5,4"/>
-<text x="1885.0" y="289.0" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#999" font-weight="normal">空位</text>
+<line x1="1885.0" y1="260.3" x2="1885.0" y2="273.6" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
+<line x1="1885.0" y1="296.4" x2="1885.0" y2="309.7" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
+<polyline points="1873.6,296.4 1896.4,296.4 1885.0,273.6 1873.6,296.4" fill="none" stroke="#8b1a1a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="1871.7" y1="273.6" x2="1898.3" y2="273.6" stroke="#8b1a1a" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="1866.0" y1="283.1" x2="1856.5" y2="273.6" stroke="#8b1a1a" stroke-width="1.3" stroke-linecap="round"/>
+<line x1="1856.5" y1="273.6" x2="1861.2" y2="273.6" stroke="#8b1a1a" stroke-width="1.3" stroke-linecap="round"/>
+<line x1="1856.5" y1="273.6" x2="1856.5" y2="278.4" stroke="#8b1a1a" stroke-width="1.3" stroke-linecap="round"/>
+<line x1="1873.6" y1="283.1" x2="1864.1" y2="273.6" stroke="#8b1a1a" stroke-width="1.3" stroke-linecap="round"/>
+<line x1="1864.1" y1="273.6" x2="1868.8" y2="273.6" stroke="#8b1a1a" stroke-width="1.3" stroke-linecap="round"/>
+<line x1="1864.1" y1="273.6" x2="1864.1" y2="278.4" stroke="#8b1a1a" stroke-width="1.3" stroke-linecap="round"/>
+<text x="1885.0" y="247.0" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" fill="#0047b3" font-weight="bold">K CA1</text>
+<text x="1885.0" y="333.0" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" fill="#0047b3" font-weight="bold">A CA5</text>
+<text x="1835.0" y="246.0" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="start" fill="#111111" font-weight="normal">D4</text>
+<text x="1835.0" y="331.0" font-family="Helvetica, Arial, sans-serif" font-size="8" text-anchor="start" fill="#555" font-weight="normal">C1-4</text>
 <line x1="1995.0" y1="260.3" x2="1995.0" y2="273.6" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
 <line x1="1995.0" y1="296.4" x2="1995.0" y2="309.7" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
 <polyline points="1983.6,296.4 2006.4,296.4 1995.0,273.6 1983.6,296.4" fill="none" stroke="#8b1a1a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
@@ -504,7 +518,7 @@
 <line x1="1974.1" y1="273.6" x2="1974.1" y2="278.4" stroke="#8b1a1a" stroke-width="1.3" stroke-linecap="round"/>
 <text x="1995.0" y="247.0" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" fill="#0047b3" font-weight="bold">K CA1</text>
 <text x="1995.0" y="333.0" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" fill="#0047b3" font-weight="bold">A CA6</text>
-<text x="1945.0" y="246.0" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="start" fill="#111111" font-weight="normal">D4</text>
+<text x="1945.0" y="246.0" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="start" fill="#111111" font-weight="normal">D5</text>
 <text x="1945.0" y="331.0" font-family="Helvetica, Arial, sans-serif" font-size="8" text-anchor="start" fill="#555" font-weight="normal">C1-5</text>
 <line x1="2105.0" y1="260.3" x2="2105.0" y2="273.6" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
 <line x1="2105.0" y1="296.4" x2="2105.0" y2="309.7" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
@@ -518,7 +532,7 @@
 <line x1="2084.1" y1="273.6" x2="2084.1" y2="278.4" stroke="#8b1a1a" stroke-width="1.3" stroke-linecap="round"/>
 <text x="2105.0" y="247.0" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" fill="#0047b3" font-weight="bold">K CA1</text>
 <text x="2105.0" y="333.0" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" fill="#0047b3" font-weight="bold">A CA7</text>
-<text x="2055.0" y="246.0" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="start" fill="#111111" font-weight="normal">D5</text>
+<text x="2055.0" y="246.0" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="start" fill="#111111" font-weight="normal">D6</text>
 <text x="2055.0" y="331.0" font-family="Helvetica, Arial, sans-serif" font-size="8" text-anchor="start" fill="#555" font-weight="normal">C1-6</text>
 <line x1="2215.0" y1="260.3" x2="2215.0" y2="273.6" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
 <line x1="2215.0" y1="296.4" x2="2215.0" y2="309.7" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
@@ -532,7 +546,7 @@
 <line x1="2194.1" y1="273.6" x2="2194.1" y2="278.4" stroke="#8b1a1a" stroke-width="1.3" stroke-linecap="round"/>
 <text x="2215.0" y="247.0" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" fill="#0047b3" font-weight="bold">K CA1</text>
 <text x="2215.0" y="333.0" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" fill="#0047b3" font-weight="bold">A CA8</text>
-<text x="2165.0" y="246.0" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="start" fill="#111111" font-weight="normal">D6</text>
+<text x="2165.0" y="246.0" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="start" fill="#111111" font-weight="normal">D7</text>
 <text x="2165.0" y="331.0" font-family="Helvetica, Arial, sans-serif" font-size="8" text-anchor="start" fill="#555" font-weight="normal">C1-7</text>
 <line x1="1555.0" y1="370.3" x2="1555.0" y2="383.6" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
 <line x1="1555.0" y1="406.4" x2="1555.0" y2="419.7" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
@@ -546,7 +560,7 @@
 <line x1="1534.1" y1="383.6" x2="1534.1" y2="388.4" stroke="#8b1a1a" stroke-width="1.3" stroke-linecap="round"/>
 <text x="1555.0" y="357.0" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" fill="#0047b3" font-weight="bold">K CA2</text>
 <text x="1555.0" y="443.0" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" fill="#0047b3" font-weight="bold">A CA1</text>
-<text x="1505.0" y="356.0" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="start" fill="#111111" font-weight="normal">D7</text>
+<text x="1505.0" y="356.0" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="start" fill="#111111" font-weight="normal">D8</text>
 <text x="1505.0" y="441.0" font-family="Helvetica, Arial, sans-serif" font-size="8" text-anchor="start" fill="#555" font-weight="normal">C2-1</text>
 <line x1="1665.0" y1="370.3" x2="1665.0" y2="383.6" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
 <line x1="1665.0" y1="406.4" x2="1665.0" y2="419.7" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
@@ -560,7 +574,7 @@
 <line x1="1644.1" y1="383.6" x2="1644.1" y2="388.4" stroke="#8b1a1a" stroke-width="1.3" stroke-linecap="round"/>
 <text x="1665.0" y="357.0" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" fill="#0047b3" font-weight="bold">K CA2</text>
 <text x="1665.0" y="443.0" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" fill="#0047b3" font-weight="bold">A CA3</text>
-<text x="1615.0" y="356.0" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="start" fill="#111111" font-weight="normal">D8</text>
+<text x="1615.0" y="356.0" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="start" fill="#111111" font-weight="normal">D9</text>
 <text x="1615.0" y="441.0" font-family="Helvetica, Arial, sans-serif" font-size="8" text-anchor="start" fill="#555" font-weight="normal">C2-2</text>
 <line x1="1775.0" y1="370.3" x2="1775.0" y2="383.6" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
 <line x1="1775.0" y1="406.4" x2="1775.0" y2="419.7" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
@@ -574,7 +588,7 @@
 <line x1="1754.1" y1="383.6" x2="1754.1" y2="388.4" stroke="#8b1a1a" stroke-width="1.3" stroke-linecap="round"/>
 <text x="1775.0" y="357.0" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" fill="#0047b3" font-weight="bold">K CA2</text>
 <text x="1775.0" y="443.0" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" fill="#0047b3" font-weight="bold">A CA4</text>
-<text x="1725.0" y="356.0" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="start" fill="#111111" font-weight="normal">D9</text>
+<text x="1725.0" y="356.0" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="start" fill="#111111" font-weight="normal">D10</text>
 <text x="1725.0" y="441.0" font-family="Helvetica, Arial, sans-serif" font-size="8" text-anchor="start" fill="#555" font-weight="normal">C2-3</text>
 <line x1="1885.0" y1="370.3" x2="1885.0" y2="383.6" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
 <line x1="1885.0" y1="406.4" x2="1885.0" y2="419.7" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
@@ -588,7 +602,7 @@
 <line x1="1864.1" y1="383.6" x2="1864.1" y2="388.4" stroke="#8b1a1a" stroke-width="1.3" stroke-linecap="round"/>
 <text x="1885.0" y="357.0" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" fill="#0047b3" font-weight="bold">K CA2</text>
 <text x="1885.0" y="443.0" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" fill="#0047b3" font-weight="bold">A CA5</text>
-<text x="1835.0" y="356.0" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="start" fill="#111111" font-weight="normal">D10</text>
+<text x="1835.0" y="356.0" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="start" fill="#111111" font-weight="normal">D11</text>
 <text x="1835.0" y="441.0" font-family="Helvetica, Arial, sans-serif" font-size="8" text-anchor="start" fill="#555" font-weight="normal">C2-4</text>
 <line x1="1995.0" y1="370.3" x2="1995.0" y2="383.6" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
 <line x1="1995.0" y1="406.4" x2="1995.0" y2="419.7" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
@@ -602,7 +616,7 @@
 <line x1="1974.1" y1="383.6" x2="1974.1" y2="388.4" stroke="#8b1a1a" stroke-width="1.3" stroke-linecap="round"/>
 <text x="1995.0" y="357.0" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" fill="#0047b3" font-weight="bold">K CA2</text>
 <text x="1995.0" y="443.0" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" fill="#0047b3" font-weight="bold">A CA6</text>
-<text x="1945.0" y="356.0" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="start" fill="#111111" font-weight="normal">D11</text>
+<text x="1945.0" y="356.0" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="start" fill="#111111" font-weight="normal">D12</text>
 <text x="1945.0" y="441.0" font-family="Helvetica, Arial, sans-serif" font-size="8" text-anchor="start" fill="#555" font-weight="normal">C2-5</text>
 <line x1="2105.0" y1="370.3" x2="2105.0" y2="383.6" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
 <line x1="2105.0" y1="406.4" x2="2105.0" y2="419.7" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
@@ -616,7 +630,7 @@
 <line x1="2084.1" y1="383.6" x2="2084.1" y2="388.4" stroke="#8b1a1a" stroke-width="1.3" stroke-linecap="round"/>
 <text x="2105.0" y="357.0" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" fill="#0047b3" font-weight="bold">K CA2</text>
 <text x="2105.0" y="443.0" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" fill="#0047b3" font-weight="bold">A CA7</text>
-<text x="2055.0" y="356.0" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="start" fill="#111111" font-weight="normal">D12</text>
+<text x="2055.0" y="356.0" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="start" fill="#111111" font-weight="normal">D13</text>
 <text x="2055.0" y="441.0" font-family="Helvetica, Arial, sans-serif" font-size="8" text-anchor="start" fill="#555" font-weight="normal">C2-6</text>
 <line x1="2215.0" y1="370.3" x2="2215.0" y2="383.6" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
 <line x1="2215.0" y1="406.4" x2="2215.0" y2="419.7" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
@@ -630,7 +644,7 @@
 <line x1="2194.1" y1="383.6" x2="2194.1" y2="388.4" stroke="#8b1a1a" stroke-width="1.3" stroke-linecap="round"/>
 <text x="2215.0" y="357.0" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" fill="#0047b3" font-weight="bold">K CA2</text>
 <text x="2215.0" y="443.0" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" fill="#0047b3" font-weight="bold">A CA8</text>
-<text x="2165.0" y="356.0" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="start" fill="#111111" font-weight="normal">D13</text>
+<text x="2165.0" y="356.0" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="start" fill="#111111" font-weight="normal">D14</text>
 <text x="2165.0" y="441.0" font-family="Helvetica, Arial, sans-serif" font-size="8" text-anchor="start" fill="#555" font-weight="normal">C2-7</text>
 <line x1="1555.0" y1="480.3" x2="1555.0" y2="493.6" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
 <line x1="1555.0" y1="516.4" x2="1555.0" y2="529.7" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
@@ -644,7 +658,7 @@
 <line x1="1534.1" y1="493.6" x2="1534.1" y2="498.4" stroke="#8b1a1a" stroke-width="1.3" stroke-linecap="round"/>
 <text x="1555.0" y="467.0" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" fill="#0047b3" font-weight="bold">K CA3</text>
 <text x="1555.0" y="553.0" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" fill="#0047b3" font-weight="bold">A CA1</text>
-<text x="1505.0" y="466.0" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="start" fill="#111111" font-weight="normal">D14</text>
+<text x="1505.0" y="466.0" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="start" fill="#111111" font-weight="normal">D15</text>
 <text x="1505.0" y="551.0" font-family="Helvetica, Arial, sans-serif" font-size="8" text-anchor="start" fill="#555" font-weight="normal">C3-1</text>
 <line x1="1665.0" y1="480.3" x2="1665.0" y2="493.6" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
 <line x1="1665.0" y1="516.4" x2="1665.0" y2="529.7" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
@@ -658,7 +672,7 @@
 <line x1="1644.1" y1="493.6" x2="1644.1" y2="498.4" stroke="#8b1a1a" stroke-width="1.3" stroke-linecap="round"/>
 <text x="1665.0" y="467.0" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" fill="#0047b3" font-weight="bold">K CA3</text>
 <text x="1665.0" y="553.0" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" fill="#0047b3" font-weight="bold">A CA2</text>
-<text x="1615.0" y="466.0" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="start" fill="#111111" font-weight="normal">D15</text>
+<text x="1615.0" y="466.0" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="start" fill="#111111" font-weight="normal">D16</text>
 <text x="1615.0" y="551.0" font-family="Helvetica, Arial, sans-serif" font-size="8" text-anchor="start" fill="#555" font-weight="normal">C3-2</text>
 <line x1="1775.0" y1="480.3" x2="1775.0" y2="493.6" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
 <line x1="1775.0" y1="516.4" x2="1775.0" y2="529.7" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
@@ -672,7 +686,7 @@
 <line x1="1754.1" y1="493.6" x2="1754.1" y2="498.4" stroke="#8b1a1a" stroke-width="1.3" stroke-linecap="round"/>
 <text x="1775.0" y="467.0" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" fill="#0047b3" font-weight="bold">K CA3</text>
 <text x="1775.0" y="553.0" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" fill="#0047b3" font-weight="bold">A CA4</text>
-<text x="1725.0" y="466.0" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="start" fill="#111111" font-weight="normal">D16</text>
+<text x="1725.0" y="466.0" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="start" fill="#111111" font-weight="normal">D17</text>
 <text x="1725.0" y="551.0" font-family="Helvetica, Arial, sans-serif" font-size="8" text-anchor="start" fill="#555" font-weight="normal">C3-3</text>
 <line x1="1885.0" y1="480.3" x2="1885.0" y2="493.6" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
 <line x1="1885.0" y1="516.4" x2="1885.0" y2="529.7" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
@@ -686,7 +700,7 @@
 <line x1="1864.1" y1="493.6" x2="1864.1" y2="498.4" stroke="#8b1a1a" stroke-width="1.3" stroke-linecap="round"/>
 <text x="1885.0" y="467.0" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" fill="#0047b3" font-weight="bold">K CA3</text>
 <text x="1885.0" y="553.0" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" fill="#0047b3" font-weight="bold">A CA5</text>
-<text x="1835.0" y="466.0" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="start" fill="#111111" font-weight="normal">D17</text>
+<text x="1835.0" y="466.0" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="start" fill="#111111" font-weight="normal">D18</text>
 <text x="1835.0" y="551.0" font-family="Helvetica, Arial, sans-serif" font-size="8" text-anchor="start" fill="#555" font-weight="normal">C3-4</text>
 <line x1="1995.0" y1="480.3" x2="1995.0" y2="493.6" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
 <line x1="1995.0" y1="516.4" x2="1995.0" y2="529.7" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
@@ -700,7 +714,7 @@
 <line x1="1974.1" y1="493.6" x2="1974.1" y2="498.4" stroke="#8b1a1a" stroke-width="1.3" stroke-linecap="round"/>
 <text x="1995.0" y="467.0" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" fill="#0047b3" font-weight="bold">K CA3</text>
 <text x="1995.0" y="553.0" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" fill="#0047b3" font-weight="bold">A CA6</text>
-<text x="1945.0" y="466.0" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="start" fill="#111111" font-weight="normal">D18</text>
+<text x="1945.0" y="466.0" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="start" fill="#111111" font-weight="normal">D19</text>
 <text x="1945.0" y="551.0" font-family="Helvetica, Arial, sans-serif" font-size="8" text-anchor="start" fill="#555" font-weight="normal">C3-5</text>
 <line x1="2105.0" y1="480.3" x2="2105.0" y2="493.6" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
 <line x1="2105.0" y1="516.4" x2="2105.0" y2="529.7" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
@@ -714,7 +728,7 @@
 <line x1="2084.1" y1="493.6" x2="2084.1" y2="498.4" stroke="#8b1a1a" stroke-width="1.3" stroke-linecap="round"/>
 <text x="2105.0" y="467.0" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" fill="#0047b3" font-weight="bold">K CA3</text>
 <text x="2105.0" y="553.0" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" fill="#0047b3" font-weight="bold">A CA7</text>
-<text x="2055.0" y="466.0" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="start" fill="#111111" font-weight="normal">D19</text>
+<text x="2055.0" y="466.0" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="start" fill="#111111" font-weight="normal">D20</text>
 <text x="2055.0" y="551.0" font-family="Helvetica, Arial, sans-serif" font-size="8" text-anchor="start" fill="#555" font-weight="normal">C3-6</text>
 <line x1="2215.0" y1="480.3" x2="2215.0" y2="493.6" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
 <line x1="2215.0" y1="516.4" x2="2215.0" y2="529.7" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
@@ -728,7 +742,7 @@
 <line x1="2194.1" y1="493.6" x2="2194.1" y2="498.4" stroke="#8b1a1a" stroke-width="1.3" stroke-linecap="round"/>
 <text x="2215.0" y="467.0" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" fill="#0047b3" font-weight="bold">K CA3</text>
 <text x="2215.0" y="553.0" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" fill="#0047b3" font-weight="bold">A CA8</text>
-<text x="2165.0" y="466.0" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="start" fill="#111111" font-weight="normal">D20</text>
+<text x="2165.0" y="466.0" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="start" fill="#111111" font-weight="normal">D21</text>
 <text x="2165.0" y="551.0" font-family="Helvetica, Arial, sans-serif" font-size="8" text-anchor="start" fill="#555" font-weight="normal">C3-7</text>
 <line x1="1555.0" y1="590.3" x2="1555.0" y2="603.6" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
 <line x1="1555.0" y1="626.4" x2="1555.0" y2="639.7" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
@@ -742,7 +756,7 @@
 <line x1="1534.1" y1="603.6" x2="1534.1" y2="608.4" stroke="#8b1a1a" stroke-width="1.3" stroke-linecap="round"/>
 <text x="1555.0" y="577.0" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" fill="#0047b3" font-weight="bold">K CA4</text>
 <text x="1555.0" y="663.0" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" fill="#0047b3" font-weight="bold">A CA1</text>
-<text x="1505.0" y="576.0" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="start" fill="#111111" font-weight="normal">D21</text>
+<text x="1505.0" y="576.0" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="start" fill="#111111" font-weight="normal">D22</text>
 <text x="1505.0" y="661.0" font-family="Helvetica, Arial, sans-serif" font-size="8" text-anchor="start" fill="#555" font-weight="normal">C4-1</text>
 <line x1="1665.0" y1="590.3" x2="1665.0" y2="603.6" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
 <line x1="1665.0" y1="626.4" x2="1665.0" y2="639.7" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
@@ -756,7 +770,7 @@
 <line x1="1644.1" y1="603.6" x2="1644.1" y2="608.4" stroke="#8b1a1a" stroke-width="1.3" stroke-linecap="round"/>
 <text x="1665.0" y="577.0" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" fill="#0047b3" font-weight="bold">K CA4</text>
 <text x="1665.0" y="663.0" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" fill="#0047b3" font-weight="bold">A CA2</text>
-<text x="1615.0" y="576.0" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="start" fill="#111111" font-weight="normal">D22</text>
+<text x="1615.0" y="576.0" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="start" fill="#111111" font-weight="normal">D23</text>
 <text x="1615.0" y="661.0" font-family="Helvetica, Arial, sans-serif" font-size="8" text-anchor="start" fill="#555" font-weight="normal">C4-2</text>
 <line x1="1775.0" y1="590.3" x2="1775.0" y2="603.6" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
 <line x1="1775.0" y1="626.4" x2="1775.0" y2="639.7" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
@@ -770,7 +784,7 @@
 <line x1="1754.1" y1="603.6" x2="1754.1" y2="608.4" stroke="#8b1a1a" stroke-width="1.3" stroke-linecap="round"/>
 <text x="1775.0" y="577.0" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" fill="#0047b3" font-weight="bold">K CA4</text>
 <text x="1775.0" y="663.0" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" fill="#0047b3" font-weight="bold">A CA3</text>
-<text x="1725.0" y="576.0" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="start" fill="#111111" font-weight="normal">D23</text>
+<text x="1725.0" y="576.0" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="start" fill="#111111" font-weight="normal">D24</text>
 <text x="1725.0" y="661.0" font-family="Helvetica, Arial, sans-serif" font-size="8" text-anchor="start" fill="#555" font-weight="normal">C4-3</text>
 <line x1="1885.0" y1="590.3" x2="1885.0" y2="603.6" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
 <line x1="1885.0" y1="626.4" x2="1885.0" y2="639.7" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
@@ -784,7 +798,7 @@
 <line x1="1864.1" y1="603.6" x2="1864.1" y2="608.4" stroke="#8b1a1a" stroke-width="1.3" stroke-linecap="round"/>
 <text x="1885.0" y="577.0" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" fill="#0047b3" font-weight="bold">K CA4</text>
 <text x="1885.0" y="663.0" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" fill="#0047b3" font-weight="bold">A CA5</text>
-<text x="1835.0" y="576.0" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="start" fill="#111111" font-weight="normal">D24</text>
+<text x="1835.0" y="576.0" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="start" fill="#111111" font-weight="normal">D25</text>
 <text x="1835.0" y="661.0" font-family="Helvetica, Arial, sans-serif" font-size="8" text-anchor="start" fill="#555" font-weight="normal">C4-4</text>
 <line x1="1995.0" y1="590.3" x2="1995.0" y2="603.6" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
 <line x1="1995.0" y1="626.4" x2="1995.0" y2="639.7" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
@@ -798,7 +812,7 @@
 <line x1="1974.1" y1="603.6" x2="1974.1" y2="608.4" stroke="#8b1a1a" stroke-width="1.3" stroke-linecap="round"/>
 <text x="1995.0" y="577.0" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" fill="#0047b3" font-weight="bold">K CA4</text>
 <text x="1995.0" y="663.0" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" fill="#0047b3" font-weight="bold">A CA6</text>
-<text x="1945.0" y="576.0" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="start" fill="#111111" font-weight="normal">D25</text>
+<text x="1945.0" y="576.0" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="start" fill="#111111" font-weight="normal">D26</text>
 <text x="1945.0" y="661.0" font-family="Helvetica, Arial, sans-serif" font-size="8" text-anchor="start" fill="#555" font-weight="normal">C4-5</text>
 <line x1="2105.0" y1="590.3" x2="2105.0" y2="603.6" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
 <line x1="2105.0" y1="626.4" x2="2105.0" y2="639.7" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
@@ -812,7 +826,7 @@
 <line x1="2084.1" y1="603.6" x2="2084.1" y2="608.4" stroke="#8b1a1a" stroke-width="1.3" stroke-linecap="round"/>
 <text x="2105.0" y="577.0" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" fill="#0047b3" font-weight="bold">K CA4</text>
 <text x="2105.0" y="663.0" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" fill="#0047b3" font-weight="bold">A CA7</text>
-<text x="2055.0" y="576.0" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="start" fill="#111111" font-weight="normal">D26</text>
+<text x="2055.0" y="576.0" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="start" fill="#111111" font-weight="normal">D27</text>
 <text x="2055.0" y="661.0" font-family="Helvetica, Arial, sans-serif" font-size="8" text-anchor="start" fill="#555" font-weight="normal">C4-6</text>
 <line x1="2215.0" y1="590.3" x2="2215.0" y2="603.6" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
 <line x1="2215.0" y1="626.4" x2="2215.0" y2="639.7" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
@@ -826,7 +840,7 @@
 <line x1="2194.1" y1="603.6" x2="2194.1" y2="608.4" stroke="#8b1a1a" stroke-width="1.3" stroke-linecap="round"/>
 <text x="2215.0" y="577.0" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" fill="#0047b3" font-weight="bold">K CA4</text>
 <text x="2215.0" y="663.0" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" fill="#0047b3" font-weight="bold">A CA8</text>
-<text x="2165.0" y="576.0" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="start" fill="#111111" font-weight="normal">D27</text>
+<text x="2165.0" y="576.0" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="start" fill="#111111" font-weight="normal">D28</text>
 <text x="2165.0" y="661.0" font-family="Helvetica, Arial, sans-serif" font-size="8" text-anchor="start" fill="#555" font-weight="normal">C4-7</text>
 <line x1="1555.0" y1="700.3" x2="1555.0" y2="713.6" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
 <line x1="1555.0" y1="736.4" x2="1555.0" y2="749.7" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
@@ -840,7 +854,7 @@
 <line x1="1534.1" y1="713.6" x2="1534.1" y2="718.4" stroke="#8b1a1a" stroke-width="1.3" stroke-linecap="round"/>
 <text x="1555.0" y="687.0" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" fill="#0047b3" font-weight="bold">K CA5</text>
 <text x="1555.0" y="773.0" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" fill="#0047b3" font-weight="bold">A CA1</text>
-<text x="1505.0" y="686.0" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="start" fill="#111111" font-weight="normal">D28</text>
+<text x="1505.0" y="686.0" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="start" fill="#111111" font-weight="normal">D29</text>
 <text x="1505.0" y="771.0" font-family="Helvetica, Arial, sans-serif" font-size="8" text-anchor="start" fill="#555" font-weight="normal">C5-1</text>
 <line x1="1665.0" y1="700.3" x2="1665.0" y2="713.6" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
 <line x1="1665.0" y1="736.4" x2="1665.0" y2="749.7" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
@@ -854,7 +868,7 @@
 <line x1="1644.1" y1="713.6" x2="1644.1" y2="718.4" stroke="#8b1a1a" stroke-width="1.3" stroke-linecap="round"/>
 <text x="1665.0" y="687.0" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" fill="#0047b3" font-weight="bold">K CA5</text>
 <text x="1665.0" y="773.0" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" fill="#0047b3" font-weight="bold">A CA2</text>
-<text x="1615.0" y="686.0" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="start" fill="#111111" font-weight="normal">D29</text>
+<text x="1615.0" y="686.0" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="start" fill="#111111" font-weight="normal">D30</text>
 <text x="1615.0" y="771.0" font-family="Helvetica, Arial, sans-serif" font-size="8" text-anchor="start" fill="#555" font-weight="normal">C5-2</text>
 <line x1="1775.0" y1="700.3" x2="1775.0" y2="713.6" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
 <line x1="1775.0" y1="736.4" x2="1775.0" y2="749.7" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
@@ -868,7 +882,7 @@
 <line x1="1754.1" y1="713.6" x2="1754.1" y2="718.4" stroke="#8b1a1a" stroke-width="1.3" stroke-linecap="round"/>
 <text x="1775.0" y="687.0" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" fill="#0047b3" font-weight="bold">K CA5</text>
 <text x="1775.0" y="773.0" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" fill="#0047b3" font-weight="bold">A CA3</text>
-<text x="1725.0" y="686.0" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="start" fill="#111111" font-weight="normal">D30</text>
+<text x="1725.0" y="686.0" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="start" fill="#111111" font-weight="normal">D31</text>
 <text x="1725.0" y="771.0" font-family="Helvetica, Arial, sans-serif" font-size="8" text-anchor="start" fill="#555" font-weight="normal">C5-3</text>
 <line x1="1885.0" y1="700.3" x2="1885.0" y2="713.6" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
 <line x1="1885.0" y1="736.4" x2="1885.0" y2="749.7" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
@@ -882,7 +896,7 @@
 <line x1="1864.1" y1="713.6" x2="1864.1" y2="718.4" stroke="#8b1a1a" stroke-width="1.3" stroke-linecap="round"/>
 <text x="1885.0" y="687.0" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" fill="#0047b3" font-weight="bold">K CA5</text>
 <text x="1885.0" y="773.0" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" fill="#0047b3" font-weight="bold">A CA4</text>
-<text x="1835.0" y="686.0" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="start" fill="#111111" font-weight="normal">D31</text>
+<text x="1835.0" y="686.0" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="start" fill="#111111" font-weight="normal">D32</text>
 <text x="1835.0" y="771.0" font-family="Helvetica, Arial, sans-serif" font-size="8" text-anchor="start" fill="#555" font-weight="normal">C5-4</text>
 <line x1="1995.0" y1="700.3" x2="1995.0" y2="713.6" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
 <line x1="1995.0" y1="736.4" x2="1995.0" y2="749.7" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
@@ -896,7 +910,7 @@
 <line x1="1974.1" y1="713.6" x2="1974.1" y2="718.4" stroke="#8b1a1a" stroke-width="1.3" stroke-linecap="round"/>
 <text x="1995.0" y="687.0" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" fill="#0047b3" font-weight="bold">K CA5</text>
 <text x="1995.0" y="773.0" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" fill="#0047b3" font-weight="bold">A CA6</text>
-<text x="1945.0" y="686.0" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="start" fill="#111111" font-weight="normal">D32</text>
+<text x="1945.0" y="686.0" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="start" fill="#111111" font-weight="normal">D33</text>
 <text x="1945.0" y="771.0" font-family="Helvetica, Arial, sans-serif" font-size="8" text-anchor="start" fill="#555" font-weight="normal">C5-5</text>
 <line x1="2105.0" y1="700.3" x2="2105.0" y2="713.6" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
 <line x1="2105.0" y1="736.4" x2="2105.0" y2="749.7" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
@@ -910,7 +924,7 @@
 <line x1="2084.1" y1="713.6" x2="2084.1" y2="718.4" stroke="#8b1a1a" stroke-width="1.3" stroke-linecap="round"/>
 <text x="2105.0" y="687.0" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" fill="#0047b3" font-weight="bold">K CA5</text>
 <text x="2105.0" y="773.0" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" fill="#0047b3" font-weight="bold">A CA7</text>
-<text x="2055.0" y="686.0" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="start" fill="#111111" font-weight="normal">D33</text>
+<text x="2055.0" y="686.0" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="start" fill="#111111" font-weight="normal">D34</text>
 <text x="2055.0" y="771.0" font-family="Helvetica, Arial, sans-serif" font-size="8" text-anchor="start" fill="#555" font-weight="normal">C5-6</text>
 <line x1="2215.0" y1="700.3" x2="2215.0" y2="713.6" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
 <line x1="2215.0" y1="736.4" x2="2215.0" y2="749.7" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
@@ -924,7 +938,7 @@
 <line x1="2194.1" y1="713.6" x2="2194.1" y2="718.4" stroke="#8b1a1a" stroke-width="1.3" stroke-linecap="round"/>
 <text x="2215.0" y="687.0" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" fill="#0047b3" font-weight="bold">K CA5</text>
 <text x="2215.0" y="773.0" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" fill="#0047b3" font-weight="bold">A CA8</text>
-<text x="2165.0" y="686.0" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="start" fill="#111111" font-weight="normal">D34</text>
+<text x="2165.0" y="686.0" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="start" fill="#111111" font-weight="normal">D35</text>
 <text x="2165.0" y="771.0" font-family="Helvetica, Arial, sans-serif" font-size="8" text-anchor="start" fill="#555" font-weight="normal">C5-7</text>
 <line x1="1555.0" y1="810.3" x2="1555.0" y2="823.6" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
 <line x1="1555.0" y1="846.4" x2="1555.0" y2="859.7" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
@@ -938,7 +952,7 @@
 <line x1="1534.1" y1="823.6" x2="1534.1" y2="828.4" stroke="#8b1a1a" stroke-width="1.3" stroke-linecap="round"/>
 <text x="1555.0" y="797.0" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" fill="#0047b3" font-weight="bold">K CA6</text>
 <text x="1555.0" y="883.0" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" fill="#0047b3" font-weight="bold">A CA1</text>
-<text x="1505.0" y="796.0" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="start" fill="#111111" font-weight="normal">D35</text>
+<text x="1505.0" y="796.0" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="start" fill="#111111" font-weight="normal">D36</text>
 <text x="1505.0" y="881.0" font-family="Helvetica, Arial, sans-serif" font-size="8" text-anchor="start" fill="#555" font-weight="normal">C6-1</text>
 <line x1="1665.0" y1="810.3" x2="1665.0" y2="823.6" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
 <line x1="1665.0" y1="846.4" x2="1665.0" y2="859.7" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
@@ -952,7 +966,7 @@
 <line x1="1644.1" y1="823.6" x2="1644.1" y2="828.4" stroke="#8b1a1a" stroke-width="1.3" stroke-linecap="round"/>
 <text x="1665.0" y="797.0" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" fill="#0047b3" font-weight="bold">K CA6</text>
 <text x="1665.0" y="883.0" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" fill="#0047b3" font-weight="bold">A CA2</text>
-<text x="1615.0" y="796.0" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="start" fill="#111111" font-weight="normal">D36</text>
+<text x="1615.0" y="796.0" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="start" fill="#111111" font-weight="normal">D37</text>
 <text x="1615.0" y="881.0" font-family="Helvetica, Arial, sans-serif" font-size="8" text-anchor="start" fill="#555" font-weight="normal">C6-2</text>
 <line x1="1775.0" y1="810.3" x2="1775.0" y2="823.6" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
 <line x1="1775.0" y1="846.4" x2="1775.0" y2="859.7" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
@@ -966,7 +980,7 @@
 <line x1="1754.1" y1="823.6" x2="1754.1" y2="828.4" stroke="#8b1a1a" stroke-width="1.3" stroke-linecap="round"/>
 <text x="1775.0" y="797.0" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" fill="#0047b3" font-weight="bold">K CA6</text>
 <text x="1775.0" y="883.0" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" fill="#0047b3" font-weight="bold">A CA3</text>
-<text x="1725.0" y="796.0" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="start" fill="#111111" font-weight="normal">D37</text>
+<text x="1725.0" y="796.0" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="start" fill="#111111" font-weight="normal">D38</text>
 <text x="1725.0" y="881.0" font-family="Helvetica, Arial, sans-serif" font-size="8" text-anchor="start" fill="#555" font-weight="normal">C6-3</text>
 <line x1="1885.0" y1="810.3" x2="1885.0" y2="823.6" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
 <line x1="1885.0" y1="846.4" x2="1885.0" y2="859.7" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
@@ -980,7 +994,7 @@
 <line x1="1864.1" y1="823.6" x2="1864.1" y2="828.4" stroke="#8b1a1a" stroke-width="1.3" stroke-linecap="round"/>
 <text x="1885.0" y="797.0" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" fill="#0047b3" font-weight="bold">K CA6</text>
 <text x="1885.0" y="883.0" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" fill="#0047b3" font-weight="bold">A CA4</text>
-<text x="1835.0" y="796.0" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="start" fill="#111111" font-weight="normal">D38</text>
+<text x="1835.0" y="796.0" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="start" fill="#111111" font-weight="normal">D39</text>
 <text x="1835.0" y="881.0" font-family="Helvetica, Arial, sans-serif" font-size="8" text-anchor="start" fill="#555" font-weight="normal">C6-4</text>
 <line x1="1995.0" y1="810.3" x2="1995.0" y2="823.6" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
 <line x1="1995.0" y1="846.4" x2="1995.0" y2="859.7" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
@@ -994,7 +1008,7 @@
 <line x1="1974.1" y1="823.6" x2="1974.1" y2="828.4" stroke="#8b1a1a" stroke-width="1.3" stroke-linecap="round"/>
 <text x="1995.0" y="797.0" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" fill="#0047b3" font-weight="bold">K CA6</text>
 <text x="1995.0" y="883.0" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" fill="#0047b3" font-weight="bold">A CA5</text>
-<text x="1945.0" y="796.0" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="start" fill="#111111" font-weight="normal">D39</text>
+<text x="1945.0" y="796.0" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="start" fill="#111111" font-weight="normal">D40</text>
 <text x="1945.0" y="881.0" font-family="Helvetica, Arial, sans-serif" font-size="8" text-anchor="start" fill="#555" font-weight="normal">C6-5</text>
 <line x1="2105.0" y1="810.3" x2="2105.0" y2="823.6" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
 <line x1="2105.0" y1="846.4" x2="2105.0" y2="859.7" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
@@ -1008,7 +1022,7 @@
 <line x1="2084.1" y1="823.6" x2="2084.1" y2="828.4" stroke="#8b1a1a" stroke-width="1.3" stroke-linecap="round"/>
 <text x="2105.0" y="797.0" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" fill="#0047b3" font-weight="bold">K CA6</text>
 <text x="2105.0" y="883.0" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" fill="#0047b3" font-weight="bold">A CA7</text>
-<text x="2055.0" y="796.0" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="start" fill="#111111" font-weight="normal">D40</text>
+<text x="2055.0" y="796.0" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="start" fill="#111111" font-weight="normal">D41</text>
 <text x="2055.0" y="881.0" font-family="Helvetica, Arial, sans-serif" font-size="8" text-anchor="start" fill="#555" font-weight="normal">C6-6</text>
 <line x1="2215.0" y1="810.3" x2="2215.0" y2="823.6" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
 <line x1="2215.0" y1="846.4" x2="2215.0" y2="859.7" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
@@ -1022,7 +1036,7 @@
 <line x1="2194.1" y1="823.6" x2="2194.1" y2="828.4" stroke="#8b1a1a" stroke-width="1.3" stroke-linecap="round"/>
 <text x="2215.0" y="797.0" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" fill="#0047b3" font-weight="bold">K CA6</text>
 <text x="2215.0" y="883.0" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" fill="#0047b3" font-weight="bold">A CA8</text>
-<text x="2165.0" y="796.0" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="start" fill="#111111" font-weight="normal">D41</text>
+<text x="2165.0" y="796.0" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="start" fill="#111111" font-weight="normal">D42</text>
 <text x="2165.0" y="881.0" font-family="Helvetica, Arial, sans-serif" font-size="8" text-anchor="start" fill="#555" font-weight="normal">C6-7</text>
 <line x1="1555.0" y1="920.3" x2="1555.0" y2="933.6" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
 <line x1="1555.0" y1="956.4" x2="1555.0" y2="969.7" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
@@ -1036,7 +1050,7 @@
 <line x1="1534.1" y1="933.6" x2="1534.1" y2="938.4" stroke="#8b1a1a" stroke-width="1.3" stroke-linecap="round"/>
 <text x="1555.0" y="907.0" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" fill="#0047b3" font-weight="bold">K CA7</text>
 <text x="1555.0" y="993.0" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" fill="#0047b3" font-weight="bold">A CA1</text>
-<text x="1505.0" y="906.0" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="start" fill="#111111" font-weight="normal">D42</text>
+<text x="1505.0" y="906.0" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="start" fill="#111111" font-weight="normal">D43</text>
 <text x="1505.0" y="991.0" font-family="Helvetica, Arial, sans-serif" font-size="8" text-anchor="start" fill="#555" font-weight="normal">C7-1</text>
 <line x1="1665.0" y1="920.3" x2="1665.0" y2="933.6" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
 <line x1="1665.0" y1="956.4" x2="1665.0" y2="969.7" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
@@ -1050,7 +1064,7 @@
 <line x1="1644.1" y1="933.6" x2="1644.1" y2="938.4" stroke="#8b1a1a" stroke-width="1.3" stroke-linecap="round"/>
 <text x="1665.0" y="907.0" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" fill="#0047b3" font-weight="bold">K CA7</text>
 <text x="1665.0" y="993.0" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" fill="#0047b3" font-weight="bold">A CA2</text>
-<text x="1615.0" y="906.0" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="start" fill="#111111" font-weight="normal">D43</text>
+<text x="1615.0" y="906.0" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="start" fill="#111111" font-weight="normal">D44</text>
 <text x="1615.0" y="991.0" font-family="Helvetica, Arial, sans-serif" font-size="8" text-anchor="start" fill="#555" font-weight="normal">C7-2</text>
 <line x1="1775.0" y1="920.3" x2="1775.0" y2="933.6" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
 <line x1="1775.0" y1="956.4" x2="1775.0" y2="969.7" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
@@ -1064,7 +1078,7 @@
 <line x1="1754.1" y1="933.6" x2="1754.1" y2="938.4" stroke="#8b1a1a" stroke-width="1.3" stroke-linecap="round"/>
 <text x="1775.0" y="907.0" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" fill="#0047b3" font-weight="bold">K CA7</text>
 <text x="1775.0" y="993.0" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" fill="#0047b3" font-weight="bold">A CA3</text>
-<text x="1725.0" y="906.0" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="start" fill="#111111" font-weight="normal">D44</text>
+<text x="1725.0" y="906.0" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="start" fill="#111111" font-weight="normal">D45</text>
 <text x="1725.0" y="991.0" font-family="Helvetica, Arial, sans-serif" font-size="8" text-anchor="start" fill="#555" font-weight="normal">C7-3</text>
 <line x1="1885.0" y1="920.3" x2="1885.0" y2="933.6" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
 <line x1="1885.0" y1="956.4" x2="1885.0" y2="969.7" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
@@ -1078,7 +1092,7 @@
 <line x1="1864.1" y1="933.6" x2="1864.1" y2="938.4" stroke="#8b1a1a" stroke-width="1.3" stroke-linecap="round"/>
 <text x="1885.0" y="907.0" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" fill="#0047b3" font-weight="bold">K CA7</text>
 <text x="1885.0" y="993.0" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" fill="#0047b3" font-weight="bold">A CA4</text>
-<text x="1835.0" y="906.0" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="start" fill="#111111" font-weight="normal">D45</text>
+<text x="1835.0" y="906.0" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="start" fill="#111111" font-weight="normal">D46</text>
 <text x="1835.0" y="991.0" font-family="Helvetica, Arial, sans-serif" font-size="8" text-anchor="start" fill="#555" font-weight="normal">C7-4</text>
 <line x1="1995.0" y1="920.3" x2="1995.0" y2="933.6" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
 <line x1="1995.0" y1="956.4" x2="1995.0" y2="969.7" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
@@ -1092,7 +1106,7 @@
 <line x1="1974.1" y1="933.6" x2="1974.1" y2="938.4" stroke="#8b1a1a" stroke-width="1.3" stroke-linecap="round"/>
 <text x="1995.0" y="907.0" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" fill="#0047b3" font-weight="bold">K CA7</text>
 <text x="1995.0" y="993.0" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" fill="#0047b3" font-weight="bold">A CA5</text>
-<text x="1945.0" y="906.0" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="start" fill="#111111" font-weight="normal">D46</text>
+<text x="1945.0" y="906.0" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="start" fill="#111111" font-weight="normal">D47</text>
 <text x="1945.0" y="991.0" font-family="Helvetica, Arial, sans-serif" font-size="8" text-anchor="start" fill="#555" font-weight="normal">C7-5</text>
 <line x1="2105.0" y1="920.3" x2="2105.0" y2="933.6" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
 <line x1="2105.0" y1="956.4" x2="2105.0" y2="969.7" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
@@ -1106,7 +1120,7 @@
 <line x1="2084.1" y1="933.6" x2="2084.1" y2="938.4" stroke="#8b1a1a" stroke-width="1.3" stroke-linecap="round"/>
 <text x="2105.0" y="907.0" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" fill="#0047b3" font-weight="bold">K CA7</text>
 <text x="2105.0" y="993.0" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" fill="#0047b3" font-weight="bold">A CA6</text>
-<text x="2055.0" y="906.0" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="start" fill="#111111" font-weight="normal">D47</text>
+<text x="2055.0" y="906.0" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="start" fill="#111111" font-weight="normal">D48</text>
 <text x="2055.0" y="991.0" font-family="Helvetica, Arial, sans-serif" font-size="8" text-anchor="start" fill="#555" font-weight="normal">C7-6</text>
 <line x1="2215.0" y1="920.3" x2="2215.0" y2="933.6" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
 <line x1="2215.0" y1="956.4" x2="2215.0" y2="969.7" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
@@ -1120,7 +1134,7 @@
 <line x1="2194.1" y1="933.6" x2="2194.1" y2="938.4" stroke="#8b1a1a" stroke-width="1.3" stroke-linecap="round"/>
 <text x="2215.0" y="907.0" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" fill="#0047b3" font-weight="bold">K CA7</text>
 <text x="2215.0" y="993.0" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" fill="#0047b3" font-weight="bold">A CA8</text>
-<text x="2165.0" y="906.0" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="start" fill="#111111" font-weight="normal">D48</text>
+<text x="2165.0" y="906.0" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="start" fill="#111111" font-weight="normal">D49</text>
 <text x="2165.0" y="991.0" font-family="Helvetica, Arial, sans-serif" font-size="8" text-anchor="start" fill="#555" font-weight="normal">C7-7</text>
 <rect x="1514.0" y="1014.0" width="82.0" height="82.0" rx="0" fill="none" stroke="#c0c0c0" stroke-width="1" stroke-dasharray="5,4"/>
 <text x="1555.0" y="1059.0" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#999" font-weight="normal">空位</text>
@@ -1132,13 +1146,13 @@
 <line x1="1761.7" y1="1043.6" x2="1788.3" y2="1043.6" stroke="#8b1a1a" stroke-width="2.5" stroke-linecap="round"/>
 <line x1="1756.0" y1="1053.1" x2="1746.5" y2="1043.6" stroke="#8b1a1a" stroke-width="1.3" stroke-linecap="round"/>
 <line x1="1746.5" y1="1043.6" x2="1751.2" y2="1043.6" stroke="#8b1a1a" stroke-width="1.3" stroke-linecap="round"/>
-<line x1="1746.5" y1="1043.6" x2="1746.5" y2="1048.3" stroke="#8b1a1a" stroke-width="1.3" stroke-linecap="round"/>
+<line x1="1746.5" y1="1043.6" x2="1746.5" y2="1048.4" stroke="#8b1a1a" stroke-width="1.3" stroke-linecap="round"/>
 <line x1="1763.6" y1="1053.1" x2="1754.1" y2="1043.6" stroke="#8b1a1a" stroke-width="1.3" stroke-linecap="round"/>
 <line x1="1754.1" y1="1043.6" x2="1758.8" y2="1043.6" stroke="#8b1a1a" stroke-width="1.3" stroke-linecap="round"/>
-<line x1="1754.1" y1="1043.6" x2="1754.1" y2="1048.3" stroke="#8b1a1a" stroke-width="1.3" stroke-linecap="round"/>
+<line x1="1754.1" y1="1043.6" x2="1754.1" y2="1048.4" stroke="#8b1a1a" stroke-width="1.3" stroke-linecap="round"/>
 <text x="1775.0" y="1017.0" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" fill="#0047b3" font-weight="bold">K CA8</text>
 <text x="1775.0" y="1103.0" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" fill="#0047b3" font-weight="bold">A CA3</text>
-<text x="1725.0" y="1016.0" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="start" fill="#111111" font-weight="normal">D49</text>
+<text x="1725.0" y="1016.0" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="start" fill="#111111" font-weight="normal">D50</text>
 <text x="1725.0" y="1101.0" font-family="Helvetica, Arial, sans-serif" font-size="8" text-anchor="start" fill="#555" font-weight="normal">C8-3</text>
 <line x1="1885.0" y1="1030.3" x2="1885.0" y2="1043.6" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
 <line x1="1885.0" y1="1066.4" x2="1885.0" y2="1079.7" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
@@ -1146,13 +1160,13 @@
 <line x1="1871.7" y1="1043.6" x2="1898.3" y2="1043.6" stroke="#8b1a1a" stroke-width="2.5" stroke-linecap="round"/>
 <line x1="1866.0" y1="1053.1" x2="1856.5" y2="1043.6" stroke="#8b1a1a" stroke-width="1.3" stroke-linecap="round"/>
 <line x1="1856.5" y1="1043.6" x2="1861.2" y2="1043.6" stroke="#8b1a1a" stroke-width="1.3" stroke-linecap="round"/>
-<line x1="1856.5" y1="1043.6" x2="1856.5" y2="1048.3" stroke="#8b1a1a" stroke-width="1.3" stroke-linecap="round"/>
+<line x1="1856.5" y1="1043.6" x2="1856.5" y2="1048.4" stroke="#8b1a1a" stroke-width="1.3" stroke-linecap="round"/>
 <line x1="1873.6" y1="1053.1" x2="1864.1" y2="1043.6" stroke="#8b1a1a" stroke-width="1.3" stroke-linecap="round"/>
 <line x1="1864.1" y1="1043.6" x2="1868.8" y2="1043.6" stroke="#8b1a1a" stroke-width="1.3" stroke-linecap="round"/>
-<line x1="1864.1" y1="1043.6" x2="1864.1" y2="1048.3" stroke="#8b1a1a" stroke-width="1.3" stroke-linecap="round"/>
+<line x1="1864.1" y1="1043.6" x2="1864.1" y2="1048.4" stroke="#8b1a1a" stroke-width="1.3" stroke-linecap="round"/>
 <text x="1885.0" y="1017.0" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" fill="#0047b3" font-weight="bold">K CA8</text>
 <text x="1885.0" y="1103.0" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" fill="#0047b3" font-weight="bold">A CA4</text>
-<text x="1835.0" y="1016.0" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="start" fill="#111111" font-weight="normal">D50</text>
+<text x="1835.0" y="1016.0" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="start" fill="#111111" font-weight="normal">D51</text>
 <text x="1835.0" y="1101.0" font-family="Helvetica, Arial, sans-serif" font-size="8" text-anchor="start" fill="#555" font-weight="normal">C8-4</text>
 <line x1="1995.0" y1="1030.3" x2="1995.0" y2="1043.6" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
 <line x1="1995.0" y1="1066.4" x2="1995.0" y2="1079.7" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
@@ -1160,28 +1174,16 @@
 <line x1="1981.7" y1="1043.6" x2="2008.3" y2="1043.6" stroke="#8b1a1a" stroke-width="2.5" stroke-linecap="round"/>
 <line x1="1976.0" y1="1053.1" x2="1966.5" y2="1043.6" stroke="#8b1a1a" stroke-width="1.3" stroke-linecap="round"/>
 <line x1="1966.5" y1="1043.6" x2="1971.2" y2="1043.6" stroke="#8b1a1a" stroke-width="1.3" stroke-linecap="round"/>
-<line x1="1966.5" y1="1043.6" x2="1966.5" y2="1048.3" stroke="#8b1a1a" stroke-width="1.3" stroke-linecap="round"/>
+<line x1="1966.5" y1="1043.6" x2="1966.5" y2="1048.4" stroke="#8b1a1a" stroke-width="1.3" stroke-linecap="round"/>
 <line x1="1983.6" y1="1053.1" x2="1974.1" y2="1043.6" stroke="#8b1a1a" stroke-width="1.3" stroke-linecap="round"/>
 <line x1="1974.1" y1="1043.6" x2="1978.8" y2="1043.6" stroke="#8b1a1a" stroke-width="1.3" stroke-linecap="round"/>
-<line x1="1974.1" y1="1043.6" x2="1974.1" y2="1048.3" stroke="#8b1a1a" stroke-width="1.3" stroke-linecap="round"/>
+<line x1="1974.1" y1="1043.6" x2="1974.1" y2="1048.4" stroke="#8b1a1a" stroke-width="1.3" stroke-linecap="round"/>
 <text x="1995.0" y="1017.0" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" fill="#0047b3" font-weight="bold">K CA8</text>
 <text x="1995.0" y="1103.0" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" fill="#0047b3" font-weight="bold">A CA5</text>
-<text x="1945.0" y="1016.0" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="start" fill="#111111" font-weight="normal">D51</text>
+<text x="1945.0" y="1016.0" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="start" fill="#111111" font-weight="normal">D52</text>
 <text x="1945.0" y="1101.0" font-family="Helvetica, Arial, sans-serif" font-size="8" text-anchor="start" fill="#555" font-weight="normal">C8-5</text>
-<line x1="2105.0" y1="1030.3" x2="2105.0" y2="1043.6" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
-<line x1="2105.0" y1="1066.4" x2="2105.0" y2="1079.7" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
-<polyline points="2093.6,1066.4 2116.4,1066.4 2105.0,1043.6 2093.6,1066.4" fill="none" stroke="#8b1a1a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-<line x1="2091.7" y1="1043.6" x2="2118.3" y2="1043.6" stroke="#8b1a1a" stroke-width="2.5" stroke-linecap="round"/>
-<line x1="2086.0" y1="1053.1" x2="2076.5" y2="1043.6" stroke="#8b1a1a" stroke-width="1.3" stroke-linecap="round"/>
-<line x1="2076.5" y1="1043.6" x2="2081.2" y2="1043.6" stroke="#8b1a1a" stroke-width="1.3" stroke-linecap="round"/>
-<line x1="2076.5" y1="1043.6" x2="2076.5" y2="1048.3" stroke="#8b1a1a" stroke-width="1.3" stroke-linecap="round"/>
-<line x1="2093.6" y1="1053.1" x2="2084.1" y2="1043.6" stroke="#8b1a1a" stroke-width="1.3" stroke-linecap="round"/>
-<line x1="2084.1" y1="1043.6" x2="2088.8" y2="1043.6" stroke="#8b1a1a" stroke-width="1.3" stroke-linecap="round"/>
-<line x1="2084.1" y1="1043.6" x2="2084.1" y2="1048.3" stroke="#8b1a1a" stroke-width="1.3" stroke-linecap="round"/>
-<text x="2105.0" y="1017.0" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" fill="#0047b3" font-weight="bold">K CA8</text>
-<text x="2105.0" y="1103.0" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" fill="#0047b3" font-weight="bold">A CA6</text>
-<text x="2055.0" y="1016.0" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="start" fill="#111111" font-weight="normal">D52</text>
-<text x="2055.0" y="1101.0" font-family="Helvetica, Arial, sans-serif" font-size="8" text-anchor="start" fill="#555" font-weight="normal">C8-6</text>
+<rect x="2064.0" y="1014.0" width="82.0" height="82.0" rx="0" fill="none" stroke="#c0c0c0" stroke-width="1" stroke-dasharray="5,4"/>
+<text x="2105.0" y="1059.0" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#999" font-weight="normal">空位</text>
 <rect x="2174.0" y="1014.0" width="82.0" height="82.0" rx="0" fill="none" stroke="#c0c0c0" stroke-width="1" stroke-dasharray="5,4"/>
 <text x="2215.0" y="1059.0" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#999" font-weight="normal">空位</text>
 <text x="1500.0" y="1142.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" fill="#111" font-weight="normal">芯片 LED 索引 = (列−1) + 16×(行−1)；PWM 寄存器 = 0x24 + 索引</text>

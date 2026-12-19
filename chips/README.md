@@ -2,7 +2,8 @@
 
 Wokwi 没有内置 IS31FL3731，这里用 Wokwi Custom Chips C API 做了一个**仅用于仿真**的模型：
 
-- `is31fl3731.chip.json` — 引脚：VCC、GND、SDA、SCL、SDB、CA1–CA9。
+- `is31fl3731.chip.json` — 28 脚符号（每边 14 脚）：左侧 VCC、GND、SDA、SCL、SDB，
+  右侧 CA1–CA9；其余脚位用空字符串占位，仅作显示用，不参与仿真。
 - `is31fl3731.chip.c` — I2C 从机 0x74、命令/页寄存器、帧 PWM、软件关机、
   CA1–CA9 的 1/9 查理复用扫描（5ms 帧、32 级 PWM）。
 - `is31fl3731.chip.wasm` — 预编译模型；`wokwi.toml` 已通过 `[[chip]]` 注册，
