@@ -1,6 +1,6 @@
-# V3 硬件器件表（BOM）
+# v1 硬件器件表（BOM）
 
-配套原理图：[schematic_is31fl3731.svg](schematic_is31fl3731.svg)（Rev A，2026-12-13）
+配套原理图：[schematic_is31fl3731.svg](schematic_is31fl3731.svg)（v1，2026-12-13）
 固件入口：[sketch.ino](sketch.ino)；设计核算见 [design_is31fl3731.md](design_is31fl3731.md)
 
 > 本表按原理图位号整理，型号/参数与原理图标注一致。封装栏的“0805/插件”表示可按手头工艺任选；U2 为 SMD，必须使用对应封装。
@@ -9,7 +9,7 @@
 
 | 位号 | 型号 / 规格 | 封装 | 数量 | 功能说明 | 备注 |
 |---|---|---|---|---|---|
-| U1 | STM32F103C8T6 Blue Pill 最小系统板（Cortex-M3，72MHz，64KB Flash / 20KB SRAM） | 模块 | 1 | 主控。运行 V4 灯效状态机、10ms 帧调度和短按/长按按键逻辑；I2C1（PB6=SCL、PB7=SDA，400kHz）向 U2 写 PWM 帧；PB5 控制 U2 的 SHDN；PA0 读取模式按键；PA1 可选读取 INT；PA9/PA10 为可选调试串口。 | 只从 3V3 脚供电，VIN/5V/USB 不接；板载 AMS1117 不参与供电。 |
+| U1 | STM32F103C8T6 Blue Pill 最小系统板（Cortex-M3，72MHz，64KB Flash / 20KB SRAM） | 模块 | 1 | 主控。运行灯效状态机、10ms 帧调度和短按/长按按键逻辑；I2C1（PB6=SCL、PB7=SDA，400kHz）向 U2 写 PWM 帧；PB5 控制 U2 的 SHDN；PA0 读取模式按键；PA1 可选读取 INT；PA9/PA10 为可选调试串口。 | 只从 3V3 脚供电，VIN/5V/USB 不接；板载 AMS1117 不参与供电。 |
 | U2 | IS31FL3731-SALS2（SSOP-28）或 IS31FL3731-QFLS2-TR（QFN-28） | SSOP-28 / QFN-28 | 1 | 52 颗 LED 的恒流矩阵驱动。支持最多 144 颗 LED（本设计只用 Matrix A 的 CA1–CA8 驱动 52 颗）、8 帧 × 256 级 PWM，I2C 从机地址 0x74；R_EXT 设定每颗平均 3.2mA；VCC 接 +BAT，同时作为 LED 恒流源电源；SDB 由 PB5 使能；INTB 可上报中断；IN 接地，不用音频输入。 | 未使用的 CA9、CB1–CB9 及空位 PWM 必须保持 0；QFN 的散热焊盘接 GND，SSOP 用 5 脚 + 铺铜散热。 |
 | U3 | MCP1700-3302E/TO | TO-92 | 1 | 3.3V/250mA LDO。把 3×AAA 的 4.5V 降为 3.3V，只给 U1、I2C 上拉和 SHDN/INTB 电平；52 颗 LED 的电流不经过它。 | 引脚 1=GND、2=VIN、3=VOUT；输出需 ≥1µF 陶瓷电容。 |
 | BT1 | 3×AAA 电池盒（4.5V 标称，末端约 3.6V） | — | 1 | 整机电源。经 SW1 后形成 +BAT：一路给 U2 VCC（LED 电源），一路给 U3 降压。 | 碱性电池约 1000mAh，全亮续航约 4–5 小时。 |
@@ -85,7 +85,7 @@
 
 ## 7. 说明
 
-- 原理图为 V3 硬件，固件为 V4 灯效；本表只列硬件，固件参数集中在 [src/effects_config.h](src/effects_config.h)。
+- 本表只列硬件，固件参数集中在 [src/effects_config.h](src/effects_config.h)。
 - U2 的 VCC 接 +BAT 而不是 +3V3：IS31FL3731 没有独立 LED 电源引脚，VCC 同时给内部恒流源供电；+3V3 只给逻辑、上拉和 SHDN/INTB 电平。
 - 52 颗 LED 的逐颗接线（阴极/阳极、LED 索引、PWM 地址）见 [design_is31fl3731.md](design_is31fl3731.md) 第 4.2 节。
 - 电池供电时不要同时插 Blue Pill 的 USB/5V；调试用 SWD，或先断开电池。

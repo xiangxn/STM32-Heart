@@ -1,5 +1,5 @@
 /*
- * STM32F103C8T6 Heart Light - V4 effects
+ * STM32F103C8T6 Heart Light - v1
  *
  * 52 red LEDs in an 8x7 double-heart, driven by an IS31FL3731
  * 9-pin charlieplex matrix (Matrix A only). No series resistors.
@@ -171,7 +171,7 @@ void setup() {
   pinMode(PIN_BUTTON, INPUT_PULLUP);
 
   Serial.begin(115200);
-  Serial.println("STM32 Heart Light V4 - IS31FL3731");
+  Serial.println("STM32 Heart Light v1 - IS31FL3731");
   Serial.println("52 red LEDs: 32 outer + 20 inner, 8x7 charlieplex.");
   Serial.println("Short press: next effect. Long press: brightness.");
   Serial.println("Auto demo: 1..6 x3, then rest in 4 (breath).");

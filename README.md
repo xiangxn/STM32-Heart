@@ -1,8 +1,7 @@
-# STM32 心形灯 — 3×AAA + IS31FL3731（V3 硬件 / V4 灯效）
+# STM32 心形灯 v1 — 3×AAA + IS31FL3731
 
 52 颗红色 LED 组成 8×7 双心形矩阵，Blue Pill 主控，IS31FL3731 通过 I2C
-恒流驱动，无串联限流电阻。V4 固件重做了整套灯效，并把动画逻辑拆到了
-`src/` 下的独立模块。
+恒流驱动，无串联限流电阻。固件把动画逻辑拆到了 `src/` 下的独立模块。
 
 - 硬件：[design_is31fl3731.md](design_is31fl3731.md) + [schematic_is31fl3731.svg](schematic_is31fl3731.svg)
 - 固件：根目录 [sketch.ino](sketch.ino)（应用入口 / 按键）+ [src/](src/)（驱动、灯效、参数）
@@ -109,7 +108,7 @@ Blue Pill 只从 3V3 供电，不要把 4.5V 接进 VIN/5V。
 wokwi-cli chip compile chips/is31fl3731.chip.c -o chips/is31fl3731.chip.wasm
 ```
 
-## V4 灯效
+## 灯效
 
 灯效严格按原方案的 ①–⑥ 分成六个动画组：
 
@@ -158,7 +157,7 @@ wokwi-cli chip compile chips/is31fl3731.chip.c -o chips/is31fl3731.chip.wasm
 
 ## 项目结构
 
-### 固件（V4）
+### 固件
 
 - `sketch.ino` — 应用入口：自动演示状态机、短按/长按按键、10 ms 帧调度
 - `src/heart_layout.h` / `.cpp` — 8×7 点阵掩码、内外两条链条顺序、顶部亮度权重
@@ -169,11 +168,11 @@ wokwi-cli chip compile chips/is31fl3731.chip.c -o chips/is31fl3731.chip.wasm
 
 ### 硬件 / 仿真
 
-- `design_is31fl3731.md` — V3 硬件设计：电流/电阻/电容核算、BOM、52 颗 LED 接线表
-- `bom_is31fl3731.md` — V3 器件表：位号、型号、封装、数量与功能说明
-- `schematic_is31fl3731.svg` / `.png` — V3 完整原理图（中文标注）
+- `design_is31fl3731.md` — 硬件设计：电流/电阻/电容核算、BOM、52 颗 LED 接线表
+- `bom_is31fl3731.md` — 器件表：位号、型号、封装、数量与功能说明
+- `schematic_is31fl3731.svg` / `.png` — 完整原理图（中文标注）
 - `chips/` — Wokwi 自定义芯片模型（源码、json、预编译 wasm、说明）
-- `diagram.json` — V3 Wokwi 电路；52 颗 LED 位置保持不变
+- `diagram.json` — Wokwi 电路
 - `platformio.ini` — PlatformIO STM32 Blue Pill 构建配置
 - `wokwi.toml` — Wokwi VS Code 扩展的固件 / 自定义芯片路径
 
@@ -182,6 +181,10 @@ wokwi-cli chip compile chips/is31fl3731.chip.c -o chips/is31fl3731.chip.wasm
 - STM32F103C8T6 Blue Pill
 - U2 = IS31FL3731 自定义芯片模型（I2C 0x74，CA1–CA8 驱动 52 颗 LED）
 - 52 颗红色 LED，8×7 矩阵，4 个空位（R8C1、R8C2、R8C6、R8C7）
+- LED 走线在 Wokwi 中隐藏（连接项颜色为空字符串），电气连接不变：同一共阴行的
+  阴极脚串成链，阳极按 CA 网络串成链，U2 每个 CA 脚只引 1 条主干线；走线路径
+  仍保留在 `diagram.json` 中，填回 CA 网络颜色即可恢复显示（颜色对照见
+  `design_is31fl3731.md` 第 8 节）
 - MODE 按键：PA0 → GND（内部上拉，软件消抖）
 - I2C1：PB6 = SCL，PB7 = SDA
 - PB5 = SHDN，高电平使能
@@ -199,4 +202,3 @@ wokwi-cli chip compile chips/is31fl3731.chip.c -o chips/is31fl3731.chip.wasm
 - 装配前确认 LED 极性（红色 Vf 约 1.8–2.2V）。
 - 未使用的矩阵位置 PWM 必须保持 0；固件只写 8×7 区域。
 - 不要把 4.5V 接进 Blue Pill 的 VIN。
-- V2 的 74HC595 方案说明保留在 `design_lowpower.md` / `pro.md` 和 git 历史中。
