@@ -3,7 +3,7 @@
 <rect x="20.0" y="20.0" width="2360.0" height="1460.0" rx="0" fill="none" stroke="#222" stroke-width="1.5"/>
 <rect x="28.0" y="28.0" width="2344.0" height="1444.0" rx="0" fill="none" stroke="#ccc" stroke-width="0.8"/>
 <text x="60.0" y="72.0" font-family="Helvetica, Arial, sans-serif" font-size="26" text-anchor="start" fill="#111" font-weight="bold">STM32 心形灯 v1 — 3×AAA + MCP1700 + STM32F103C8T6 + IS31FL3731 + 52×3AR2UD</text>
-<text x="60.0" y="100.0" font-family="Helvetica, Arial, sans-serif" font-size="14" text-anchor="start" fill="#555" font-weight="normal">完整原理图  •  v1  •  2026-12-13  •  第 1/1 页</text>
+<text x="60.0" y="100.0" font-family="Helvetica, Arial, sans-serif" font-size="14" text-anchor="start" fill="#555" font-weight="normal">完整原理图  •  v1  •  2026-12-20  •  第 1/1 页</text>
 <text x="60.0" y="155.0" font-family="Helvetica, Arial, sans-serif" font-size="18" text-anchor="start" fill="#8b1a1a" font-weight="bold">电源</text>
 <text x="40.0" y="168.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" fill="#111111" font-weight="bold">BT1</text>
 <text x="40.0" y="184.0" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="start" fill="#555" font-weight="normal">3×AAA 4.5V</text>
@@ -26,19 +26,6 @@
 <text x="174.0" y="183.0" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" fill="#555" font-weight="normal">电源</text>
 <text x="245.0" y="209.0" font-family="Helvetica, Arial, sans-serif" font-size="14" text-anchor="start" fill="#0047b3" font-weight="bold">+BAT</text>
 <line x1="245.0" y1="212.0" x2="279.7" y2="212.0" stroke="#0047b3" stroke-width="1.2" stroke-linecap="round"/>
-<line x1="320.0" y1="213.0" x2="320.0" y2="225.0" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
-<line x1="307.0" y1="225.0" x2="333.0" y2="225.0" stroke="#8b1a1a" stroke-width="3" stroke-linecap="round"/>
-<line x1="307.0" y1="235.0" x2="333.0" y2="235.0" stroke="#8b1a1a" stroke-width="2.5" stroke-linecap="round"/>
-<line x1="320.0" y1="235.0" x2="320.0" y2="247.0" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
-<text x="338.0" y="227.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" fill="#111111" font-weight="normal">10µF/16V</text>
-<text x="338.0" y="243.0" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="start" fill="#555" font-weight="normal">C11</text>
-<line x1="320.0" y1="213.0" x2="320.0" y2="203.0" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
-<text x="320.0" y="199.0" font-family="Helvetica, Arial, sans-serif" font-size="14" text-anchor="middle" fill="#0047b3" font-weight="bold">+BAT</text>
-<line x1="302.6" y1="202.0" x2="337.4" y2="202.0" stroke="#0047b3" stroke-width="1.2" stroke-linecap="round"/>
-<line x1="320.0" y1="257.0" x2="320.0" y2="269.0" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
-<line x1="306.0" y1="269.0" x2="334.0" y2="269.0" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
-<line x1="311.0" y1="275.0" x2="329.0" y2="275.0" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
-<line x1="316.0" y1="281.0" x2="324.0" y2="281.0" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
 <text x="450.0" y="225.0" font-family="Helvetica, Arial, sans-serif" font-size="14" text-anchor="start" fill="#111111" font-weight="bold">U3  MCP1700-3302E/TO</text>
 <text x="450.0" y="241.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" fill="#555" font-weight="normal">3.3V / 250mA 低压差稳压器</text>
 <rect x="450.0" y="255.0" width="150.0" height="100.0" rx="0" fill="#fffdf8" stroke="#8b1a1a" stroke-width="2.5"/>
@@ -66,25 +53,16 @@
 <line x1="267.0" y1="430.0" x2="293.0" y2="430.0" stroke="#8b1a1a" stroke-width="3" stroke-linecap="round"/>
 <line x1="267.0" y1="440.0" x2="293.0" y2="440.0" stroke="#8b1a1a" stroke-width="2.5" stroke-linecap="round"/>
 <line x1="280.0" y1="440.0" x2="280.0" y2="452.0" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
-<text x="298.0" y="432.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" fill="#111111" font-weight="normal">10µF/16V</text>
+<text x="298.0" y="432.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" fill="#111111" font-weight="normal">1µF/≥10V</text>
 <text x="298.0" y="448.0" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="start" fill="#555" font-weight="normal">C1</text>
 <line x1="280.0" y1="462.0" x2="280.0" y2="474.0" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
 <line x1="266.0" y1="474.0" x2="294.0" y2="474.0" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
 <line x1="271.0" y1="480.0" x2="289.0" y2="480.0" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
 <line x1="276.0" y1="486.0" x2="284.0" y2="486.0" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
-<text x="400.0" y="400.0" font-family="Helvetica, Arial, sans-serif" font-size="14" text-anchor="middle" fill="#0047b3" font-weight="bold">+BAT</text>
-<line x1="382.6" y1="403.0" x2="417.4" y2="403.0" stroke="#0047b3" stroke-width="1.2" stroke-linecap="round"/>
-<line x1="400.0" y1="404.0" x2="400.0" y2="418.0" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
-<line x1="400.0" y1="418.0" x2="400.0" y2="430.0" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
-<line x1="387.0" y1="430.0" x2="413.0" y2="430.0" stroke="#8b1a1a" stroke-width="3" stroke-linecap="round"/>
-<line x1="387.0" y1="440.0" x2="413.0" y2="440.0" stroke="#8b1a1a" stroke-width="2.5" stroke-linecap="round"/>
-<line x1="400.0" y1="440.0" x2="400.0" y2="452.0" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
-<text x="418.0" y="432.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" fill="#111111" font-weight="normal">100nF</text>
-<text x="418.0" y="448.0" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="start" fill="#555" font-weight="normal">C2</text>
-<line x1="400.0" y1="462.0" x2="400.0" y2="474.0" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
-<line x1="386.0" y1="474.0" x2="414.0" y2="474.0" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
-<line x1="391.0" y1="480.0" x2="409.0" y2="480.0" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
-<line x1="396.0" y1="486.0" x2="404.0" y2="486.0" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
+<text x="360.0" y="430.0" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="start" fill="#555" font-weight="normal">C1/C2：直插陶瓷 X7R ≥10V</text>
+<text x="360.0" y="448.0" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="start" fill="#555" font-weight="normal">C1 靠近 U3 pin 2（VIN）</text>
+<text x="360.0" y="466.0" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="start" fill="#555" font-weight="normal">C2 靠近 U3 pin 3（VOUT）</text>
+<text x="360.0" y="484.0" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="start" fill="#555" font-weight="normal">MCP1700：COUT ≥1µF、ESR 0–2Ω</text>
 <text x="620.0" y="400.0" font-family="Helvetica, Arial, sans-serif" font-size="14" text-anchor="middle" fill="#0047b3" font-weight="bold">+3V3</text>
 <line x1="602.6" y1="403.0" x2="637.4" y2="403.0" stroke="#0047b3" stroke-width="1.2" stroke-linecap="round"/>
 <line x1="620.0" y1="404.0" x2="620.0" y2="418.0" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
@@ -92,25 +70,12 @@
 <line x1="607.0" y1="430.0" x2="633.0" y2="430.0" stroke="#8b1a1a" stroke-width="3" stroke-linecap="round"/>
 <line x1="607.0" y1="440.0" x2="633.0" y2="440.0" stroke="#8b1a1a" stroke-width="2.5" stroke-linecap="round"/>
 <line x1="620.0" y1="440.0" x2="620.0" y2="452.0" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
-<text x="638.0" y="432.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" fill="#111111" font-weight="normal">10µF/10V</text>
-<text x="638.0" y="448.0" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="start" fill="#555" font-weight="normal">C3</text>
+<text x="638.0" y="432.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" fill="#111111" font-weight="normal">4.7µF/≥10V</text>
+<text x="638.0" y="448.0" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="start" fill="#555" font-weight="normal">C2</text>
 <line x1="620.0" y1="462.0" x2="620.0" y2="474.0" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
 <line x1="606.0" y1="474.0" x2="634.0" y2="474.0" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
 <line x1="611.0" y1="480.0" x2="629.0" y2="480.0" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
 <line x1="616.0" y1="486.0" x2="624.0" y2="486.0" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
-<text x="740.0" y="400.0" font-family="Helvetica, Arial, sans-serif" font-size="14" text-anchor="middle" fill="#0047b3" font-weight="bold">+3V3</text>
-<line x1="722.6" y1="403.0" x2="757.4" y2="403.0" stroke="#0047b3" stroke-width="1.2" stroke-linecap="round"/>
-<line x1="740.0" y1="404.0" x2="740.0" y2="418.0" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
-<line x1="740.0" y1="418.0" x2="740.0" y2="430.0" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
-<line x1="727.0" y1="430.0" x2="753.0" y2="430.0" stroke="#8b1a1a" stroke-width="3" stroke-linecap="round"/>
-<line x1="727.0" y1="440.0" x2="753.0" y2="440.0" stroke="#8b1a1a" stroke-width="2.5" stroke-linecap="round"/>
-<line x1="740.0" y1="440.0" x2="740.0" y2="452.0" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
-<text x="758.0" y="432.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" fill="#111111" font-weight="normal">100nF</text>
-<text x="758.0" y="448.0" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="start" fill="#555" font-weight="normal">C4</text>
-<line x1="740.0" y1="462.0" x2="740.0" y2="474.0" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
-<line x1="726.0" y1="474.0" x2="754.0" y2="474.0" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
-<line x1="731.0" y1="480.0" x2="749.0" y2="480.0" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
-<line x1="736.0" y1="486.0" x2="744.0" y2="486.0" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
 <text x="60.0" y="520.0" font-family="Helvetica, Arial, sans-serif" font-size="18" text-anchor="start" fill="#8b1a1a" font-weight="bold">主控</text>
 <text x="100.0" y="555.0" font-family="Helvetica, Arial, sans-serif" font-size="14" text-anchor="start" fill="#111111" font-weight="bold">U1  Blue Pill（STM32F103C8T6）</text>
 <text x="100.0" y="571.0" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="start" fill="#555" font-weight="normal">由 MCP1700 提供 3.3V；VIN/5V/USB 不接</text>
@@ -154,19 +119,8 @@
 <line x1="408.0" y1="902.0" x2="428.0" y2="902.0" stroke="#0047b3" stroke-width="1.2" stroke-linecap="round"/>
 <text x="408.0" y="929.0" font-family="Helvetica, Arial, sans-serif" font-size="14" text-anchor="start" fill="#0047b3" font-weight="bold">RX</text>
 <line x1="408.0" y1="932.0" x2="428.0" y2="932.0" stroke="#0047b3" stroke-width="1.2" stroke-linecap="round"/>
-<line x1="500.0" y1="618.0" x2="500.0" y2="630.0" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
-<line x1="487.0" y1="630.0" x2="513.0" y2="630.0" stroke="#8b1a1a" stroke-width="3" stroke-linecap="round"/>
-<line x1="487.0" y1="640.0" x2="513.0" y2="640.0" stroke="#8b1a1a" stroke-width="2.5" stroke-linecap="round"/>
-<line x1="500.0" y1="640.0" x2="500.0" y2="652.0" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
-<text x="518.0" y="632.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" fill="#111111" font-weight="normal">100nF</text>
-<text x="518.0" y="648.0" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="start" fill="#555" font-weight="normal">C8</text>
-<line x1="500.0" y1="618.0" x2="500.0" y2="605.0" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
-<text x="500.0" y="601.0" font-family="Helvetica, Arial, sans-serif" font-size="14" text-anchor="middle" fill="#0047b3" font-weight="bold">+3V3</text>
-<line x1="482.6" y1="604.0" x2="517.4" y2="604.0" stroke="#0047b3" stroke-width="1.2" stroke-linecap="round"/>
-<line x1="500.0" y1="662.0" x2="500.0" y2="674.0" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
-<line x1="486.0" y1="674.0" x2="514.0" y2="674.0" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
-<line x1="491.0" y1="680.0" x2="509.0" y2="680.0" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
-<line x1="496.0" y1="686.0" x2="504.0" y2="686.0" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
+<text x="470.0" y="628.0" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="start" fill="#555" font-weight="normal">Blue Pill 模块板载 VDD 去耦</text>
+<text x="470.0" y="644.0" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="start" fill="#555" font-weight="normal">（4×100nF + 10µF 级），无需外加 100nF</text>
 <text x="100.0" y="990.0" font-family="Helvetica, Arial, sans-serif" font-size="13" text-anchor="start" fill="#111111" font-weight="bold">SW2  模式按键</text>
 <text x="100.0" y="1020.0" font-family="Helvetica, Arial, sans-serif" font-size="14" text-anchor="start" fill="#0047b3" font-weight="bold">BTN</text>
 <line x1="100.0" y1="1023.0" x2="126.0" y2="1023.0" stroke="#0047b3" stroke-width="1.2" stroke-linecap="round"/>
@@ -187,8 +141,8 @@
 <line x1="207.0" y1="1040.0" x2="233.0" y2="1040.0" stroke="#8b1a1a" stroke-width="3" stroke-linecap="round"/>
 <line x1="207.0" y1="1050.0" x2="233.0" y2="1050.0" stroke="#8b1a1a" stroke-width="2.5" stroke-linecap="round"/>
 <line x1="220.0" y1="1050.0" x2="220.0" y2="1062.0" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
-<text x="238.0" y="1042.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" fill="#111111" font-weight="normal">100nF</text>
-<text x="238.0" y="1058.0" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="start" fill="#555" font-weight="normal">C10</text>
+<text x="238.0" y="1042.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" fill="#111111" font-weight="normal">100nF/16V</text>
+<text x="238.0" y="1058.0" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="start" fill="#555" font-weight="normal">C6</text>
 <line x1="220.0" y1="1072.0" x2="220.0" y2="1084.0" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
 <line x1="206.0" y1="1084.0" x2="234.0" y2="1084.0" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
 <line x1="211.0" y1="1090.0" x2="229.0" y2="1090.0" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
@@ -341,8 +295,8 @@
 <line x1="770.0" y1="727.0" x2="770.0" y2="753.0" stroke="#8b1a1a" stroke-width="3" stroke-linecap="round"/>
 <line x1="780.0" y1="727.0" x2="780.0" y2="753.0" stroke="#8b1a1a" stroke-width="2.5" stroke-linecap="round"/>
 <line x1="780.0" y1="740.0" x2="792.0" y2="740.0" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
-<text x="775.0" y="722.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#111111" font-weight="normal">100nF</text>
-<text x="775.0" y="768.0" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" fill="#555" font-weight="normal">C9</text>
+<text x="775.0" y="722.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#111111" font-weight="normal">100nF/16V</text>
+<text x="775.0" y="768.0" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" fill="#555" font-weight="normal">C5</text>
 <line x1="792.0" y1="740.0" x2="812.0" y2="740.0" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
 <line x1="812.0" y1="740.0" x2="812.0" y2="752.0" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
 <line x1="798.0" y1="752.0" x2="826.0" y2="752.0" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
@@ -357,8 +311,9 @@
 <line x1="1332.0" y1="320.0" x2="1358.0" y2="320.0" stroke="#8b1a1a" stroke-width="3" stroke-linecap="round"/>
 <line x1="1332.0" y1="330.0" x2="1358.0" y2="330.0" stroke="#8b1a1a" stroke-width="2.5" stroke-linecap="round"/>
 <line x1="1345.0" y1="330.0" x2="1345.0" y2="342.0" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
-<text x="1363.0" y="322.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" fill="#111111" font-weight="normal">47µF/10V</text>
-<text x="1363.0" y="338.0" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="start" fill="#555" font-weight="normal">C5</text>
+<text x="1363.0" y="322.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" fill="#111111" font-weight="normal">22µF/16V 钽</text>
+<text x="1363.0" y="338.0" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="start" fill="#555" font-weight="normal">C3</text>
+<text x="1329.0" y="318.0" font-family="Helvetica, Arial, sans-serif" font-size="14" text-anchor="end" fill="#8b1a1a" font-weight="bold">+</text>
 <line x1="1345.0" y1="352.0" x2="1345.0" y2="364.0" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
 <line x1="1331.0" y1="364.0" x2="1359.0" y2="364.0" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
 <line x1="1336.0" y1="370.0" x2="1354.0" y2="370.0" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
@@ -370,27 +325,19 @@
 <line x1="1332.0" y1="420.0" x2="1358.0" y2="420.0" stroke="#8b1a1a" stroke-width="3" stroke-linecap="round"/>
 <line x1="1332.0" y1="430.0" x2="1358.0" y2="430.0" stroke="#8b1a1a" stroke-width="2.5" stroke-linecap="round"/>
 <line x1="1345.0" y1="430.0" x2="1345.0" y2="442.0" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
-<text x="1363.0" y="422.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" fill="#111111" font-weight="normal">10µF/16V</text>
-<text x="1363.0" y="438.0" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="start" fill="#555" font-weight="normal">C6</text>
+<text x="1363.0" y="422.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" fill="#111111" font-weight="normal">100nF/16V</text>
+<text x="1363.0" y="438.0" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="start" fill="#555" font-weight="normal">C4</text>
 <line x1="1345.0" y1="452.0" x2="1345.0" y2="464.0" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
 <line x1="1331.0" y1="464.0" x2="1359.0" y2="464.0" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
 <line x1="1336.0" y1="470.0" x2="1354.0" y2="470.0" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
 <line x1="1341.0" y1="476.0" x2="1349.0" y2="476.0" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
-<text x="1345.0" y="490.0" font-family="Helvetica, Arial, sans-serif" font-size="14" text-anchor="middle" fill="#0047b3" font-weight="bold">+BAT</text>
-<line x1="1327.6" y1="493.0" x2="1362.4" y2="493.0" stroke="#0047b3" stroke-width="1.2" stroke-linecap="round"/>
-<line x1="1345.0" y1="494.0" x2="1345.0" y2="508.0" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
-<line x1="1345.0" y1="508.0" x2="1345.0" y2="520.0" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
-<line x1="1332.0" y1="520.0" x2="1358.0" y2="520.0" stroke="#8b1a1a" stroke-width="3" stroke-linecap="round"/>
-<line x1="1332.0" y1="530.0" x2="1358.0" y2="530.0" stroke="#8b1a1a" stroke-width="2.5" stroke-linecap="round"/>
-<line x1="1345.0" y1="530.0" x2="1345.0" y2="542.0" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
-<text x="1363.0" y="522.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" fill="#111111" font-weight="normal">100nF</text>
-<text x="1363.0" y="538.0" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="start" fill="#555" font-weight="normal">C7</text>
-<line x1="1345.0" y1="552.0" x2="1345.0" y2="564.0" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
-<line x1="1331.0" y1="564.0" x2="1359.0" y2="564.0" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
-<line x1="1336.0" y1="570.0" x2="1354.0" y2="570.0" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
-<line x1="1341.0" y1="576.0" x2="1349.0" y2="576.0" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
-<text x="1320.0" y="590.0" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="start" fill="#555" font-weight="normal">靠近</text>
-<text x="1320.0" y="604.0" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="start" fill="#555" font-weight="normal">U2 的 2/5 脚</text>
+<text x="1320.0" y="496.0" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="start" fill="#555" font-weight="normal">C3 钽电容：+ 接 +BAT（16V）</text>
+<text x="1320.0" y="510.0" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="start" fill="#555" font-weight="normal">ESR 典型 ≈2Ω（建议 ≤1Ω）</text>
+<text x="1320.0" y="524.0" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="start" fill="#555" font-weight="normal">C3、C4 紧贴 U2 的 pin 2/5</text>
+<text x="1320.0" y="538.0" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="start" fill="#555" font-weight="normal">引脚短；可选并 C7 1–10µF MLCC</text>
+<text x="1320.0" y="556.0" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="start" fill="#555" font-weight="normal">扫描 tSCAN=106µs/相</text>
+<text x="1320.0" y="570.0" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="start" fill="#555" font-weight="normal">tSCANOL=15µs → 导通 91µs</text>
+<text x="1320.0" y="584.0" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="start" fill="#555" font-weight="normal">整帧 954µs；每相峰值 238mA</text>
 <text x="700.0" y="950.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" fill="#111111" font-weight="bold">I2C 上拉</text>
 <text x="700.0" y="968.0" font-family="Helvetica, Arial, sans-serif" font-size="14" text-anchor="middle" fill="#0047b3" font-weight="bold">+3V3</text>
 <line x1="682.6" y1="971.0" x2="717.4" y2="971.0" stroke="#0047b3" stroke-width="1.2" stroke-linecap="round"/>
@@ -1190,22 +1137,27 @@
 <text x="1500.0" y="1160.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" fill="#111" font-weight="normal">Adafruit_IS31FL3731::setLEDPWM(索引, pwm, 帧)；未用位置 PWM = 0</text>
 <text x="60.0" y="1150.0" font-family="Helvetica, Arial, sans-serif" font-size="15" text-anchor="start" fill="#8b1a1a" font-weight="bold">说明</text>
 <text x="60.0" y="1176.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" fill="#222" font-weight="normal">1. U2 的 VCC 就是 LED 电源。要让 LED 直接由电池供电，VCC 必须接 +BAT（4.5V），不能接 +3V3。</text>
-<text x="60.0" y="1198.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" fill="#222" font-weight="normal">2. +3V3 只给 Blue Pill、I2C 上拉、SHDN/INTB 电平。IS31FL3731 输入兼容 3.3V（VIH ≥ 1.4V）。</text>
+<text x="60.0" y="1198.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" fill="#222" font-weight="normal">2. +3V3 只给 Blue Pill、I2C 上拉、SHDN/INTB 电平。IS31FL3731 输入兼容 3.3V（VIH ≥ 1.4V）；U1 板载 VDD 去耦，无需外加 100nF。</text>
 <text x="60.0" y="1220.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" fill="#222" font-weight="normal">3. 未使用的矩阵位置 PWM 必须为 0。CA9（1 脚）、CB1..CB9（7–15 脚）不接；初始化时把所有未用位置 PWM 清 0。</text>
 <text x="60.0" y="1242.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" fill="#222" font-weight="normal">4. LED 极性：长脚 = 阳极，短脚/平边 = 阴极。装配前用 3V 纽扣电池 + 1kΩ 逐颗确认。</text>
-<text x="60.0" y="1264.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" fill="#222" font-weight="normal">5. MCP1700 TO-92 引脚：1 = GND，2 = VIN，3 = VOUT（Microchip DS20001826）。</text>
+<text x="60.0" y="1264.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" fill="#222" font-weight="normal">5. MCP1700 TO-92 引脚：1 = GND，2 = VIN，3 = VOUT（Microchip DS20001826）；C1=1µF、C2=4.7µF（COUT ≥1µF、ESR 0–2Ω）。</text>
 <text x="60.0" y="1286.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" fill="#222" font-weight="normal">6. 电池供电时不要同时插 Blue Pill 的 USB/5V。用 SWD 调试，或先断开电池。</text>
-<text x="60.0" y="1308.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" fill="#222" font-weight="normal">7. 可选：在 SW1 与 +BAT 之间加 P-MOS 防反接（AO3401），栅极用 10kΩ 下拉到 GND。</text>
+<text x="60.0" y="1308.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" fill="#222" font-weight="normal">7. C3 为有极性钽电容（+ 接 +BAT，16V 耐压，ESR 典型 ≈2Ω）；钽电容失效短路，建议在 SW1 与 +BAT 之间加 0.5A 自恢复保险丝和 P-MOS 防反接（AO3401，10kΩ 栅极下拉到 GND）。</text>
 <text x="60.0" y="1330.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" fill="#222" font-weight="normal">8. 蓝色网络标签同名即相连；LED 阵列的 CA 网络与 U2 的 CA 引脚一一对应。</text>
+<text x="60.0" y="1352.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" fill="#222" font-weight="normal">9. 电容共 6 颗（C1–C6 连续编号）：C1 1µF、C2 4.7µF（U3 输入/输出，直插陶瓷 X7R ≥10V）；C3 22µF/16V 钽（有极性，+ 接 +BAT）；</text>
+<text x="60.0" y="1374.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" fill="#222" font-weight="normal">   C4 100nF/16V X7R（U2 VCC 紧贴 pin 2/5）；C5 100nF/16V X7R（C_FILT 音频滤波，IN 接地不用）；C6 100nF/16V X7R（PA0 去抖）。</text>
+<text x="60.0" y="1396.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" fill="#222" font-weight="normal">10. 扫描：tSCAN=106µs/相，tSCANOL=15µs；每相导通 91µs、整帧 954µs（≈1.05kHz），每相峰值 7×34mA=238mA；C7 可选补装 1–10µF MLCC。</text>
+<text x="60.0" y="1418.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" fill="#222" font-weight="normal">11. 电池末端 3.6V 为开路电压；195mA 负载、内阻 1.5Ω 时 +BAT 谷值约 3.21V，余量偏紧；弱电池（≈3Ω）谷值约 2.85V，HIGH 档末端可能变暗。</text>
 <rect x="1700.0" y="1182.0" width="640.0" height="240.0" rx="0" fill="#fffdf8" stroke="#222" stroke-width="1.5"/>
 <line x1="1700.0" y1="1227.0" x2="2340.0" y2="1227.0" stroke="#222" stroke-width="1" stroke-linecap="round"/>
 <line x1="1700.0" y1="1292.0" x2="2340.0" y2="1292.0" stroke="#222" stroke-width="1" stroke-linecap="round"/>
 <line x1="1700.0" y1="1357.0" x2="2340.0" y2="1357.0" stroke="#222" stroke-width="1" stroke-linecap="round"/>
 <text x="1716.0" y="1210.0" font-family="Helvetica, Arial, sans-serif" font-size="17" text-anchor="start" fill="#111111" font-weight="bold">STM32 心形灯 v1 — IS31FL3731</text>
 <text x="1716.0" y="1256.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" fill="#111111" font-weight="normal">文件：schematic_is31fl3731.svg</text>
-<text x="1716.0" y="1278.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" fill="#111111" font-weight="normal">第 1/1 页  •  v1  •  2026-12-13  •  xiangxn</text>
+<text x="1716.0" y="1278.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" fill="#111111" font-weight="normal">第 1/1 页  •  v1  •  2026-12-20  •  xiangxn</text>
 <text x="1716.0" y="1320.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" fill="#111111" font-weight="normal">U2: IS31FL3731-SALS2 / -QFLS2-TR</text>
 <text x="1716.0" y="1342.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" fill="#111111" font-weight="normal">U3: MCP1700-3302E/TO</text>
+<text x="1716.0" y="1370.0" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="start" fill="#111111" font-weight="normal">电容 6 颗：C1 1µF、C2 4.7µF、C3 22µF/16V 钽、C4 100nF、C5 100nF、C6 100nF</text>
 <text x="1716.0" y="1384.0" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="start" fill="#111111" font-weight="normal">R_EXT = 20kΩ → 单颗平均 3.2mA；52 颗约 168mA</text>
 <text x="1716.0" y="1404.0" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="start" fill="#111111" font-weight="normal">+BAT 总电流约 195mA（全部满亮）</text>
 </svg>
