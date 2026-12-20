@@ -6,7 +6,7 @@
 "C4","100nF/16V X7R","Capacitor_SMD:C_0805_2012Metric","","U2 VCC HF decoupling pin 2/5 (SMD 0805)","1"
 "C5","100nF/16V X7R","Capacitor_SMD:C_0805_2012Metric","","C_FILT pin 16 (SMD 0805)","1"
 "C6","100nF/16V X7R","Capacitor_SMD:C_0805_2012Metric","","PA0/BTN debounce (SMD 0805)","1"
-"D1-D52","3AR2UD","LED_THT:LED_D3.0mm","3AR2UD","3mm red LED (K=pin1/pad1, A=pin2/pad2)","52"
+"D1-D52","3AR2UD","heart_lamp:LED_D3.0mm","3AR2UD","3mm red LED (K=pin1/pad1, A=pin2/pad2)","52"
 "J1","1x4 2.54mm","Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical","","Debug UART: 1=+3V3 2=GND 3=TX/PA9 4=RX/PA10","1"
 "R1","100k 1%","Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal","","SDB pull-down (THT axial 1/4W)","1"
 "R2","2.2k 1%","Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal","","INTB pull-up to +3V3 (THT axial 1/4W)","1"

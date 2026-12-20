@@ -5008,7 +5008,7 @@
 			(at 375.92 46.11 0)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Footprint" "LED_THT:LED_D3.0mm"
+		(property "Footprint" "heart_lamp:LED_D3.0mm"
 			(at 375.92 41.91 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)
@@ -5072,7 +5072,7 @@
 			(at 406.40000000000003 46.11 0)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Footprint" "LED_THT:LED_D3.0mm"
+		(property "Footprint" "heart_lamp:LED_D3.0mm"
 			(at 406.4 41.91 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)
@@ -5136,7 +5136,7 @@
 			(at 436.88 46.11 0)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Footprint" "LED_THT:LED_D3.0mm"
+		(property "Footprint" "heart_lamp:LED_D3.0mm"
 			(at 436.88 41.91 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)
@@ -5200,7 +5200,7 @@
 			(at 467.36 46.11 0)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Footprint" "LED_THT:LED_D3.0mm"
+		(property "Footprint" "heart_lamp:LED_D3.0mm"
 			(at 467.36 41.91 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)
@@ -5264,7 +5264,7 @@
 			(at 497.84000000000003 46.11 0)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Footprint" "LED_THT:LED_D3.0mm"
+		(property "Footprint" "heart_lamp:LED_D3.0mm"
 			(at 497.84 41.91 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)
@@ -5328,7 +5328,7 @@
 			(at 528.32 46.11 0)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Footprint" "LED_THT:LED_D3.0mm"
+		(property "Footprint" "heart_lamp:LED_D3.0mm"
 			(at 528.32 41.91 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)
@@ -5392,7 +5392,7 @@
 			(at 558.8 46.11 0)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Footprint" "LED_THT:LED_D3.0mm"
+		(property "Footprint" "heart_lamp:LED_D3.0mm"
 			(at 558.8 41.91 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)
@@ -5456,7 +5456,7 @@
 			(at 375.92 68.97 0)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Footprint" "LED_THT:LED_D3.0mm"
+		(property "Footprint" "heart_lamp:LED_D3.0mm"
 			(at 375.92 64.77 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)
@@ -5520,7 +5520,7 @@
 			(at 406.40000000000003 68.97 0)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Footprint" "LED_THT:LED_D3.0mm"
+		(property "Footprint" "heart_lamp:LED_D3.0mm"
 			(at 406.4 64.77 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)
@@ -5584,7 +5584,7 @@
 			(at 436.88 68.97 0)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Footprint" "LED_THT:LED_D3.0mm"
+		(property "Footprint" "heart_lamp:LED_D3.0mm"
 			(at 436.88 64.77 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)
@@ -5648,7 +5648,7 @@
 			(at 467.36 68.97 0)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Footprint" "LED_THT:LED_D3.0mm"
+		(property "Footprint" "heart_lamp:LED_D3.0mm"
 			(at 467.36 64.77 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)
@@ -5712,7 +5712,7 @@
 			(at 497.84000000000003 68.97 0)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Footprint" "LED_THT:LED_D3.0mm"
+		(property "Footprint" "heart_lamp:LED_D3.0mm"
 			(at 497.84 64.77 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)
@@ -5776,7 +5776,7 @@
 			(at 528.32 68.97 0)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Footprint" "LED_THT:LED_D3.0mm"
+		(property "Footprint" "heart_lamp:LED_D3.0mm"
 			(at 528.32 64.77 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)
@@ -5840,7 +5840,7 @@
 			(at 558.8 68.97 0)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Footprint" "LED_THT:LED_D3.0mm"
+		(property "Footprint" "heart_lamp:LED_D3.0mm"
 			(at 558.8 64.77 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)
@@ -5904,7 +5904,7 @@
 			(at 375.92 91.83 0)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Footprint" "LED_THT:LED_D3.0mm"
+		(property "Footprint" "heart_lamp:LED_D3.0mm"
 			(at 375.92 87.63 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)
@@ -5968,7 +5968,7 @@
 			(at 406.40000000000003 91.83 0)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Footprint" "LED_THT:LED_D3.0mm"
+		(property "Footprint" "heart_lamp:LED_D3.0mm"
 			(at 406.4 87.63 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)
@@ -6032,7 +6032,7 @@
 			(at 436.88 91.83 0)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Footprint" "LED_THT:LED_D3.0mm"
+		(property "Footprint" "heart_lamp:LED_D3.0mm"
 			(at 436.88 87.63 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)
@@ -6096,7 +6096,7 @@
 			(at 467.36 91.83 0)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Footprint" "LED_THT:LED_D3.0mm"
+		(property "Footprint" "heart_lamp:LED_D3.0mm"
 			(at 467.36 87.63 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)
@@ -6160,7 +6160,7 @@
 			(at 497.84000000000003 91.83 0)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Footprint" "LED_THT:LED_D3.0mm"
+		(property "Footprint" "heart_lamp:LED_D3.0mm"
 			(at 497.84 87.63 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)
@@ -6224,7 +6224,7 @@
 			(at 528.32 91.83 0)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Footprint" "LED_THT:LED_D3.0mm"
+		(property "Footprint" "heart_lamp:LED_D3.0mm"
 			(at 528.32 87.63 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)
@@ -6288,7 +6288,7 @@
 			(at 558.8 91.83 0)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Footprint" "LED_THT:LED_D3.0mm"
+		(property "Footprint" "heart_lamp:LED_D3.0mm"
 			(at 558.8 87.63 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)
@@ -6352,7 +6352,7 @@
 			(at 375.92 114.69 0)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Footprint" "LED_THT:LED_D3.0mm"
+		(property "Footprint" "heart_lamp:LED_D3.0mm"
 			(at 375.92 110.49 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)
@@ -6416,7 +6416,7 @@
 			(at 406.40000000000003 114.69 0)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Footprint" "LED_THT:LED_D3.0mm"
+		(property "Footprint" "heart_lamp:LED_D3.0mm"
 			(at 406.4 110.49 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)
@@ -6480,7 +6480,7 @@
 			(at 436.88 114.69 0)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Footprint" "LED_THT:LED_D3.0mm"
+		(property "Footprint" "heart_lamp:LED_D3.0mm"
 			(at 436.88 110.49 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)
@@ -6544,7 +6544,7 @@
 			(at 467.36 114.69 0)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Footprint" "LED_THT:LED_D3.0mm"
+		(property "Footprint" "heart_lamp:LED_D3.0mm"
 			(at 467.36 110.49 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)
@@ -6608,7 +6608,7 @@
 			(at 497.84000000000003 114.69 0)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Footprint" "LED_THT:LED_D3.0mm"
+		(property "Footprint" "heart_lamp:LED_D3.0mm"
 			(at 497.84 110.49 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)
@@ -6672,7 +6672,7 @@
 			(at 528.32 114.69 0)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Footprint" "LED_THT:LED_D3.0mm"
+		(property "Footprint" "heart_lamp:LED_D3.0mm"
 			(at 528.32 110.49 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)
@@ -6736,7 +6736,7 @@
 			(at 558.8 114.69 0)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Footprint" "LED_THT:LED_D3.0mm"
+		(property "Footprint" "heart_lamp:LED_D3.0mm"
 			(at 558.8 110.49 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)
@@ -6800,7 +6800,7 @@
 			(at 375.92 137.54999999999998 0)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Footprint" "LED_THT:LED_D3.0mm"
+		(property "Footprint" "heart_lamp:LED_D3.0mm"
 			(at 375.92 133.35 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)
@@ -6864,7 +6864,7 @@
 			(at 406.40000000000003 137.54999999999998 0)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Footprint" "LED_THT:LED_D3.0mm"
+		(property "Footprint" "heart_lamp:LED_D3.0mm"
 			(at 406.4 133.35 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)
@@ -6928,7 +6928,7 @@
 			(at 436.88 137.54999999999998 0)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Footprint" "LED_THT:LED_D3.0mm"
+		(property "Footprint" "heart_lamp:LED_D3.0mm"
 			(at 436.88 133.35 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)
@@ -6992,7 +6992,7 @@
 			(at 467.36 137.54999999999998 0)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Footprint" "LED_THT:LED_D3.0mm"
+		(property "Footprint" "heart_lamp:LED_D3.0mm"
 			(at 467.36 133.35 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)
@@ -7056,7 +7056,7 @@
 			(at 497.84000000000003 137.54999999999998 0)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Footprint" "LED_THT:LED_D3.0mm"
+		(property "Footprint" "heart_lamp:LED_D3.0mm"
 			(at 497.84 133.35 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)
@@ -7120,7 +7120,7 @@
 			(at 528.32 137.54999999999998 0)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Footprint" "LED_THT:LED_D3.0mm"
+		(property "Footprint" "heart_lamp:LED_D3.0mm"
 			(at 528.32 133.35 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)
@@ -7184,7 +7184,7 @@
 			(at 558.8 137.54999999999998 0)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Footprint" "LED_THT:LED_D3.0mm"
+		(property "Footprint" "heart_lamp:LED_D3.0mm"
 			(at 558.8 133.35 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)
@@ -7248,7 +7248,7 @@
 			(at 375.92 160.40999999999997 0)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Footprint" "LED_THT:LED_D3.0mm"
+		(property "Footprint" "heart_lamp:LED_D3.0mm"
 			(at 375.92 156.21 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)
@@ -7312,7 +7312,7 @@
 			(at 406.40000000000003 160.40999999999997 0)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Footprint" "LED_THT:LED_D3.0mm"
+		(property "Footprint" "heart_lamp:LED_D3.0mm"
 			(at 406.4 156.21 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)
@@ -7376,7 +7376,7 @@
 			(at 436.88 160.40999999999997 0)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Footprint" "LED_THT:LED_D3.0mm"
+		(property "Footprint" "heart_lamp:LED_D3.0mm"
 			(at 436.88 156.21 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)
@@ -7440,7 +7440,7 @@
 			(at 467.36 160.40999999999997 0)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Footprint" "LED_THT:LED_D3.0mm"
+		(property "Footprint" "heart_lamp:LED_D3.0mm"
 			(at 467.36 156.21 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)
@@ -7504,7 +7504,7 @@
 			(at 497.84000000000003 160.40999999999997 0)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Footprint" "LED_THT:LED_D3.0mm"
+		(property "Footprint" "heart_lamp:LED_D3.0mm"
 			(at 497.84 156.21 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)
@@ -7568,7 +7568,7 @@
 			(at 528.32 160.40999999999997 0)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Footprint" "LED_THT:LED_D3.0mm"
+		(property "Footprint" "heart_lamp:LED_D3.0mm"
 			(at 528.32 156.21 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)
@@ -7632,7 +7632,7 @@
 			(at 558.8 160.40999999999997 0)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Footprint" "LED_THT:LED_D3.0mm"
+		(property "Footprint" "heart_lamp:LED_D3.0mm"
 			(at 558.8 156.21 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)
@@ -7696,7 +7696,7 @@
 			(at 375.92 183.26999999999998 0)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Footprint" "LED_THT:LED_D3.0mm"
+		(property "Footprint" "heart_lamp:LED_D3.0mm"
 			(at 375.92 179.07 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)
@@ -7760,7 +7760,7 @@
 			(at 406.40000000000003 183.26999999999998 0)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Footprint" "LED_THT:LED_D3.0mm"
+		(property "Footprint" "heart_lamp:LED_D3.0mm"
 			(at 406.4 179.07 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)
@@ -7824,7 +7824,7 @@
 			(at 436.88 183.26999999999998 0)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Footprint" "LED_THT:LED_D3.0mm"
+		(property "Footprint" "heart_lamp:LED_D3.0mm"
 			(at 436.88 179.07 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)
@@ -7888,7 +7888,7 @@
 			(at 467.36 183.26999999999998 0)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Footprint" "LED_THT:LED_D3.0mm"
+		(property "Footprint" "heart_lamp:LED_D3.0mm"
 			(at 467.36 179.07 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)
@@ -7952,7 +7952,7 @@
 			(at 497.84000000000003 183.26999999999998 0)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Footprint" "LED_THT:LED_D3.0mm"
+		(property "Footprint" "heart_lamp:LED_D3.0mm"
 			(at 497.84 179.07 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)
@@ -8016,7 +8016,7 @@
 			(at 528.32 183.26999999999998 0)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Footprint" "LED_THT:LED_D3.0mm"
+		(property "Footprint" "heart_lamp:LED_D3.0mm"
 			(at 528.32 179.07 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)
@@ -8080,7 +8080,7 @@
 			(at 558.8 183.26999999999998 0)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Footprint" "LED_THT:LED_D3.0mm"
+		(property "Footprint" "heart_lamp:LED_D3.0mm"
 			(at 558.8 179.07 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)
@@ -8144,7 +8144,7 @@
 			(at 436.88 206.12999999999997 0)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Footprint" "LED_THT:LED_D3.0mm"
+		(property "Footprint" "heart_lamp:LED_D3.0mm"
 			(at 436.88 201.93 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)
@@ -8208,7 +8208,7 @@
 			(at 467.36 206.12999999999997 0)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Footprint" "LED_THT:LED_D3.0mm"
+		(property "Footprint" "heart_lamp:LED_D3.0mm"
 			(at 467.36 201.93 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)
@@ -8272,7 +8272,7 @@
 			(at 497.84000000000003 206.12999999999997 0)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Footprint" "LED_THT:LED_D3.0mm"
+		(property "Footprint" "heart_lamp:LED_D3.0mm"
 			(at 497.84 201.93 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)

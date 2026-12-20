@@ -11,6 +11,12 @@ pro = {
       "defaults": {},
       "diff_pair_dimensions": [],
       "drc_exclusions": [],
+      # Intentional: the elevated Blue Pill's back silk outline and four LED
+      # silk arcs cross THT pads of the other side where the module sits over
+      # the LED matrix. Fabs clip silkscreen at exposed pads, so this is benign.
+      "rule_severities": {
+        "silk_over_copper": "ignore"
+      },
       "rules": {
         "allow_blind_buried_vias": False,
         "allow_microvias": False,

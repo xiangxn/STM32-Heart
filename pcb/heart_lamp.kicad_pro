@@ -5,6 +5,9 @@
       "defaults": {},
       "diff_pair_dimensions": [],
       "drc_exclusions": [],
+      "rule_severities": {
+        "silk_over_copper": "ignore"
+      },
       "rules": {
         "allow_blind_buried_vias": false,
         "allow_microvias": false,

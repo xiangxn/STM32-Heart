@@ -5,17 +5,17 @@
       "Application": "Pcbnew",
       "Version": "10.0.9"
     },
-    "CreationDate": "2026-12-20T23:53:30+08:00"
+    "CreationDate": "2026-12-21T02:08:55+08:00"
   },
   "GeneralSpecs": {
     "ProjectId": {
       "Name": "heart_lamp",
       "GUID": "68656172-745f-46c6-916d-702e6b696361",
-      "Revision": "v1-pcb"
+      "Revision": "v2-compact"
     },
     "Size": {
-      "X": 139.6078,
-      "Y": 130.0738
+      "X": 99.2666,
+      "Y": 92.3501
     },
     "LayerNumber": 2,
     "BoardThickness": 1.6,

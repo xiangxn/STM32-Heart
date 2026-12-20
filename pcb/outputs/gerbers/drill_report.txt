@@ -1,5 +1,5 @@
 Drill report for heart_lamp.kicad_pcb
-Created on 2026-12-20T23:53:31
+Created on 2026-12-21T02:08:56
 
 Copper Layer Stackup:
     =============================================================
@@ -10,14 +10,14 @@ Copper Layer Stackup:
 Drill file 'heart_lamp-PTH.drl' contains
     plated through holes:
     =============================================================
-    T1  0.300mm  0.0118"  (77 holes))
+    T1  0.300mm  0.0118"  (59 holes))
     T2  0.750mm  0.0295"  (3 holes))
     T3  0.800mm  0.0315"  (10 holes))
     T4  0.900mm  0.0354"  (104 holes))
     T5  1.000mm  0.0394"  (44 holes))
     T6  1.100mm  0.0433"  (6 holes))
 
-    Total plated holes count 244
+    Total plated holes count 226
 
 
 Drill file 'heart_lamp-NPTH.drl' contains

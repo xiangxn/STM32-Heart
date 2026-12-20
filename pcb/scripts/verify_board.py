@@ -29,8 +29,8 @@ for i in range(1, 53):
     cx = pos.x / 1e6 + 1.27   # LED_D3.0mm body centre is at origin + (1.27, 0)
     cy = pos.y / 1e6
     # invert mapping
-    left = (cx - C.MARGIN_MM) / C.SCALE_MM_PER_PX + C.X_MIN_PX
-    top = (cy - C.MARGIN_MM) / C.SCALE_MM_PER_PX + C.Y_MIN_PX
+    left = (cx - C.MARGIN_X_MM) / C.SCALE_MM_PER_PX + C.X_MIN_PX
+    top = (cy - C.MARGIN_Y_MM) / C.SCALE_MM_PER_PX + C.Y_MIN_PX
     wl, wt = C.DIAGRAM_LEDS[d]
     epx = math.hypot(left - wl, top - wt)
     emm = math.hypot((cx - C.LED_POS[d][0]), (cy - C.LED_POS[d][1]))
@@ -70,6 +70,9 @@ for d in edges:
         xs.append(p.x / 1e6); ys.append(p.y / 1e6)
 out['board_bbox_mm'] = [round(min(xs), 2), round(min(ys), 2), round(max(xs), 2), round(max(ys), 2)]
 out['board_size_mm'] = [round(max(xs) - min(xs), 2), round(max(ys) - min(ys), 2)]
+if out['board_size_mm'][0] > 100.0 or out['board_size_mm'][1] > 100.0:
+    errors.append('board exceeds 100x100 mm: %s' % out['board_size_mm'])
+out['back_side_parts'] = sorted(r for r, fp in fps.items() if fp.IsFlipped())
 
 # 4) tracks/vias statistics
 tracks = [t for t in board.GetTracks() if t.GetClass() == 'PCB_TRACK']

@@ -1,7 +1,7 @@
 """Single source of truth for the heart-lamp PCB project.
 
 - LED positions come strictly from ../diagram.json (Wokwi `left`/`top`).
-- Mapping: 1 px = 0.2 mm, uniform translation, Wokwi Y-down -> KiCad Y-down.
+- Mapping: 1 px = 0.143 mm (compact v2, uniform scale of diagram.json), Wokwi Y-down -> KiCad Y-down.
 - Schematic and PCB generators both import this module.
 """
 import json
@@ -17,22 +17,27 @@ PROJECT = "heart_lamp"
 # ---------------------------------------------------------------------------
 # LED layout (diagram.json)
 # ---------------------------------------------------------------------------
-SCALE_MM_PER_PX = 0.2
+# v2 compact board (<= 100 x 100 mm for JLCPCB free-coupon size class):
+# the whole diagram.json LED layout is scaled uniformly from 0.2 to 0.143 mm/px
+# (x0.715 about the heart centre) so the board becomes 99.17 x 92.25 mm.
+# The Blue Pill (U1) moves to the BACK side on raised female headers, so the
+# heart interior no longer has to hold the 53.34 x 22.86 mm module body.
+SCALE_MM_PER_PX = 0.143
 X_MIN_PX = 461.3          # D25 left
 Y_MIN_PX = -294.4         # D5/D29 top
-MARGIN_MM = 8.0           # min LED centre coordinate on PCB
+# margins chosen so that new = heart_centre + (old(0.2 mm/px, 8 mm) - centre) * 0.715
+MARGIN_X_MM = 26.1659
+MARGIN_Y_MM = 24.5129
 
 
 def wokwi_to_pcb(left_px, top_px):
     """Map a Wokwi LED origin (left, top) to the LED body-centre on the PCB.
 
-    Every Wokwi LED has the same origin-to-centre offset, so using (left, top)
-    directly for every LED reproduces the diagram.json layout exactly under a
-    uniform 0.2 mm/px scale (Y-down in both coordinate systems).
+    Uniform 1 px = 0.143 mm mapping of diagram.json (Y-down in both systems).
     """
     return (
-        round((left_px - X_MIN_PX) * SCALE_MM_PER_PX + MARGIN_MM, 4),
-        round((top_px - Y_MIN_PX) * SCALE_MM_PER_PX + MARGIN_MM, 4),
+        round((left_px - X_MIN_PX) * SCALE_MM_PER_PX + MARGIN_X_MM, 4),
+        round((top_px - Y_MIN_PX) * SCALE_MM_PER_PX + MARGIN_Y_MM, 4),
     )
 
 
@@ -91,7 +96,7 @@ CA_NETS = [f"CA{i}" for i in range(1, 9)]
 # ---------------------------------------------------------------------------
 # Components / footprints
 # ---------------------------------------------------------------------------
-FP_LED = ("LED_THT", "LED_D3.0mm")
+FP_LED = ("heart_lamp", "LED_D3.0mm")
 FP_U1 = ("heart_lamp", "BluePill_STM32F103C8T6")
 FP_U2 = ("Package_SO", "SSOP-28_5.3x10.2mm_P0.65mm")
 FP_U3 = ("Package_TO_SOT_THT", "TO-92_Inline")
@@ -213,28 +218,39 @@ for _i in range(1, 53):
 # For LED Dn the origin is placed so the LED body centre is LED_POS[Dn].
 # ---------------------------------------------------------------------------
 PLACEMENT = {
-    "U1": (71.74, 60.55, 0),
-    "U2": (71.74, 108.525, 0),
-    "U3": (55.30, 99.00, 0),
-    # THT axial resistors (origin = pad 1, body extends +7.62mm in x)
-    "R1": (63.32, 105.40, 180),   # rotated 180: pin1 (SHDN) right, pin2 (GND) left
-    "R2": (63.32, 108.60, 180),   # rotated 180: pin1 (INT) right, pin2 (+3V3) left
-    "R3": (63.32, 111.80, 180),   # rotated 180: pin1 (R_EXT) right, pin2 (GND) left
-    "R4": (56.00, 75.00, 0),
-    "R5": (56.00, 78.40, 0),
-    # SMD capacitors (origin = footprint centre, pads at +/-0.95 / +/-1.475 / +/-2.47)
-    "C1": (56.60, 94.60, 0),      # 0805: pad1 55.65 (+BAT), pad2 57.55 (GND)
-    "C2": (61.10, 94.60, 0),      # 1206: pad1 59.625 (+3V3), pad2 62.575 (GND)
-    "C3": (64.55, 99.80, 90),     # EIA-6032 rotated: +BAT / GND
-    "C4": (61.45, 99.00, 90),     # 0805 rotated: +BAT / GND
-    "C5": (85.95, 111.50, 0),     # 0805: pad1 85.0 (C_FILT), pad2 86.9 (GND)
-    "C6": (80.45, 85.00, 0),      # 0805: pad1 79.5 (BTN), pad2 81.4 (GND)
-    "SW2": (67.25, 80.25, 0),
-    "BT1": (70.835, 39.50, 0),    # placed on BACK side (see PLACEMENT_SIDE)
-    "J1": (117.00, 52.00, 0),
+    # ---- v2 compact layout (99.17 x 92.25 mm heart) ----
+    # Blue Pill: BACK side (B.Cu), elevated on raised female headers; 40 THT pads
+    # clear every LED pad (checked by scripts/check_placement-equivalent rules).
+    "U1": (71.74, 54.00, 0),
+    # IS31FL3731 inside the lower heart interior, CA fan-out to the right.
+    "U2": (71.74, 69.50, 0),
+    # SDB pull-down / INT pull-up / R_EXT: THT axial left of U2, pin 1 on the right.
+    "R1": (63.60, 64.50, 180),
+    "R2": (63.60, 67.90, 180),
+    "R3": (65.20, 72.50, 180),
+    # VCC bulk tantalum + 0805 HF decoupling below U2; C_FILT cap right of U2.
+    "C3": (71.74, 78.50, 0),      # EIA-6032 horizontal: pad1(+BAT) left, pad2(GND) right
+    "C4": (63.80, 78.50, 0),      # 0805: pad1 62.85 (+BAT), pad2 64.75 (GND)
+    "C5": (79.50, 74.00, 0),      # 0805: pad1 78.55 (C_FILT), pad2 80.45 (GND)
+    # I2C pull-ups in the middle band right of the Blue Pill hole rows.
+    "R4": (78.50, 55.80, 0),      # SDA pull-up to +3V3 (THT axial 1/4W)
+    "R5": (78.50, 59.20, 0),      # SCL pull-up to +3V3 (THT axial 1/4W)
+    # Connectors / power input in the ring corridors.
+    "BT1": (35.00, 56.50, 0),     # BACK side, pad1 +BAT right, pad2 GND left
+    "J1": (104.10, 56.00, 0),     # debug UART header, right corridor
+    "U3": (38.00, 35.00, 0),      # MCP1700 TO-92 in the upper-left lobe
+    "C1": (44.50, 34.50, 0),      # 0805: U3 input (+BAT / GND)
+    "C2": (45.50, 39.00, 0),      # 1206: U3 output (+3V3 / GND)
+    # Mode button + debounce in the middle band left of the Blue Pill holes.
+    "SW2": (58.00, 53.80, 0),
+    "C6": (70.00, 58.50, 0),      # 0805: pad1 69.05 (BTN), pad2 70.95 (GND)
 }
 # refs placed on the bottom side (flipped after loading)
-PLACEMENT_SIDE = {"BT1": "B"}
+PLACEMENT_SIDE = {"U1": "B", "BT1": "B"}
+# Blue Pill on the back is elevated on female headers: its body may overlap LED
+# footprints on the bottom side (LED solder joints are only ~2 mm high), but its
+# own 40 THT pads must clear all copper and the board edge.
+ELEVATED_ON_BACK = {"U1"}
 for _i in range(1, 53):
     _d = f"D{_i}"
     _cx, _cy = LED_POS[_d]
@@ -244,7 +260,7 @@ for _i in range(1, 53):
 
 # PCB courtyard (used by placement check) relative to footprint origin
 COURTYARD = {
-    FP_LED: (-1.18, -2.23, 3.71, 2.23),
+    FP_LED: (-0.93, -1.60, 3.47, 1.60),   # compact LED_D3.0mm courtyard in heart_lamp.pretty
     FP_U2: (-4.72, -5.38, 4.72, 5.38),
     FP_U3: (-1.49, -2.75, 4.03, 2.04),
     FP_R: (-1.07, -1.52, 8.70, 1.52),
@@ -254,14 +270,14 @@ COURTYARD = {
     FP_SW: (-1.52, -1.52, 8.03, 6.03),
     FP_BT: (-2.42, -4.22, 6.24, 4.13),
     FP_J1: (-1.79, -1.79, 1.79, 9.41),
-    FP_U1: (-26.77, -11.53, 26.77, 11.53),
+    FP_U1: (-25.2, -8.72, 25.2, 8.72),    # two header-row strips (elevated on back)
 }
 
 # ---------------------------------------------------------------------------
 # Board outline: outward offset of the outer LED ring polygon (D1..D32)
 # ---------------------------------------------------------------------------
 OUTER_RING = [f"D{i}" for i in range(1, 33)]
-OUTLINE_OFFSET_MM = 6.0
+OUTLINE_OFFSET_MM = 4.0
 
 
 def _signed_area(poly):

@@ -1,0 +1,97 @@
+{
+  "steps": [
+    [
+      "openPcb",
+      "ok"
+    ],
+    [
+      "waitPcb",
+      "ok"
+    ],
+    [
+      "poured",
+      "ok"
+    ],
+    [
+      "nets",
+      "ok"
+    ],
+    [
+      "drc",
+      "ok"
+    ],
+    [
+      "pcbNet",
+      "ok"
+    ],
+    [
+      "openSch",
+      "ok"
+    ],
+    [
+      "waitSch",
+      "ok"
+    ],
+    [
+      "schDrc",
+      "ok"
+    ],
+    [
+      "schNet",
+      "ok"
+    ]
+  ],
+  "pcb": {
+    "components": 69,
+    "designatorCount": 69,
+    "layers": {
+      "top": 67,
+      "bottom": 2
+    },
+    "tracks": 849,
+    "vias": 59,
+    "pours": 1,
+    "pouredFills": [
+      42
+    ],
+    "texts": 3,
+    "nets": [
+      "GND",
+      "+BAT",
+      "+3V3",
+      "SCL",
+      "SDA",
+      "SHDN",
+      "INT",
+      "BTN",
+      "TX",
+      "RX",
+      "R_EXT",
+      "C_FILT",
+      "CA1",
+      "CA2",
+      "CA3",
+      "CA4",
+      "CA5",
+      "CA6",
+      "CA7",
+      "CA8"
+    ]
+  },
+  "drc": {
+    "state": "passed",
+    "totalCount": 0,
+    "violations": []
+  },
+  "schDrc": true,
+  "netlistCompare": {
+    "schComponents": 69,
+    "pcbComponents": 69,
+    "pinNetDiffs": 0,
+    "propDiffCounts": {
+      "PCB Layer": 69,
+      "Symbol": 69
+    }
+  },
+  "clientVersion": "JLCEDA Pro 4.1.128.eafc08c8"
+}

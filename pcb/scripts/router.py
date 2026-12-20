@@ -152,9 +152,11 @@ class Router:
             if p['net'] and p['net'] not in self.nets:
                 self.nets.append(p['net'])
         # put CA nets first, then power, then signals
-        order_pref = ['CA7', 'CA4', 'CA5', 'CA8', 'CA6', 'CA1', 'CA2', 'CA3',
-                      '+BAT', 'R_EXT', 'SHDN', 'INT', 'BTN', 'SCL', 'SDA', '+3V3',
-                      'GND', 'C_FILT', 'TX', 'RX']
+        # v2 compact layout: route the short U2 control nets first (their grid
+        # endpoints near U2 are tight), then power/signals, CA matrix, GND last.
+        order_pref = ['+BAT', 'SHDN', 'INT', 'R_EXT', 'C_FILT', 'SCL', 'SDA', '+3V3',
+                      'BTN', 'TX', 'RX',
+                      'CA7', 'CA4', 'CA5', 'CA8', 'CA6', 'CA1', 'CA2', 'CA3', 'GND']
         env_order = os.environ.get('CA_ORDER', '').strip()
         if env_order:
             ca = [x.strip() for x in env_order.split(',') if x.strip()]
@@ -195,10 +197,11 @@ class Router:
                 for iy in range(iy0, iy1 + 1):
                     for ix in range(ix0, ix1 + 1):
                         mask[iy * NX + ix] = 1
-        mark(self.keepout_f, [(69.5, 102.5, 87.5, 110.6),
-                              (69.5, 110.6, 84.0, 113.25),
-                              (64.5, 104.0, 69.5, 114.5)])
-        mark(self.keepout_b, [(64.5, 102.5, 77.5, 114.5)])
+        # v2 compact layout: U2 (SSOP-28) sits at (71.74, 69.50). Block grid routing
+        # through its pad rows / body on F.Cu only; the manual fan-out lanes and
+        # control stubs are stamped as copper obstacles by the prerouted helpers.
+        # (stub endpoints at x<=67.25 and x=76.5 stay outside this box)
+        mark(self.keepout_f, [(67.35, 63.95, 76.15, 75.10)])
 
     # ---------------- edge masks ----------------
     def _build_edge_masks(self):
@@ -295,14 +298,14 @@ class Router:
 
     # ---------------- manual fan-out for U2 CA pins (21..28) ----------------
     def _add_prerouted_fanout(self):
-        """Clean 'river' fan-out of the 8 CA pins on U2's right side.
+        """Compact CA fan-out for the v2 layout (U2 at 71.74, 69.50).
 
-        pin 28 (top) ... pin 21 (bottom):
-          F.Cu: pad -> horizontal to lane x=78..85 -> vertical to (lane, y_end)
-          via at (lane_x, y_end)  [grid aligned]
-          B.Cu: horizontal tail (lane_x, y_end) -> (88.0, y_end)   [2mm pitch]
-        Grid routes tap the B.Cu tail anywhere (no need to cross the F.Cu lanes);
-        unused tail beyond the last tap is trimmed after routing.
+        Each pin 21..28 on U2's right side leaves on F.Cu and drops through a
+        staggered via; a non-crossing B.Cu staircase bus then carries the eight
+        nets into the open B.Cu yard under U2/C3/C4 (only top-side SMD parts live
+        there), where eight parallel vertical taps 1.0 mm apart end in a
+        descending staircase (y 79.5..84.75). The whole B.Cu bus/tap is added to
+        each net's routing tree, so the grid router can tap it anywhere.
         """
         u2pads = {}
         for p in self.pads:
@@ -312,44 +315,48 @@ class Router:
             net = 'CA%d' % (pin - 20)
             pad = u2pads[pin]
             px, py = pad['x'], pad['y']
-            lane_x = 78.0 + (28 - pin) * 1.0
-            end_y = 94.0 + (28 - pin) * 2.0
-            end_x = 88.0
+            idx = 28 - pin
+            lane_x = 77.25 + idx * 1.0          # pin28 77.25 ... pin21 84.25
+            y_via = 64.50 + idx * 0.75          # pin28 64.50 ... pin21 69.75 (grid)
+            x_tap = 68.10 + idx * 1.0           # B.Cu yard taps: 68.1 ... 75.1
+            y_end = 79.50 + idx * 0.75          # descending tap ends
             bit = self.bit[net]
-            # F.Cu lane: pad -> (lane_x, py) -> (lane_x, end_y)
-            fpts = [(round(px, 3), round(py, 3)), (lane_x, round(py, 3)), (lane_x, end_y)]
+            # F.Cu: pad -> horizontal -> 45-deg jog to grid-aligned via
+            fpts = [(round(px, 3), round(py, 3)), (round(lane_x - 0.75, 3), round(py, 3)),
+                    (lane_x, y_via)]
             fsegs = []
             for (x1, y1), (x2, y2) in zip(fpts, fpts[1:]):
                 self._stamp_segment(LAYER_F, x1, y1, x2, y2, bit)
                 fsegs.append({'x1': x1, 'y1': y1, 'x2': x2, 'y2': y2})
-            # via at lane top
-            vix, viy = xy_cell(lane_x, end_y)
+            vix, viy = xy_cell(lane_x, y_via)
             vidx = idx_of(vix, viy)
             self._stamp_via(vix, viy, bit)
             self.tree[net][LAYER_F].add(vidx)
             self.tree[net][LAYER_B].add(vidx)
-            # B.Cu tail
-            self._stamp_segment(LAYER_B, lane_x, end_y, end_x, end_y, bit)
-            self._add_segment_cells_to_tree(net, LAYER_B, lane_x, end_y, end_x, end_y)
-            bsegs = [{'x1': lane_x, 'y1': end_y, 'x2': end_x, 'y2': end_y}]
-            self.fanout_tails[net] = [(lane_x, end_y), (end_x, end_y)]
+            # B.Cu: staircase bus to the yard tap, then vertical tap
+            bpts = [(lane_x, y_via), (x_tap, y_via), (x_tap, y_end)]
+            bsegs = []
+            for (x1, y1), (x2, y2) in zip(bpts, bpts[1:]):
+                self._stamp_segment(LAYER_B, x1, y1, x2, y2, bit)
+                self._add_segment_cells_to_tree(net, LAYER_B, x1, y1, x2, y2)
+                bsegs.append({'x1': x1, 'y1': y1, 'x2': x2, 'y2': y2})
             self.routes.append({'net': net, 'segments': {'F.Cu': fsegs, 'B.Cu': bsegs},
                                 'vias': [{'x': round(vix * GRID, 3), 'y': round(viy * GRID, 3)}],
                                 'prerouted': True})
+            self.fanout_tails[net] = bpts
 
     def _add_prerouted_control(self):
-        """Hand-routed local connections around U2 (SSOP-28, 0.65mm pitch).
+        """Hand-routed local connections around U2 (SSOP-28, 0.65 mm pitch).
 
-        Left side (pins 2..6) wired directly to the neighbouring passives:
-          pin2 +BAT  -> C3.1        pin3 SHDN -> R1.1
-          pin4 INT   -> R2.1        pin5 GND  -> via(66.25,106.9) -> B.Cu -> via(77.0,113.5)
-          GND via (77.0,113.5) also F.Cu-linked to C5.2 (GND pad)
-          pin6 R_EXT -> R3.1
-        Right side:
-          C_FILT: U2.16 -> C5.1 (F.Cu)
-          GND:    U2.17, U2.18 -> via(77.0,111.25) -> B.Cu -> via(77.0,113.5)
-          SCL lead: U2.20 -> (89.5,109.5) -> (91.0,110.5)
-          SDA lead: U2.19 -> (88.5,110.15) -> (90.0,111.5)
+        v2 compact layout (U2 at 71.74, 69.50; R1/R2/R3 left, C3 below, C5 right):
+          +BAT : U2.2 -> via(66.50,65.25) -> B.Cu -> via(67.25,77.00) -> C3.1
+          SHDN : U2.3 -> R1.1        INT : U2.4 -> R2.1
+          GND  : U2.5 -> via(66.00,69.25) -> B.Cu zone
+          R_EXT: U2.6 -> R3.1
+          C_FILT: U2.16 -> C5.1
+          GND  : U2.17, U2.18 -> via(77.00,72.00) -> B.Cu zone
+          SCL lead: U2.20 -> endpoint (86.50,70.50)
+          SDA lead: U2.19 -> endpoint (86.25,71.25)
         """
         def pad(ref, num):
             for p in self.pads:
@@ -357,7 +364,7 @@ class Router:
                     return p
             raise KeyError((ref, num))
 
-        def add(net, layer, pts, vias=()):
+        def add(net, layer, pts, vias=(), seed_tree=True):
             bit = self.bit[net]
             segs = []
             for (x1, y1), (x2, y2) in zip(pts, pts[1:]):
@@ -369,8 +376,9 @@ class Router:
                 ix, iy = xy_cell(vx, vy)
                 self._stamp_via(ix, iy, bit)
                 vlist.append({'x': round(ix * GRID, 3), 'y': round(iy * GRID, 3)})
-                self.tree[net][LAYER_F].add(idx_of(ix, iy))
-                self.tree[net][LAYER_B].add(idx_of(ix, iy))
+                if seed_tree:
+                    self.tree[net][LAYER_F].add(idx_of(ix, iy))
+                    self.tree[net][LAYER_B].add(idx_of(ix, iy))
             lname = LAYER_NAME[layer]
             self.routes.append({'net': net,
                                 'segments': {'F.Cu': segs if lname == 'F.Cu' else [],
@@ -389,23 +397,28 @@ class Router:
                     return
             raise KeyError((net, ref, num))
 
-        # ---- left side: direct hand-routed links to passives ----
         u2 = pad('U2', 2); u3 = pad('U2', 3); u4 = pad('U2', 4)
         u5 = pad('U2', 5); u6 = pad('U2', 6)
         c31 = pad('C3', 1); r11 = pad('R1', 1); r21 = pad('R2', 1); r31 = pad('R3', 1)
-        # +BAT: U2.2 -> C3.1 (+)
-        add('+BAT', LAYER_F, [(u2['x'], u2['y']), (66.5, u2['y']), (c31['x'], c31['y'])])
+
+        # +BAT: U2.2 -> via (66.75,65.25) -> B.Cu -> via (67.50,77.00) -> C3.1
+        add('+BAT', LAYER_F, [(u2['x'], u2['y']), (66.90, 65.925), (66.50, 65.25)],
+            vias=[(66.50, 65.25)])
+        add('+BAT', LAYER_B, [(66.50, 65.25), (67.25, 77.00)])
+        add('+BAT', LAYER_F, [(67.25, 77.00), (c31['x'], c31['y'])],
+            vias=[(67.25, 77.00)])
         # SHDN: U2.3 -> R1.1
-        add('SHDN', LAYER_F, [(u3['x'], u3['y']), (64.5, u3['y']), (r11['x'], r11['y'])])
+        add('SHDN', LAYER_F, [(u3['x'], u3['y']), (65.85, 66.575),
+                              (65.85, 64.50), (r11['x'], r11['y'])])
         # INT: U2.4 -> R2.1
-        add('INT', LAYER_F, [(u4['x'], u4['y']), (65.25, u4['y']),
-                             (65.25, r21['y']), (64.5, r21['y']), (r21['x'], r21['y'])])
-        # GND: U2.5 -> via (66.25,106.9) -> B.Cu diagonal -> via (77.0,113.5)
-        add('GND', LAYER_F, [(u5['x'], u5['y']), (66.25, u5['y'])], vias=[(66.25, 106.9)])
-        add('GND', LAYER_B, [(66.25, 106.9), (77.0, 113.5)])
+        add('INT', LAYER_F, [(u4['x'], u4['y']), (65.35, 67.225),
+                             (65.35, 67.90), (r21['x'], r21['y'])])
+        # GND: U2.5 -> via (66.00,69.25) -> B.Cu GND zone
+        add('GND', LAYER_F, [(u5['x'], u5['y']), (66.00, 67.875), (66.00, 69.25)],
+            vias=[(66.00, 69.25)])
         # R_EXT: U2.6 -> R3.1
-        add('R_EXT', LAYER_F, [(u6['x'], u6['y']), (66.75, u6['y']),
-                               (66.75, r31['y']), (r31['x'], r31['y'])])
+        add('R_EXT', LAYER_F, [(u6['x'], u6['y']), (66.75, 68.525),
+                               (66.75, 72.50), (r31['x'], r31['y'])])
         seed_pad('+BAT', 'C3', 1)
         seed_pad('SHDN', 'R1', 1)
         seed_pad('INT', 'R2', 1)
@@ -415,28 +428,22 @@ class Router:
         u16 = pad('U2', 16); u17 = pad('U2', 17); u18 = pad('U2', 18)
         c5p1 = pad('C5', 1)
         # C_FILT: U2.16 -> C5.1 (F.Cu)
-        add('C_FILT', LAYER_F, [(u16['x'], u16['y']), (84.4, u16['y']),
+        add('C_FILT', LAYER_F, [(u16['x'], u16['y']), (78.55, 73.075),
                                 (c5p1['x'], c5p1['y'])])
-        # GND: U2.18 -> via (77.0, 111.25)
-        add('GND', LAYER_F, [(u18['x'], u18['y']), (77.0, u18['y']), (77.0, 111.25)])
-        # GND: U2.17 -> same via
-        add('GND', LAYER_F, [(u17['x'], u17['y']), (76.8, u17['y']), (77.0, 111.25)],
-            vias=[(77.0, 111.25)])
-        # GND: B.Cu bridge between the two via pairs
-        add('GND', LAYER_B, [(77.0, 111.25), (77.0, 113.5)])
-        # GND: F.Cu manual link from via (77.0,113.5) to C5.2 (GND pad), so the
-        # via is used on both layers and C5.2 is pre-connected to the GND tree
-        c5p2 = pad('C5', 2)
-        add('GND', LAYER_F, [(77.0, 113.5), (c5p2['x'], 113.5), (c5p2['x'], c5p2['y'])],
-            vias=[(77.0, 113.5)])
-        # SCL lead: U2.20 -> endpoint (91.0, 110.5)
+        # GND: U2.18 / U2.17 -> via (77.00,72.00); the router later bridges this
+        # via to the main GND tree (the B.Cu zone pocket is isolated by the CA bus)
+        add('GND', LAYER_F, [(u18['x'], u18['y']), (76.75, 71.775), (77.00, 72.00)],
+            vias=[(77.00, 72.00)], seed_tree=False)
+        add('GND', LAYER_F, [(u17['x'], u17['y']), (76.50, 72.425), (77.00, 72.00)])
+        # SCL lead: U2.20 -> endpoint (86.50,70.50)
         u20 = pad('U2', 20); u19 = pad('U2', 19)
-        add('SCL', LAYER_F, [(u20['x'], u20['y']), (89.5, 109.5), (91.0, 110.5)])
-        add_endpoint('SCL', (91.0, 110.5))
-        # SDA lead: U2.19 -> endpoint (90.0, 111.5)
-        add('SDA', LAYER_F, [(u19['x'], u19['y']), (88.5, 110.15), (90.0, 111.5)])
-        add_endpoint('SDA', (90.0, 111.5))
-        self.prerconnected = {('U2', '17'), ('U2', '18'), ('U2', '5'), ('C5', '2')}
+        add('SCL', LAYER_F, [(u20['x'], u20['y']), (86.25, 70.475), (86.50, 70.50)])
+        add_endpoint('SCL', (86.50, 70.50))
+        # SDA lead: U2.19 -> endpoint (86.25,71.25)
+        add('SDA', LAYER_F, [(u19['x'], u19['y']), (86.00, 71.125), (86.25, 71.25)])
+        add_endpoint('SDA', (86.25, 71.25))
+
+        self.prerconnected = {('U2', '17'), ('U2', '18'), ('U2', '5')}
         self.prerouted_leads = {
             'SCL': {('U2', '20')}, 'SDA': {('U2', '19')},
             '+BAT': {('U2', '2'), ('C3', '1')},
@@ -702,9 +709,34 @@ class Router:
             connected = [i for i, e in enumerate(entries)
                          if (e['pad']['ref'], e['pad']['num']) in self.prerconnected]
             remaining = [i for i in range(len(entries)) if i not in connected]
+            # main root: U2.5 pad cells + via (66.00,69.25) already seeded
             for ci in connected:
-                for l, cells in entries[ci]['cells'].items():
-                    self.tree[net][l].update(cells)
+                e = entries[ci]
+                if (e['pad']['ref'], e['pad']['num']) == ('U2', '5'):
+                    for l, cells in e['cells'].items():
+                        self.tree[net][l].update(cells)
+            # bridge the U2.17/18 via (77.00,72.00) to the main GND tree
+            bix, biy = xy_cell(77.00, 72.00)
+            bj = idx_of(bix, biy)
+            goal_nodes = set()
+            for l in (LAYER_F, LAYER_B):
+                for j in self.tree[net][l]:
+                    goal_nodes.add(l * N + j)
+            ixs = [(gnode % N) % NX for gnode in goal_nodes]
+            iys = [(gnode % N) // NX for gnode in goal_nodes]
+            bbox = (min(ixs), max(ixs), min(iys), max(iys))
+            bridge = self._astar(net, [bj, N + bj], goal_nodes, bbox)
+            if bridge is None:
+                print('  !! FAILED GND bridge from (77.00,72.00) to main tree')
+                return False
+            self._commit_path(net, bridge, None, None, None)
+            print('  GND bridge (77.00,72.00)->main: %d nodes' % len(bridge))
+            # seed pocket root cells now that it is connected
+            for ci in connected:
+                e = entries[ci]
+                if (e['pad']['ref'], e['pad']['num']) in (('U2', '17'), ('U2', '18')):
+                    for l, cells in e['cells'].items():
+                        self.tree[net][l].update(cells)
             connected_pads = list(connected)
         elif net in getattr(self, 'prerouted_leads', {}):
             keys = self.prerouted_leads[net]

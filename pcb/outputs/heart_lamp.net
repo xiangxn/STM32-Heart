@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "/Users/necklace/work/projects/stm32/STM32F103C8T6/pcb/heart_lamp.kicad_sch")
-		(date "2026-12-20T23:53:35")
+		(date "2026-12-21T02:09:00")
 		(tool "Eeschema 10.0.9")
 		(sheet
 			(number "1")
@@ -435,13 +435,13 @@
 		(comp
 			(ref "D1")
 			(value "3AR2UD")
-			(footprint "LED_THT:LED_D3.0mm")
+			(footprint "heart_lamp:LED_D3.0mm")
 			(description "3mm red LED (K=pin1/pad1, A=pin2/pad2)")
 			(fields
 				(field
 					(name "MPN") "3AR2UD")
 				(field
-					(name "Footprint") "LED_THT:LED_D3.0mm")
+					(name "Footprint") "heart_lamp:LED_D3.0mm")
 				(field
 					(name "Datasheet")
 				)
@@ -495,13 +495,13 @@
 		(comp
 			(ref "D2")
 			(value "3AR2UD")
-			(footprint "LED_THT:LED_D3.0mm")
+			(footprint "heart_lamp:LED_D3.0mm")
 			(description "3mm red LED (K=pin1/pad1, A=pin2/pad2)")
 			(fields
 				(field
 					(name "MPN") "3AR2UD")
 				(field
-					(name "Footprint") "LED_THT:LED_D3.0mm")
+					(name "Footprint") "heart_lamp:LED_D3.0mm")
 				(field
 					(name "Datasheet")
 				)
@@ -555,13 +555,13 @@
 		(comp
 			(ref "D3")
 			(value "3AR2UD")
-			(footprint "LED_THT:LED_D3.0mm")
+			(footprint "heart_lamp:LED_D3.0mm")
 			(description "3mm red LED (K=pin1/pad1, A=pin2/pad2)")
 			(fields
 				(field
 					(name "MPN") "3AR2UD")
 				(field
-					(name "Footprint") "LED_THT:LED_D3.0mm")
+					(name "Footprint") "heart_lamp:LED_D3.0mm")
 				(field
 					(name "Datasheet")
 				)
@@ -615,13 +615,13 @@
 		(comp
 			(ref "D4")
 			(value "3AR2UD")
-			(footprint "LED_THT:LED_D3.0mm")
+			(footprint "heart_lamp:LED_D3.0mm")
 			(description "3mm red LED (K=pin1/pad1, A=pin2/pad2)")
 			(fields
 				(field
 					(name "MPN") "3AR2UD")
 				(field
-					(name "Footprint") "LED_THT:LED_D3.0mm")
+					(name "Footprint") "heart_lamp:LED_D3.0mm")
 				(field
 					(name "Datasheet")
 				)
@@ -675,13 +675,13 @@
 		(comp
 			(ref "D5")
 			(value "3AR2UD")
-			(footprint "LED_THT:LED_D3.0mm")
+			(footprint "heart_lamp:LED_D3.0mm")
 			(description "3mm red LED (K=pin1/pad1, A=pin2/pad2)")
 			(fields
 				(field
 					(name "MPN") "3AR2UD")
 				(field
-					(name "Footprint") "LED_THT:LED_D3.0mm")
+					(name "Footprint") "heart_lamp:LED_D3.0mm")
 				(field
 					(name "Datasheet")
 				)
@@ -735,13 +735,13 @@
 		(comp
 			(ref "D6")
 			(value "3AR2UD")
-			(footprint "LED_THT:LED_D3.0mm")
+			(footprint "heart_lamp:LED_D3.0mm")
 			(description "3mm red LED (K=pin1/pad1, A=pin2/pad2)")
 			(fields
 				(field
 					(name "MPN") "3AR2UD")
 				(field
-					(name "Footprint") "LED_THT:LED_D3.0mm")
+					(name "Footprint") "heart_lamp:LED_D3.0mm")
 				(field
 					(name "Datasheet")
 				)
@@ -795,13 +795,13 @@
 		(comp
 			(ref "D7")
 			(value "3AR2UD")
-			(footprint "LED_THT:LED_D3.0mm")
+			(footprint "heart_lamp:LED_D3.0mm")
 			(description "3mm red LED (K=pin1/pad1, A=pin2/pad2)")
 			(fields
 				(field
 					(name "MPN") "3AR2UD")
 				(field
-					(name "Footprint") "LED_THT:LED_D3.0mm")
+					(name "Footprint") "heart_lamp:LED_D3.0mm")
 				(field
 					(name "Datasheet")
 				)
@@ -855,13 +855,13 @@
 		(comp
 			(ref "D8")
 			(value "3AR2UD")
-			(footprint "LED_THT:LED_D3.0mm")
+			(footprint "heart_lamp:LED_D3.0mm")
 			(description "3mm red LED (K=pin1/pad1, A=pin2/pad2)")
 			(fields
 				(field
 					(name "MPN") "3AR2UD")
 				(field
-					(name "Footprint") "LED_THT:LED_D3.0mm")
+					(name "Footprint") "heart_lamp:LED_D3.0mm")
 				(field
 					(name "Datasheet")
 				)
@@ -915,13 +915,13 @@
 		(comp
 			(ref "D9")
 			(value "3AR2UD")
-			(footprint "LED_THT:LED_D3.0mm")
+			(footprint "heart_lamp:LED_D3.0mm")
 			(description "3mm red LED (K=pin1/pad1, A=pin2/pad2)")
 			(fields
 				(field
 					(name "MPN") "3AR2UD")
 				(field
-					(name "Footprint") "LED_THT:LED_D3.0mm")
+					(name "Footprint") "heart_lamp:LED_D3.0mm")
 				(field
 					(name "Datasheet")
 				)
@@ -975,13 +975,13 @@
 		(comp
 			(ref "D10")
 			(value "3AR2UD")
-			(footprint "LED_THT:LED_D3.0mm")
+			(footprint "heart_lamp:LED_D3.0mm")
 			(description "3mm red LED (K=pin1/pad1, A=pin2/pad2)")
 			(fields
 				(field
 					(name "MPN") "3AR2UD")
 				(field
-					(name "Footprint") "LED_THT:LED_D3.0mm")
+					(name "Footprint") "heart_lamp:LED_D3.0mm")
 				(field
 					(name "Datasheet")
 				)
@@ -1035,13 +1035,13 @@
 		(comp
 			(ref "D11")
 			(value "3AR2UD")
-			(footprint "LED_THT:LED_D3.0mm")
+			(footprint "heart_lamp:LED_D3.0mm")
 			(description "3mm red LED (K=pin1/pad1, A=pin2/pad2)")
 			(fields
 				(field
 					(name "MPN") "3AR2UD")
 				(field
-					(name "Footprint") "LED_THT:LED_D3.0mm")
+					(name "Footprint") "heart_lamp:LED_D3.0mm")
 				(field
 					(name "Datasheet")
 				)
@@ -1095,13 +1095,13 @@
 		(comp
 			(ref "D12")
 			(value "3AR2UD")
-			(footprint "LED_THT:LED_D3.0mm")
+			(footprint "heart_lamp:LED_D3.0mm")
 			(description "3mm red LED (K=pin1/pad1, A=pin2/pad2)")
 			(fields
 				(field
 					(name "MPN") "3AR2UD")
 				(field
-					(name "Footprint") "LED_THT:LED_D3.0mm")
+					(name "Footprint") "heart_lamp:LED_D3.0mm")
 				(field
 					(name "Datasheet")
 				)
@@ -1155,13 +1155,13 @@
 		(comp
 			(ref "D13")
 			(value "3AR2UD")
-			(footprint "LED_THT:LED_D3.0mm")
+			(footprint "heart_lamp:LED_D3.0mm")
 			(description "3mm red LED (K=pin1/pad1, A=pin2/pad2)")
 			(fields
 				(field
 					(name "MPN") "3AR2UD")
 				(field
-					(name "Footprint") "LED_THT:LED_D3.0mm")
+					(name "Footprint") "heart_lamp:LED_D3.0mm")
 				(field
 					(name "Datasheet")
 				)
@@ -1215,13 +1215,13 @@
 		(comp
 			(ref "D14")
 			(value "3AR2UD")
-			(footprint "LED_THT:LED_D3.0mm")
+			(footprint "heart_lamp:LED_D3.0mm")
 			(description "3mm red LED (K=pin1/pad1, A=pin2/pad2)")
 			(fields
 				(field
 					(name "MPN") "3AR2UD")
 				(field
-					(name "Footprint") "LED_THT:LED_D3.0mm")
+					(name "Footprint") "heart_lamp:LED_D3.0mm")
 				(field
 					(name "Datasheet")
 				)
@@ -1275,13 +1275,13 @@
 		(comp
 			(ref "D15")
 			(value "3AR2UD")
-			(footprint "LED_THT:LED_D3.0mm")
+			(footprint "heart_lamp:LED_D3.0mm")
 			(description "3mm red LED (K=pin1/pad1, A=pin2/pad2)")
 			(fields
 				(field
 					(name "MPN") "3AR2UD")
 				(field
-					(name "Footprint") "LED_THT:LED_D3.0mm")
+					(name "Footprint") "heart_lamp:LED_D3.0mm")
 				(field
 					(name "Datasheet")
 				)
@@ -1335,13 +1335,13 @@
 		(comp
 			(ref "D16")
 			(value "3AR2UD")
-			(footprint "LED_THT:LED_D3.0mm")
+			(footprint "heart_lamp:LED_D3.0mm")
 			(description "3mm red LED (K=pin1/pad1, A=pin2/pad2)")
 			(fields
 				(field
 					(name "MPN") "3AR2UD")
 				(field
-					(name "Footprint") "LED_THT:LED_D3.0mm")
+					(name "Footprint") "heart_lamp:LED_D3.0mm")
 				(field
 					(name "Datasheet")
 				)
@@ -1395,13 +1395,13 @@
 		(comp
 			(ref "D17")
 			(value "3AR2UD")
-			(footprint "LED_THT:LED_D3.0mm")
+			(footprint "heart_lamp:LED_D3.0mm")
 			(description "3mm red LED (K=pin1/pad1, A=pin2/pad2)")
 			(fields
 				(field
 					(name "MPN") "3AR2UD")
 				(field
-					(name "Footprint") "LED_THT:LED_D3.0mm")
+					(name "Footprint") "heart_lamp:LED_D3.0mm")
 				(field
 					(name "Datasheet")
 				)
@@ -1455,13 +1455,13 @@
 		(comp
 			(ref "D18")
 			(value "3AR2UD")
-			(footprint "LED_THT:LED_D3.0mm")
+			(footprint "heart_lamp:LED_D3.0mm")
 			(description "3mm red LED (K=pin1/pad1, A=pin2/pad2)")
 			(fields
 				(field
 					(name "MPN") "3AR2UD")
 				(field
-					(name "Footprint") "LED_THT:LED_D3.0mm")
+					(name "Footprint") "heart_lamp:LED_D3.0mm")
 				(field
 					(name "Datasheet")
 				)
@@ -1515,13 +1515,13 @@
 		(comp
 			(ref "D19")
 			(value "3AR2UD")
-			(footprint "LED_THT:LED_D3.0mm")
+			(footprint "heart_lamp:LED_D3.0mm")
 			(description "3mm red LED (K=pin1/pad1, A=pin2/pad2)")
 			(fields
 				(field
 					(name "MPN") "3AR2UD")
 				(field
-					(name "Footprint") "LED_THT:LED_D3.0mm")
+					(name "Footprint") "heart_lamp:LED_D3.0mm")
 				(field
 					(name "Datasheet")
 				)
@@ -1575,13 +1575,13 @@
 		(comp
 			(ref "D20")
 			(value "3AR2UD")
-			(footprint "LED_THT:LED_D3.0mm")
+			(footprint "heart_lamp:LED_D3.0mm")
 			(description "3mm red LED (K=pin1/pad1, A=pin2/pad2)")
 			(fields
 				(field
 					(name "MPN") "3AR2UD")
 				(field
-					(name "Footprint") "LED_THT:LED_D3.0mm")
+					(name "Footprint") "heart_lamp:LED_D3.0mm")
 				(field
 					(name "Datasheet")
 				)
@@ -1635,13 +1635,13 @@
 		(comp
 			(ref "D21")
 			(value "3AR2UD")
-			(footprint "LED_THT:LED_D3.0mm")
+			(footprint "heart_lamp:LED_D3.0mm")
 			(description "3mm red LED (K=pin1/pad1, A=pin2/pad2)")
 			(fields
 				(field
 					(name "MPN") "3AR2UD")
 				(field
-					(name "Footprint") "LED_THT:LED_D3.0mm")
+					(name "Footprint") "heart_lamp:LED_D3.0mm")
 				(field
 					(name "Datasheet")
 				)
@@ -1695,13 +1695,13 @@
 		(comp
 			(ref "D22")
 			(value "3AR2UD")
-			(footprint "LED_THT:LED_D3.0mm")
+			(footprint "heart_lamp:LED_D3.0mm")
 			(description "3mm red LED (K=pin1/pad1, A=pin2/pad2)")
 			(fields
 				(field
 					(name "MPN") "3AR2UD")
 				(field
-					(name "Footprint") "LED_THT:LED_D3.0mm")
+					(name "Footprint") "heart_lamp:LED_D3.0mm")
 				(field
 					(name "Datasheet")
 				)
@@ -1755,13 +1755,13 @@
 		(comp
 			(ref "D23")
 			(value "3AR2UD")
-			(footprint "LED_THT:LED_D3.0mm")
+			(footprint "heart_lamp:LED_D3.0mm")
 			(description "3mm red LED (K=pin1/pad1, A=pin2/pad2)")
 			(fields
 				(field
 					(name "MPN") "3AR2UD")
 				(field
-					(name "Footprint") "LED_THT:LED_D3.0mm")
+					(name "Footprint") "heart_lamp:LED_D3.0mm")
 				(field
 					(name "Datasheet")
 				)
@@ -1815,13 +1815,13 @@
 		(comp
 			(ref "D24")
 			(value "3AR2UD")
-			(footprint "LED_THT:LED_D3.0mm")
+			(footprint "heart_lamp:LED_D3.0mm")
 			(description "3mm red LED (K=pin1/pad1, A=pin2/pad2)")
 			(fields
 				(field
 					(name "MPN") "3AR2UD")
 				(field
-					(name "Footprint") "LED_THT:LED_D3.0mm")
+					(name "Footprint") "heart_lamp:LED_D3.0mm")
 				(field
 					(name "Datasheet")
 				)
@@ -1875,13 +1875,13 @@
 		(comp
 			(ref "D25")
 			(value "3AR2UD")
-			(footprint "LED_THT:LED_D3.0mm")
+			(footprint "heart_lamp:LED_D3.0mm")
 			(description "3mm red LED (K=pin1/pad1, A=pin2/pad2)")
 			(fields
 				(field
 					(name "MPN") "3AR2UD")
 				(field
-					(name "Footprint") "LED_THT:LED_D3.0mm")
+					(name "Footprint") "heart_lamp:LED_D3.0mm")
 				(field
 					(name "Datasheet")
 				)
@@ -1935,13 +1935,13 @@
 		(comp
 			(ref "D26")
 			(value "3AR2UD")
-			(footprint "LED_THT:LED_D3.0mm")
+			(footprint "heart_lamp:LED_D3.0mm")
 			(description "3mm red LED (K=pin1/pad1, A=pin2/pad2)")
 			(fields
 				(field
 					(name "MPN") "3AR2UD")
 				(field
-					(name "Footprint") "LED_THT:LED_D3.0mm")
+					(name "Footprint") "heart_lamp:LED_D3.0mm")
 				(field
 					(name "Datasheet")
 				)
@@ -1995,13 +1995,13 @@
 		(comp
 			(ref "D27")
 			(value "3AR2UD")
-			(footprint "LED_THT:LED_D3.0mm")
+			(footprint "heart_lamp:LED_D3.0mm")
 			(description "3mm red LED (K=pin1/pad1, A=pin2/pad2)")
 			(fields
 				(field
 					(name "MPN") "3AR2UD")
 				(field
-					(name "Footprint") "LED_THT:LED_D3.0mm")
+					(name "Footprint") "heart_lamp:LED_D3.0mm")
 				(field
 					(name "Datasheet")
 				)
@@ -2055,13 +2055,13 @@
 		(comp
 			(ref "D28")
 			(value "3AR2UD")
-			(footprint "LED_THT:LED_D3.0mm")
+			(footprint "heart_lamp:LED_D3.0mm")
 			(description "3mm red LED (K=pin1/pad1, A=pin2/pad2)")
 			(fields
 				(field
 					(name "MPN") "3AR2UD")
 				(field
-					(name "Footprint") "LED_THT:LED_D3.0mm")
+					(name "Footprint") "heart_lamp:LED_D3.0mm")
 				(field
 					(name "Datasheet")
 				)
@@ -2115,13 +2115,13 @@
 		(comp
 			(ref "D29")
 			(value "3AR2UD")
-			(footprint "LED_THT:LED_D3.0mm")
+			(footprint "heart_lamp:LED_D3.0mm")
 			(description "3mm red LED (K=pin1/pad1, A=pin2/pad2)")
 			(fields
 				(field
 					(name "MPN") "3AR2UD")
 				(field
-					(name "Footprint") "LED_THT:LED_D3.0mm")
+					(name "Footprint") "heart_lamp:LED_D3.0mm")
 				(field
 					(name "Datasheet")
 				)
@@ -2175,13 +2175,13 @@
 		(comp
 			(ref "D30")
 			(value "3AR2UD")
-			(footprint "LED_THT:LED_D3.0mm")
+			(footprint "heart_lamp:LED_D3.0mm")
 			(description "3mm red LED (K=pin1/pad1, A=pin2/pad2)")
 			(fields
 				(field
 					(name "MPN") "3AR2UD")
 				(field
-					(name "Footprint") "LED_THT:LED_D3.0mm")
+					(name "Footprint") "heart_lamp:LED_D3.0mm")
 				(field
 					(name "Datasheet")
 				)
@@ -2235,13 +2235,13 @@
 		(comp
 			(ref "D31")
 			(value "3AR2UD")
-			(footprint "LED_THT:LED_D3.0mm")
+			(footprint "heart_lamp:LED_D3.0mm")
 			(description "3mm red LED (K=pin1/pad1, A=pin2/pad2)")
 			(fields
 				(field
 					(name "MPN") "3AR2UD")
 				(field
-					(name "Footprint") "LED_THT:LED_D3.0mm")
+					(name "Footprint") "heart_lamp:LED_D3.0mm")
 				(field
 					(name "Datasheet")
 				)
@@ -2295,13 +2295,13 @@
 		(comp
 			(ref "D32")
 			(value "3AR2UD")
-			(footprint "LED_THT:LED_D3.0mm")
+			(footprint "heart_lamp:LED_D3.0mm")
 			(description "3mm red LED (K=pin1/pad1, A=pin2/pad2)")
 			(fields
 				(field
 					(name "MPN") "3AR2UD")
 				(field
-					(name "Footprint") "LED_THT:LED_D3.0mm")
+					(name "Footprint") "heart_lamp:LED_D3.0mm")
 				(field
 					(name "Datasheet")
 				)
@@ -2355,13 +2355,13 @@
 		(comp
 			(ref "D33")
 			(value "3AR2UD")
-			(footprint "LED_THT:LED_D3.0mm")
+			(footprint "heart_lamp:LED_D3.0mm")
 			(description "3mm red LED (K=pin1/pad1, A=pin2/pad2)")
 			(fields
 				(field
 					(name "MPN") "3AR2UD")
 				(field
-					(name "Footprint") "LED_THT:LED_D3.0mm")
+					(name "Footprint") "heart_lamp:LED_D3.0mm")
 				(field
 					(name "Datasheet")
 				)
@@ -2415,13 +2415,13 @@
 		(comp
 			(ref "D34")
 			(value "3AR2UD")
-			(footprint "LED_THT:LED_D3.0mm")
+			(footprint "heart_lamp:LED_D3.0mm")
 			(description "3mm red LED (K=pin1/pad1, A=pin2/pad2)")
 			(fields
 				(field
 					(name "MPN") "3AR2UD")
 				(field
-					(name "Footprint") "LED_THT:LED_D3.0mm")
+					(name "Footprint") "heart_lamp:LED_D3.0mm")
 				(field
 					(name "Datasheet")
 				)
@@ -2475,13 +2475,13 @@
 		(comp
 			(ref "D35")
 			(value "3AR2UD")
-			(footprint "LED_THT:LED_D3.0mm")
+			(footprint "heart_lamp:LED_D3.0mm")
 			(description "3mm red LED (K=pin1/pad1, A=pin2/pad2)")
 			(fields
 				(field
 					(name "MPN") "3AR2UD")
 				(field
-					(name "Footprint") "LED_THT:LED_D3.0mm")
+					(name "Footprint") "heart_lamp:LED_D3.0mm")
 				(field
 					(name "Datasheet")
 				)
@@ -2535,13 +2535,13 @@
 		(comp
 			(ref "D36")
 			(value "3AR2UD")
-			(footprint "LED_THT:LED_D3.0mm")
+			(footprint "heart_lamp:LED_D3.0mm")
 			(description "3mm red LED (K=pin1/pad1, A=pin2/pad2)")
 			(fields
 				(field
 					(name "MPN") "3AR2UD")
 				(field
-					(name "Footprint") "LED_THT:LED_D3.0mm")
+					(name "Footprint") "heart_lamp:LED_D3.0mm")
 				(field
 					(name "Datasheet")
 				)
@@ -2595,13 +2595,13 @@
 		(comp
 			(ref "D37")
 			(value "3AR2UD")
-			(footprint "LED_THT:LED_D3.0mm")
+			(footprint "heart_lamp:LED_D3.0mm")
 			(description "3mm red LED (K=pin1/pad1, A=pin2/pad2)")
 			(fields
 				(field
 					(name "MPN") "3AR2UD")
 				(field
-					(name "Footprint") "LED_THT:LED_D3.0mm")
+					(name "Footprint") "heart_lamp:LED_D3.0mm")
 				(field
 					(name "Datasheet")
 				)
@@ -2655,13 +2655,13 @@
 		(comp
 			(ref "D38")
 			(value "3AR2UD")
-			(footprint "LED_THT:LED_D3.0mm")
+			(footprint "heart_lamp:LED_D3.0mm")
 			(description "3mm red LED (K=pin1/pad1, A=pin2/pad2)")
 			(fields
 				(field
 					(name "MPN") "3AR2UD")
 				(field
-					(name "Footprint") "LED_THT:LED_D3.0mm")
+					(name "Footprint") "heart_lamp:LED_D3.0mm")
 				(field
 					(name "Datasheet")
 				)
@@ -2715,13 +2715,13 @@
 		(comp
 			(ref "D39")
 			(value "3AR2UD")
-			(footprint "LED_THT:LED_D3.0mm")
+			(footprint "heart_lamp:LED_D3.0mm")
 			(description "3mm red LED (K=pin1/pad1, A=pin2/pad2)")
 			(fields
 				(field
 					(name "MPN") "3AR2UD")
 				(field
-					(name "Footprint") "LED_THT:LED_D3.0mm")
+					(name "Footprint") "heart_lamp:LED_D3.0mm")
 				(field
 					(name "Datasheet")
 				)
@@ -2775,13 +2775,13 @@
 		(comp
 			(ref "D40")
 			(value "3AR2UD")
-			(footprint "LED_THT:LED_D3.0mm")
+			(footprint "heart_lamp:LED_D3.0mm")
 			(description "3mm red LED (K=pin1/pad1, A=pin2/pad2)")
 			(fields
 				(field
 					(name "MPN") "3AR2UD")
 				(field
-					(name "Footprint") "LED_THT:LED_D3.0mm")
+					(name "Footprint") "heart_lamp:LED_D3.0mm")
 				(field
 					(name "Datasheet")
 				)
@@ -2835,13 +2835,13 @@
 		(comp
 			(ref "D41")
 			(value "3AR2UD")
-			(footprint "LED_THT:LED_D3.0mm")
+			(footprint "heart_lamp:LED_D3.0mm")
 			(description "3mm red LED (K=pin1/pad1, A=pin2/pad2)")
 			(fields
 				(field
 					(name "MPN") "3AR2UD")
 				(field
-					(name "Footprint") "LED_THT:LED_D3.0mm")
+					(name "Footprint") "heart_lamp:LED_D3.0mm")
 				(field
 					(name "Datasheet")
 				)
@@ -2895,13 +2895,13 @@
 		(comp
 			(ref "D42")
 			(value "3AR2UD")
-			(footprint "LED_THT:LED_D3.0mm")
+			(footprint "heart_lamp:LED_D3.0mm")
 			(description "3mm red LED (K=pin1/pad1, A=pin2/pad2)")
 			(fields
 				(field
 					(name "MPN") "3AR2UD")
 				(field
-					(name "Footprint") "LED_THT:LED_D3.0mm")
+					(name "Footprint") "heart_lamp:LED_D3.0mm")
 				(field
 					(name "Datasheet")
 				)
@@ -2955,13 +2955,13 @@
 		(comp
 			(ref "D43")
 			(value "3AR2UD")
-			(footprint "LED_THT:LED_D3.0mm")
+			(footprint "heart_lamp:LED_D3.0mm")
 			(description "3mm red LED (K=pin1/pad1, A=pin2/pad2)")
 			(fields
 				(field
 					(name "MPN") "3AR2UD")
 				(field
-					(name "Footprint") "LED_THT:LED_D3.0mm")
+					(name "Footprint") "heart_lamp:LED_D3.0mm")
 				(field
 					(name "Datasheet")
 				)
@@ -3015,13 +3015,13 @@
 		(comp
 			(ref "D44")
 			(value "3AR2UD")
-			(footprint "LED_THT:LED_D3.0mm")
+			(footprint "heart_lamp:LED_D3.0mm")
 			(description "3mm red LED (K=pin1/pad1, A=pin2/pad2)")
 			(fields
 				(field
 					(name "MPN") "3AR2UD")
 				(field
-					(name "Footprint") "LED_THT:LED_D3.0mm")
+					(name "Footprint") "heart_lamp:LED_D3.0mm")
 				(field
 					(name "Datasheet")
 				)
@@ -3075,13 +3075,13 @@
 		(comp
 			(ref "D45")
 			(value "3AR2UD")
-			(footprint "LED_THT:LED_D3.0mm")
+			(footprint "heart_lamp:LED_D3.0mm")
 			(description "3mm red LED (K=pin1/pad1, A=pin2/pad2)")
 			(fields
 				(field
 					(name "MPN") "3AR2UD")
 				(field
-					(name "Footprint") "LED_THT:LED_D3.0mm")
+					(name "Footprint") "heart_lamp:LED_D3.0mm")
 				(field
 					(name "Datasheet")
 				)
@@ -3135,13 +3135,13 @@
 		(comp
 			(ref "D46")
 			(value "3AR2UD")
-			(footprint "LED_THT:LED_D3.0mm")
+			(footprint "heart_lamp:LED_D3.0mm")
 			(description "3mm red LED (K=pin1/pad1, A=pin2/pad2)")
 			(fields
 				(field
 					(name "MPN") "3AR2UD")
 				(field
-					(name "Footprint") "LED_THT:LED_D3.0mm")
+					(name "Footprint") "heart_lamp:LED_D3.0mm")
 				(field
 					(name "Datasheet")
 				)
@@ -3195,13 +3195,13 @@
 		(comp
 			(ref "D47")
 			(value "3AR2UD")
-			(footprint "LED_THT:LED_D3.0mm")
+			(footprint "heart_lamp:LED_D3.0mm")
 			(description "3mm red LED (K=pin1/pad1, A=pin2/pad2)")
 			(fields
 				(field
 					(name "MPN") "3AR2UD")
 				(field
-					(name "Footprint") "LED_THT:LED_D3.0mm")
+					(name "Footprint") "heart_lamp:LED_D3.0mm")
 				(field
 					(name "Datasheet")
 				)
@@ -3255,13 +3255,13 @@
 		(comp
 			(ref "D48")
 			(value "3AR2UD")
-			(footprint "LED_THT:LED_D3.0mm")
+			(footprint "heart_lamp:LED_D3.0mm")
 			(description "3mm red LED (K=pin1/pad1, A=pin2/pad2)")
 			(fields
 				(field
 					(name "MPN") "3AR2UD")
 				(field
-					(name "Footprint") "LED_THT:LED_D3.0mm")
+					(name "Footprint") "heart_lamp:LED_D3.0mm")
 				(field
 					(name "Datasheet")
 				)
@@ -3315,13 +3315,13 @@
 		(comp
 			(ref "D49")
 			(value "3AR2UD")
-			(footprint "LED_THT:LED_D3.0mm")
+			(footprint "heart_lamp:LED_D3.0mm")
 			(description "3mm red LED (K=pin1/pad1, A=pin2/pad2)")
 			(fields
 				(field
 					(name "MPN") "3AR2UD")
 				(field
-					(name "Footprint") "LED_THT:LED_D3.0mm")
+					(name "Footprint") "heart_lamp:LED_D3.0mm")
 				(field
 					(name "Datasheet")
 				)
@@ -3375,13 +3375,13 @@
 		(comp
 			(ref "D50")
 			(value "3AR2UD")
-			(footprint "LED_THT:LED_D3.0mm")
+			(footprint "heart_lamp:LED_D3.0mm")
 			(description "3mm red LED (K=pin1/pad1, A=pin2/pad2)")
 			(fields
 				(field
 					(name "MPN") "3AR2UD")
 				(field
-					(name "Footprint") "LED_THT:LED_D3.0mm")
+					(name "Footprint") "heart_lamp:LED_D3.0mm")
 				(field
 					(name "Datasheet")
 				)
@@ -3435,13 +3435,13 @@
 		(comp
 			(ref "D51")
 			(value "3AR2UD")
-			(footprint "LED_THT:LED_D3.0mm")
+			(footprint "heart_lamp:LED_D3.0mm")
 			(description "3mm red LED (K=pin1/pad1, A=pin2/pad2)")
 			(fields
 				(field
 					(name "MPN") "3AR2UD")
 				(field
-					(name "Footprint") "LED_THT:LED_D3.0mm")
+					(name "Footprint") "heart_lamp:LED_D3.0mm")
 				(field
 					(name "Datasheet")
 				)
@@ -3495,13 +3495,13 @@
 		(comp
 			(ref "D52")
 			(value "3AR2UD")
-			(footprint "LED_THT:LED_D3.0mm")
+			(footprint "heart_lamp:LED_D3.0mm")
 			(description "3mm red LED (K=pin1/pad1, A=pin2/pad2)")
 			(fields
 				(field
 					(name "MPN") "3AR2UD")
 				(field
-					(name "Footprint") "LED_THT:LED_D3.0mm")
+					(name "Footprint") "heart_lamp:LED_D3.0mm")
 				(field
 					(name "Datasheet")
 				)

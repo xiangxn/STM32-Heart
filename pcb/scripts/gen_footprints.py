@@ -4,6 +4,9 @@ import os, sys, uuid
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import common as C
 
+KICAD_APP = os.environ.get('KICAD_APP', '/Applications/KiCad/KiCad.app')
+FPDIR = os.path.join(KICAD_APP, 'Contents', 'SharedSupport', 'footprints')
+
 NS = uuid.UUID('6f2c8c52-1d2e-4c45-9f0f-0d8f0a6c1b11')
 def uid(*parts):
     return str(uuid.uuid5(NS, '/'.join(parts)))
@@ -50,8 +53,11 @@ def bluepill_footprint():
         line(x2, y2, x1, y2, layer, width)
         line(x1, y2, x1, y1, layer, width)
 
-    # Courtyard (tight around the real 53.34 x 22.86 mm PCB)
-    rect(-26.77, -11.53, 26.77, 11.53, 'F.CrtYd', 0.05)
+    # Courtyard: two narrow header-row strips (the Blue Pill is elevated on
+    # female headers on the BACK side, so bottom-side THT pads in the LED
+    # matrix under the raised module are allowed; same strips as the board).
+    for row_y in (-7.62, 7.62):
+        rect(-25.2, row_y - 1.1, 25.2, row_y + 1.1, 'F.CrtYd', 0.05)
     # Fab outline + USB side marker
     rect(-26.67, -11.43, 26.67, 11.43, 'F.Fab', 0.1)
     line(-26.67, -4.0, -23.5, -4.0, 'F.Fab', 0.1)
@@ -107,14 +113,27 @@ def bluepill_footprint():
     a(')')
     return '\n'.join(lines) + '\n'
 
+def led_footprint():
+    """LED_D3.0mm with the compact 4.40 x 3.20 mm courtyard used by the board."""
+    src = os.path.join(FPDIR, 'LED_THT.pretty', 'LED_D3.0mm.kicad_mod')
+    txt = open(src).read()
+    old = '(start -1.15 -2.21)\n\t\t(end 3.69 2.21)'
+    new = '(start -0.93 -1.6)\n\t\t(end 3.47 1.6)'
+    if old not in txt:
+        raise RuntimeError('LED_D3.0mm courtyard block not found in ' + src)
+    return txt.replace(old, new)
+
+
 def main():
     lib = os.path.join(C.PCB_DIR, 'heart_lamp.pretty')
     os.makedirs(lib, exist_ok=True)
     with open(os.path.join(lib, 'BluePill_STM32F103C8T6.kicad_mod'), 'w') as f:
         f.write(bluepill_footprint())
+    with open(os.path.join(lib, 'LED_D3.0mm.kicad_mod'), 'w') as f:
+        f.write(led_footprint())
     with open(os.path.join(C.PCB_DIR, 'fp-lib-table'), 'w') as f:
         f.write('(fp_lib_table\n  (version 7)\n  (lib (name "heart_lamp")(type "KiCad")(uri "${KIPRJMOD}/heart_lamp.pretty")(options "")(descr "Project-local footprints"))\n)\n')
-    print('wrote heart_lamp.pretty/BluePill_STM32F103C8T6.kicad_mod and fp-lib-table')
+    print('wrote heart_lamp.pretty/BluePill_STM32F103C8T6.kicad_mod, LED_D3.0mm.kicad_mod and fp-lib-table')
 
 if __name__ == '__main__':
     main()

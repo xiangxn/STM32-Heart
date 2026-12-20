@@ -58,9 +58,9 @@ def main():
             ds.m_BoardThickness = mm(1.6)
     tb = board.GetTitleBlock()
     tb.SetTitle('STM32 Heart Lamp v1 - 52 LED charlieplex matrix (IS31FL3731)')
-    tb.SetRevision('v1-pcb')
+    tb.SetRevision('v2-compact')
     tb.SetDate('2026-12-20')
-    tb.SetComment(0, 'LED layout strictly from diagram.json coordinates (1 px = 0.2 mm)')
+    tb.SetComment(0, 'Compact v2: diagram.json LED layout uniformly scaled (1 px = 0.143 mm); Blue Pill on back')
 
     # ---- nets ----
     netinfo = {}
@@ -122,26 +122,34 @@ def main():
         f.SetTextAngleDegrees(rot)
         f.SetTextSize(pcbnew.VECTOR2I(mm(size), mm(size)))
         f.SetTextThickness(mm(thickness))
-    # U1: keep reference inside/near module outline, clear of D33 pads
-    move_ref('U1', 61.0, 48.0, 0, 0.9, 0.14)
-    # R1-R3 (THT axial, stacked): refs on the right side, clear of the bodies
-    for ref, ry in (('R1', 105.4), ('R2', 108.6), ('R3', 111.8)):
-        move_ref(ref, 65.75, ry, 0, 0.8, 0.12)
-    # R4/R5 (THT axial, below Blue Pill): refs on the left side
-    move_ref('R4', 51.8, 75.0, 0, 0.8, 0.12)
-    move_ref('R5', 51.8, 78.4, 0, 0.8, 0.12)
-    # LED refs that would otherwise overlap nearby parts/silkscreen
-    move_ref('D33', 66.8, 45.9, 0, 0.8, 0.12)
-    move_ref('D16', 81.78, 119.6, 0, 0.8, 0.12)
-    move_ref('D40', 96.72, 78.9, 0, 0.8, 0.12)
-    move_ref('D46', 46.76, 78.9, 0, 0.8, 0.12)
-    # U3 reference left of the TO-92 body
-    move_ref('U3', 51.9, 99.0, 0, 0.8, 0.12)
-    # SMD caps: C3 ref below-left of the tantalum body; C4 ref above C4
-    move_ref('C3', 61.2, 102.2, 0, 0.8, 0.12)
-    move_ref('C4', 61.45, 96.25, 0, 0.8, 0.12)
-    # D18 ref below the LED (clear of R3 body)
-    move_ref('D18', 61.7, 119.6, 0, 0.8, 0.12)
+    # ---- reference text positions (compact v2 layout) ----
+    # U1 sits on the BACK side (elevated): reference on bottom silk below module body
+    move_ref('U1', 71.74, 66.90, 0, 0.9, 0.14)
+    # R1-R3 left of U2: refs to the left / below the bodies
+    move_ref('R1', 53.30, 64.40, 0, 0.8, 0.12)
+    move_ref('R2', 53.30, 67.80, 0, 0.8, 0.12)
+    move_ref('R3', 65.20, 74.70, 0, 0.8, 0.12)
+    # R4/R5 (I2C pull-ups) right of the Blue Pill hole rows: refs on the right
+    move_ref('R4', 89.60, 55.80, 0, 0.8, 0.12)
+    move_ref('R5', 89.60, 59.20, 0, 0.8, 0.12)
+    # SMD caps / regulators
+    move_ref('U2', 71.74, 75.75, 0, 0.8, 0.12)
+    move_ref('U3', 36.20, 31.40, 0, 0.8, 0.12)
+    move_ref('C1', 44.50, 32.30, 0, 0.8, 0.12)
+    move_ref('C2', 45.50, 41.35, 0, 0.8, 0.12)
+    move_ref('C3', 66.00, 75.90, 0, 0.8, 0.12)
+    move_ref('C4', 63.80, 76.80, 0, 0.8, 0.12)
+    move_ref('C5', 79.50, 75.90, 0, 0.8, 0.12)
+    move_ref('C6', 70.00, 56.10, 0, 0.8, 0.12)
+    move_ref('SW2', 61.25, 51.20, 0, 0.8, 0.12)
+    move_ref('J1', 104.10, 53.70, 0, 0.8, 0.12)
+    # LED refs that would sit on the Blue Pill header holes: move below the LED
+    move_ref('D34', 79.10, 52.70, 0, 0.8, 0.12)
+    move_ref('D37', 96.16, 53.65, 0, 0.8, 0.12)
+    move_ref('D49', 47.32, 53.65, 0, 0.8, 0.12)
+    move_ref('D52', 68.00, 49.70, 0, 0.8, 0.12)
+    # BT1 on the back: ref below the terminal block
+    move_ref('BT1', 33.80, 62.70, 0, 0.8, 0.12)
 
     # ---- board outline (Edge.Cuts) ----
     outline = C.heart_outline_points()
@@ -197,10 +205,10 @@ def main():
         board.Add(t)
         return t
     # battery terminal polarity labels on the BACK side (terminal is on B.Cu)
-    silk_text('GND', 62.6, 39.5, 0.8, 0.12, layer=pcbnew.B_SilkS, mirror=True)
-    silk_text('+BAT', 75.4, 39.5, 0.8, 0.12, layer=pcbnew.B_SilkS, mirror=True)
-    # board title on the back silkscreen
-    silk_text('STM32 HEART LAMP v1', 71.74, 65.94, 1.5, 0.2, layer=pcbnew.B_SilkS, mirror=True)
+    silk_text('GND', 32.60, 61.40, 0.8, 0.12, layer=pcbnew.B_SilkS, mirror=True)
+    silk_text('+BAT', 36.60, 61.40, 0.8, 0.12, layer=pcbnew.B_SilkS, mirror=True)
+    # board title on the back silkscreen (bottom corridor, clear of THT pads)
+    silk_text('STM32 HEART LAMP v1', 71.74, 99.00, 1.5, 0.2, layer=pcbnew.B_SilkS, mirror=True)
 
     # ---- GND zone on B.Cu ----
     z = pcbnew.ZONE(board)
@@ -220,7 +228,7 @@ def main():
     z.SetIslandRemovalMode(pcbnew.ISLAND_REMOVAL_MODE_ALWAYS)
     poly = z.Outline()
     poly.NewOutline()
-    for (x, y) in C.heart_outline_points(5.4):
+    for (x, y) in C.heart_outline_points(C.OUTLINE_OFFSET_MM - 0.6):
         poly.Append(v2(x, y))
     board.Add(z)
 
