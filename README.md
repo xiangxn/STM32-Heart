@@ -171,6 +171,7 @@ wokwi-cli chip compile chips/is31fl3731.chip.c -o chips/is31fl3731.chip.wasm
 - `design_is31fl3731.md` — 硬件设计：电流/电阻/电容核算、BOM、52 颗 LED 接线表
 - `bom_is31fl3731.md` — 器件表：位号、型号、封装、数量与功能说明
 - `schematic_is31fl3731.svg` / `.png` — 完整原理图（中文标注）
+- `pcb/` — KiCad 10 PCB 工程（原理图、PCB、Gerber/BOM、验证与审查报告；52 颗 LED 严格按 `diagram.json` 坐标以 0.2 mm/px 布局，U1 为 40 脚 Blue Pill 模块，板上无电源开关、仅背面留 +BAT/GND 接线端子，电阻直插、电容贴片），见 [pcb/README.md](pcb/README.md)
 - `chips/` — Wokwi 自定义芯片模型（源码、json、预编译 wasm、说明）
 - `diagram.json` — Wokwi 电路
 - `platformio.ini` — PlatformIO STM32 Blue Pill 构建配置
