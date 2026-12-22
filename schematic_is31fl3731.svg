@@ -59,7 +59,7 @@
 <line x1="266.0" y1="474.0" x2="294.0" y2="474.0" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
 <line x1="271.0" y1="480.0" x2="289.0" y2="480.0" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
 <line x1="276.0" y1="486.0" x2="284.0" y2="486.0" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
-<text x="360.0" y="430.0" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="start" fill="#555" font-weight="normal">C1/C2：直插陶瓷 X7R ≥10V</text>
+<text x="360.0" y="430.0" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="start" fill="#555" font-weight="normal">C1/C2：贴片陶瓷 X7R ≥10V（0805/1206）</text>
 <text x="360.0" y="448.0" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="start" fill="#555" font-weight="normal">C1 靠近 U3 pin 2（VIN）</text>
 <text x="360.0" y="466.0" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="start" fill="#555" font-weight="normal">C2 靠近 U3 pin 3（VOUT）</text>
 <text x="360.0" y="484.0" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="start" fill="#555" font-weight="normal">MCP1700：COUT ≥1µF、ESR 0–2Ω</text>
@@ -331,10 +331,10 @@
 <line x1="1331.0" y1="464.0" x2="1359.0" y2="464.0" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
 <line x1="1336.0" y1="470.0" x2="1354.0" y2="470.0" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
 <line x1="1341.0" y1="476.0" x2="1349.0" y2="476.0" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
-<text x="1320.0" y="496.0" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="start" fill="#555" font-weight="normal">C3 钽电容：+ 接 +BAT（16V）</text>
+<text x="1320.0" y="496.0" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="start" fill="#555" font-weight="normal">C3 贴片钽（EIA-6032）：+ 接 +BAT（16V）</text>
 <text x="1320.0" y="510.0" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="start" fill="#555" font-weight="normal">ESR 典型 ≈2Ω（建议 ≤1Ω）</text>
 <text x="1320.0" y="524.0" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="start" fill="#555" font-weight="normal">C3、C4 紧贴 U2 的 pin 2/5</text>
-<text x="1320.0" y="538.0" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="start" fill="#555" font-weight="normal">引脚短；可选并 C7 1–10µF MLCC</text>
+<text x="1320.0" y="538.0" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="start" fill="#555" font-weight="normal">紧凑放置；可选并 C7 1–10µF 贴片 MLCC</text>
 <text x="1320.0" y="556.0" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="start" fill="#555" font-weight="normal">扫描 tSCAN=106µs/相</text>
 <text x="1320.0" y="570.0" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="start" fill="#555" font-weight="normal">tSCANOL=15µs → 导通 91µs</text>
 <text x="1320.0" y="584.0" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="start" fill="#555" font-weight="normal">整帧 954µs；每相峰值 238mA</text>
@@ -1142,11 +1142,11 @@
 <text x="60.0" y="1242.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" fill="#222" font-weight="normal">4. LED 极性：长脚 = 阳极，短脚/平边 = 阴极。装配前用 3V 纽扣电池 + 1kΩ 逐颗确认。</text>
 <text x="60.0" y="1264.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" fill="#222" font-weight="normal">5. MCP1700 TO-92 引脚：1 = GND，2 = VIN，3 = VOUT（Microchip DS20001826）；C1=1µF、C2=4.7µF（COUT ≥1µF、ESR 0–2Ω）。</text>
 <text x="60.0" y="1286.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" fill="#222" font-weight="normal">6. 电池供电时不要同时插 Blue Pill 的 USB/5V。用 SWD 调试，或先断开电池。</text>
-<text x="60.0" y="1308.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" fill="#222" font-weight="normal">7. C3 为有极性钽电容（+ 接 +BAT，16V 耐压，ESR 典型 ≈2Ω）；钽电容失效短路，建议在 SW1 与 +BAT 之间加 0.5A 自恢复保险丝和 P-MOS 防反接（AO3401，10kΩ 栅极下拉到 GND）。</text>
+<text x="60.0" y="1308.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" fill="#222" font-weight="normal">7. C3 为有极性贴片钽电容（EIA-6032，+ 接 +BAT，16V 耐压，ESR 典型 ≈2Ω）；钽电容失效短路，建议在 SW1 与 +BAT 之间加 0.5A 自恢复保险丝和 P-MOS 防反接（AO3401，10kΩ 栅极下拉到 GND）。</text>
 <text x="60.0" y="1330.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" fill="#222" font-weight="normal">8. 蓝色网络标签同名即相连；LED 阵列的 CA 网络与 U2 的 CA 引脚一一对应。</text>
-<text x="60.0" y="1352.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" fill="#222" font-weight="normal">9. 电容共 6 颗（C1–C6 连续编号）：C1 1µF、C2 4.7µF（U3 输入/输出，直插陶瓷 X7R ≥10V）；C3 22µF/16V 钽（有极性，+ 接 +BAT）；</text>
-<text x="60.0" y="1374.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" fill="#222" font-weight="normal">   C4 100nF/16V X7R（U2 VCC 紧贴 pin 2/5）；C5 100nF/16V X7R（C_FILT 音频滤波，IN 接地不用）；C6 100nF/16V X7R（PA0 去抖）。</text>
-<text x="60.0" y="1396.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" fill="#222" font-weight="normal">10. 扫描：tSCAN=106µs/相，tSCANOL=15µs；每相导通 91µs、整帧 954µs（≈1.05kHz），每相峰值 7×34mA=238mA；C7 可选补装 1–10µF MLCC。</text>
+<text x="60.0" y="1352.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" fill="#222" font-weight="normal">9. 电容共 6 颗（C1–C6 连续编号，均为贴片）：C1 1µF（0805）、C2 4.7µF（1206）（U3 输入/输出，陶瓷 X7R ≥10V）；C3 22µF/16V 贴片钽（EIA-6032，有极性，+ 接 +BAT）；</text>
+<text x="60.0" y="1374.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" fill="#222" font-weight="normal">   C4 100nF/16V X7R（0805，U2 VCC 紧贴 pin 2/5）；C5 100nF/16V X7R（0805，C_FILT 音频滤波，IN 接地不用）；C6 100nF/16V X7R（0805，PA0 去抖）。</text>
+<text x="60.0" y="1396.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" fill="#222" font-weight="normal">10. 扫描：tSCAN=106µs/相，tSCANOL=15µs；每相导通 91µs、整帧 954µs（≈1.05kHz），每相峰值 7×34mA=238mA；C7 可选补装 1–10µF 贴片 MLCC。</text>
 <text x="60.0" y="1418.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" fill="#222" font-weight="normal">11. 电池末端 3.6V 为开路电压；195mA 负载、内阻 1.5Ω 时 +BAT 谷值约 3.21V，余量偏紧；弱电池（≈3Ω）谷值约 2.85V，HIGH 档末端可能变暗。</text>
 <rect x="1700.0" y="1182.0" width="640.0" height="240.0" rx="0" fill="#fffdf8" stroke="#222" stroke-width="1.5"/>
 <line x1="1700.0" y1="1227.0" x2="2340.0" y2="1227.0" stroke="#222" stroke-width="1" stroke-linecap="round"/>
@@ -1157,7 +1157,7 @@
 <text x="1716.0" y="1278.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" fill="#111111" font-weight="normal">第 1/1 页  •  v1  •  2026-12-20  •  xiangxn</text>
 <text x="1716.0" y="1320.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" fill="#111111" font-weight="normal">U2: IS31FL3731-SALS2 / -QFLS2-TR</text>
 <text x="1716.0" y="1342.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" fill="#111111" font-weight="normal">U3: MCP1700-3302E/TO</text>
-<text x="1716.0" y="1370.0" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="start" fill="#111111" font-weight="normal">电容 6 颗：C1 1µF、C2 4.7µF、C3 22µF/16V 钽、C4 100nF、C5 100nF、C6 100nF</text>
+<text x="1716.0" y="1370.0" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="start" fill="#111111" font-weight="normal">电容 6 颗（贴片）：C1 1µF/0805、C2 4.7µF/1206、C3 22µF/16V 钽 6032、C4/C5/C6 100nF/0805</text>
 <text x="1716.0" y="1384.0" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="start" fill="#111111" font-weight="normal">R_EXT = 20kΩ → 单颗平均 3.2mA；52 颗约 168mA</text>
 <text x="1716.0" y="1404.0" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="start" fill="#111111" font-weight="normal">+BAT 总电流约 195mA（全部满亮）</text>
 </svg>

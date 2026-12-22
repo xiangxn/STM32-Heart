@@ -197,7 +197,7 @@ wokwi-cli chip compile chips/is31fl3731.chip.c -o chips/is31fl3731.chip.wasm
 - Blue Pill 的 VIN/5V/USB 不接；板载 AMS1117 不参与供电
 - IS31FL3731：I2C 0x74（AD 接地），R_EXT 设定 52 颗 LED 的恒流
 - 52 颗 LED 按 `design_is31fl3731.md` 的接线表接到 CA1–CA8，无串联电阻
-- 电容共 6 颗（C1–C6 连续编号）：C1 1µF/≥10V（U3 输入）、C2 4.7µF/≥10V（U3 输出）、C3 22µF/16V 钽（U2 VCC，+ 接 +BAT）、C4 100nF/16V（U2 高频）、C5 100nF/16V（C_FILT）、C6 100nF/16V（PA0 去抖）
+- 电容共 6 颗（C1–C6 连续编号，均为贴片）：C1 1µF/≥10V（0805，U3 输入）、C2 4.7µF/≥10V（1206，U3 输出）、C3 22µF/16V 钽（EIA-6032，U2 VCC，+ 接 +BAT）、C4 100nF/16V（0805，U2 高频）、C5 100nF/16V（0805，C_FILT）、C6 100nF/16V（0805，PA0 去抖）
 
 ## 注意事项
 
