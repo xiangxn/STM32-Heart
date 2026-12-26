@@ -133,31 +133,81 @@ void lightChainPrefix(const uint8_t *ring, uint8_t count, uint8_t lit,
 }
 
 // ---------------------------------------------------------------------------
-// 1. Boot: heartbeat spreads outwards
+// 1. Boot: bottom-up charging, then heartbeat spreads outwards
 // ---------------------------------------------------------------------------
 
-void renderBoot(uint32_t t, uint8_t levels[ROWS][COLS]) {
-  const uint32_t innerFadeEnd = cfg::BOOT_INNER_FADE_IN_MS;
-  const uint32_t innerHoldEnd = innerFadeEnd + cfg::BOOT_INNER_HOLD_MS;
-  const uint32_t altEnd = innerHoldEnd + cfg::BOOT_ALTERNATE_TOTAL_MS;
+// Start time of charging layer k (0..BOOT_CHARGE_STEPS-1).
+// The gap between consecutive layers shrinks linearly from FIRST to LAST:
+//   t_k = sum_{i<k} (FIRST - (FIRST-LAST)*i/(gaps-1))
+//       = k*FIRST - (FIRST-LAST)*k*(k-1)/(2*(gaps-1))
+// so the last layer starts exactly at BOOT_CHARGE_TOTAL_MS.
+uint32_t bootChargeStepStartMs(uint8_t k) {
+  const uint32_t gaps = (uint32_t)cfg::BOOT_CHARGE_STEPS - 1u;
+  const uint32_t span =
+      cfg::BOOT_CHARGE_FIRST_GAP_MS - cfg::BOOT_CHARGE_LAST_GAP_MS;
+  const uint32_t kk = k;
+  const uint32_t prev = (kk > 0u) ? (kk - 1u) : 0u;
+  return kk * cfg::BOOT_CHARGE_FIRST_GAP_MS -
+         span * kk * prev / (2u * (gaps - 1u));
+}
 
-  if (t < innerFadeEnd) {
-    // Inner heart slowly rises from black to full.
-    uint8_t level = smooth8(progress8(t, cfg::BOOT_INNER_FADE_IN_MS));
-    fillRing(INNER, INNER_COUNT, level, levels);
+// Charging phase: layers light from the bottom tip up both sides of the
+// outer ring; when the outer front reaches the D14/D20 row the inner tip
+// D43 joins and the inner ring climbs along with it, until all 52 are on.
+void renderBootCharge(uint32_t t, uint8_t levels[ROWS][COLS]) {
+  uint8_t litLayer = 0;
+  for (uint8_t k = 1; k < cfg::BOOT_CHARGE_STEPS; ++k) {
+    if (t < bootChargeStepStartMs(k)) {
+      break;
+    }
+    litLayer = k;
+  }
+
+  const uint8_t outerTip = OUTER_COUNT / 2;  // outer bottom tip = D17
+  const uint8_t innerTip = INNER_COUNT / 2;  // inner bottom tip = D43
+  const uint8_t innerStart = cfg::BOOT_CHARGE_INNER_START_LAYER;
+
+  for (uint8_t k = 0; k <= litLayer; ++k) {
+    // Outer ring: symmetric pair (16-k, 16+k) climbing from the bottom tip.
+    plot(levels, OUTER[(uint8_t)((outerTip + OUTER_COUNT - k) % OUTER_COUNT)],
+         255);
+    plot(levels, OUTER[(uint8_t)((outerTip + k) % OUTER_COUNT)], 255);
+
+    // Inner ring joins at outer layer innerStart (D43 together with D14/D20)
+    // and then climbs one layer per outer layer.
+    if (k >= innerStart) {
+      const uint8_t j = (uint8_t)(k - innerStart);
+      if (j <= INNER_COUNT / 2) {
+        plot(levels,
+             INNER[(uint8_t)((innerTip + INNER_COUNT - j) % INNER_COUNT)], 255);
+        plot(levels, INNER[(uint8_t)((innerTip + j) % INNER_COUNT)], 255);
+      }
+    }
+  }
+}
+
+void renderBoot(uint32_t t, uint8_t levels[ROWS][COLS]) {
+  const uint32_t chargeEnd = cfg::BOOT_CHARGE_TOTAL_MS;
+  const uint32_t fullHoldEnd = chargeEnd + cfg::BOOT_HOLD_MS;
+  const uint32_t altEnd = fullHoldEnd + cfg::BOOT_ALTERNATE_TOTAL_MS;
+
+  if (t < chargeEnd) {
+    // Charging: layers light from the bottom tip upwards, accelerating,
+    // until the whole heart is full.
+    renderBootCharge(t, levels);
     return;
   }
 
-  if (t < innerHoldEnd) {
+  if (t < fullHoldEnd) {
     // Short full-bright hold, then a hard cut to black.
-    fillRing(INNER, INNER_COUNT, 255, levels);
+    fillAll(255, levels);
     return;
   }
 
   if (t < altEnd) {
     // Inner / outer alternate flashes.  Hard on/off to keep the pulse sharp.
     uint32_t phase =
-        (t - innerHoldEnd) % cfg::BOOT_ALTERNATE_GROUP_MS;
+        (t - fullHoldEnd) % cfg::BOOT_ALTERNATE_GROUP_MS;
     if (phase < cfg::BOOT_FLASH_GAP_MS) {
       return;
     }
@@ -437,7 +487,114 @@ void renderHeartbeatFast(uint32_t t, uint8_t levels[ROWS][COLS]) {
 }
 
 // ---------------------------------------------------------------------------
-// 6. Build-up: inner chain LED by LED, then outer, then all
+// 6. Four-group sweep: both rings split into 4 arcs, forward then reversed
+// ---------------------------------------------------------------------------
+
+// Light LEDs k in [from, to) of every group on one ring.
+// Group g starts at base = firstStart + groupStride * g, and its k-th LED
+// is at (base + dir * k) mod count.  Groups are contiguous arcs of
+// count / SWEEP_GROUPS LEDs and run in parallel.
+void drawSweepGroups(const uint8_t *ring, uint8_t count, int16_t firstStart,
+                     int16_t groupStride, int8_t dir, uint8_t from,
+                     uint8_t to, uint8_t levels[ROWS][COLS]) {
+  const int16_t size = (int16_t)(count / cfg::SWEEP_GROUPS);
+  if (to > (uint8_t)size) {
+    to = (uint8_t)size;
+  }
+  for (uint8_t g = 0; g < cfg::SWEEP_GROUPS; ++g) {
+    const int16_t base = (int16_t)(firstStart + groupStride * (int16_t)g);
+    for (uint8_t k = from; k < to; ++k) {
+      int16_t pos = (int16_t)(base + (int16_t)dir * (int16_t)k);
+      pos = (int16_t)(pos % (int16_t)count);
+      if (pos < 0) {
+        pos = (int16_t)(pos + (int16_t)count);
+      }
+      plot(levels, ring[(uint8_t)pos], 255);
+    }
+  }
+}
+
+void renderGroupSweep(uint32_t t, uint8_t levels[ROWS][COLS]) {
+  const uint32_t total = t % cfg::SWEEP_TOTAL_MS;
+  const uint8_t actIndex = (uint8_t)(total / cfg::SWEEP_PHASE_MS);
+  const uint32_t local = total % cfg::SWEEP_PHASE_MS;
+
+  // Complete set of direction / off-order combinations (see config header):
+  //   dir: +1 = clockwise, -1 = counter-clockwise in chain index order.
+  //   offFromLast: false = wipe off from each group's first LED (same
+  //   direction as the fill); true = retract from each group's last LED.
+  struct SweepAct {
+    int8_t outerDir;
+    int8_t innerDir;
+    bool offFromLast;
+  };
+  static const SweepAct ACTS[] = {
+      {+1, -1, false},  // 1: outer CW + inner CCW, wipe off from first
+      {-1, +1, false},  // 2: outer CCW + inner CW, wipe off from first
+      {+1, +1, true},   // 3: both CW, retract off from last
+      {-1, -1, true},   // 4: both CCW, retract off from last
+  };
+  const SweepAct &act = ACTS[actIndex % (uint8_t)(sizeof(ACTS) / sizeof(ACTS[0]))];
+
+  const int16_t outerSize = (int16_t)cfg::SWEEP_OUTER_PER_GROUP;
+  const int16_t innerSize = (int16_t)cfg::SWEEP_INNER_PER_GROUP;
+
+  // Group arcs are fixed; the sweep direction chooses which end of each arc
+  // is lit first (the "first" LED of the act).
+  //   Outer arcs CW: [0..7], [8..15], [16..23], [24..31].
+  //   Inner arcs CCW from the top notch: {0,19,18,17,16}, {15..11}, ...
+  int16_t outerFirst = (act.outerDir > 0) ? 0 : (int16_t)(outerSize - 1);
+  int16_t outerStride = outerSize;
+  int16_t innerFirst = (act.innerDir < 0)
+                           ? 0
+                           : (int16_t)(INNER_COUNT - innerSize + 1);
+  int16_t innerStride = -innerSize;
+
+  const uint32_t holdEnd = cfg::SWEEP_FILL_MS + cfg::SWEEP_HOLD_MS;
+  const uint32_t offEnd = holdEnd + cfg::SWEEP_OFF_MS;
+
+  if (local < holdEnd) {
+    // Fill, then hold at full brightness.  Each ring has its own step
+    // interval so both light their last LED at SWEEP_FILL_MS; the to-count
+    // is clamped to the group size for the hold.
+    const uint8_t outerTo = (uint8_t)(local / cfg::SWEEP_STEP_MS + 1u);
+    const uint8_t innerTo = (uint8_t)(local / cfg::SWEEP_INNER_STEP_MS + 1u);
+    drawSweepGroups(OUTER, OUTER_COUNT, outerFirst, outerStride, act.outerDir,
+                    0, outerTo, levels);
+    drawSweepGroups(INNER, INNER_COUNT, innerFirst, innerStride, act.innerDir,
+                    0, innerTo, levels);
+    return;
+  }
+
+  if (local < offEnd) {
+    const uint32_t offT = local - holdEnd;
+    const uint8_t outerOff = (uint8_t)(offT / cfg::SWEEP_STEP_MS + 1u);
+    const uint8_t innerOff = (uint8_t)(offT / cfg::SWEEP_INNER_STEP_MS + 1u);
+    if (!act.offFromLast) {
+      // Wipe: turn off from each group's first LED, same direction as fill.
+      drawSweepGroups(OUTER, OUTER_COUNT, outerFirst, outerStride,
+                      act.outerDir, outerOff, (uint8_t)outerSize, levels);
+      drawSweepGroups(INNER, INNER_COUNT, innerFirst, innerStride, act.innerDir,
+                      innerOff, (uint8_t)innerSize, levels);
+    } else {
+      // Retract: turn off from each group's last LED back toward its first.
+      const uint8_t outerKeep =
+          (outerOff >= (uint8_t)outerSize) ? 0 : (uint8_t)(outerSize - outerOff);
+      const uint8_t innerKeep =
+          (innerOff >= (uint8_t)innerSize) ? 0 : (uint8_t)(innerSize - innerOff);
+      drawSweepGroups(OUTER, OUTER_COUNT, outerFirst, outerStride,
+                      act.outerDir, 0, outerKeep, levels);
+      drawSweepGroups(INNER, INNER_COUNT, innerFirst, innerStride, act.innerDir,
+                      0, innerKeep, levels);
+    }
+    return;
+  }
+
+  // Remaining SWEEP_DARK_MS: black pause before the next act / next effect.
+}
+
+// ---------------------------------------------------------------------------
+// 7. Build-up: inner chain LED by LED, then outer, then all
 // ---------------------------------------------------------------------------
 
 void renderBuild(uint32_t t, uint8_t levels[ROWS][COLS]) {
@@ -483,6 +640,7 @@ const ModeInfo EFFECTS[MODE_COUNT] = {
     {"FLOW",           renderFlowSlow,        renderFlowFast,      cfg::DEMO_FLOW_MS},
     {"BREATH NESTED",  renderBreathNested,    nullptr,             cfg::DEMO_BREATH_MS},
     {"HEARTBEAT",      renderHeartbeatSlow,   renderHeartbeatFast, cfg::DEMO_HEARTBEAT_MS},
+    {"GROUP SWEEP",    renderGroupSweep,      nullptr,             cfg::DEMO_SWEEP_MS},
     {"BUILD",          renderBuild,           nullptr,             cfg::DEMO_BUILD_MS},
 };
 }  // namespace

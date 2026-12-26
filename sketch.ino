@@ -11,13 +11,13 @@
  *   - PB5 = SHDN (high = enabled), PA0 = button to GND.
  *
  * Controls:
- *   - Short press during the auto demo: skip to the next group (1..6).
+ *   - Short press during the auto demo: skip to the next group (1..7).
  *   - Short press while resting at group 4 after the demo: restart the demo
  *     from group 1 and reset the completed-pass counter.
  *   - Long press (>= 600 ms): cycle brightness LOW -> MED -> HIGH.
  *     HIGH also selects the fast flow / heartbeat variant.
  *
- * With no button press, groups 1..6 play in order DEMO_PASSES (3) times,
+ * With no button press, groups 1..7 play in order DEMO_PASSES (3) times,
  * then the heart rests in group 4 (nested breathing).  A press during the
  * demo only skips forward; auto-play then continues normally.
  *
@@ -53,8 +53,8 @@ uint8_t levels[ROWS][COLS];
 uint8_t currentMode = MODE_BOOT;
 uint32_t modeStartMs = 0;
 uint8_t brightnessIndex = 1;    // start at MED
-bool demoActive = true;         // auto demo ①..⑥ is running
-uint8_t demoPassesDone = 0;     // completed full ①..⑥ passes
+bool demoActive = true;         // auto demo ①..⑦ is running
+uint8_t demoPassesDone = 0;     // completed full ①..⑦ passes
 constexpr uint8_t BRIGHTNESS_FAST_INDEX = 2;  // HIGH gear = fast variants
 
 // Button state machine (polled; no interrupt needed).
@@ -148,7 +148,7 @@ void render(uint32_t now) {
 // Called when the current group has used its demo time.
 void advanceDemo(uint32_t now) {
   if (currentMode == MODE_BUILD) {
-    // One full ①..⑥ pass is complete.
+    // One full ①..⑦ pass is complete.
     ++demoPassesDone;
     if (demoPassesDone >= config::DEMO_PASSES) {
       demoActive = false;
@@ -174,7 +174,7 @@ void setup() {
   Serial.println("STM32 Heart Light v1 - IS31FL3731");
   Serial.println("52 red LEDs: 32 outer + 20 inner, 8x7 charlieplex.");
   Serial.println("Short press: next effect. Long press: brightness.");
-  Serial.println("Auto demo: 1..6 x3, then rest in 4 (breath).");
+  Serial.println("Auto demo: 1..7 x3, then rest in 4 (breath).");
 
   display::begin();
 
@@ -191,7 +191,7 @@ void loop() {
 
   serviceButton(now);
 
-  // Auto demo: advance ① -> ② -> ... -> ⑥ every group's demo time.
+  // Auto demo: advance ① -> ② -> ... -> ⑦ every group's demo time.
   // After the third full pass, settle in ④ breathing nested.
   if (demoActive) {
     const ModeInfo &info = modeInfo(currentMode);

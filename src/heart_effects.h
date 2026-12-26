@@ -19,7 +19,8 @@ enum Mode : uint8_t {
   MODE_FLOW,            // ③ chain flow (slow, or fast at HIGH brightness)
   MODE_BREATH_NESTED,   // ④ resting effect
   MODE_HEARTBEAT,       // ⑤ heartbeat (slow, or fast at HIGH brightness)
-  MODE_BUILD,           // ⑥ chain build-up
+  MODE_SWEEP,           // ⑥ four-group sweep, forward then reversed
+  MODE_BUILD,           // ⑦ chain build-up
   MODE_COUNT
 };
 
@@ -34,7 +35,7 @@ struct ModeInfo {
 
 const ModeInfo &modeInfo(uint8_t mode);
 
-// Demo / button order: ① -> ② -> ③ -> ④ -> ⑤ -> ⑥ -> ①.
+// Demo / button order: ① -> ② -> ③ -> ④ -> ⑤ -> ⑥ -> ⑦ -> ①.
 inline uint8_t nextMode(uint8_t mode) {
   return (uint8_t)((mode + 1u) % MODE_COUNT);
 }
